@@ -260,17 +260,18 @@ body{background:radial-gradient(ellipse at 50% -18%,#164b73 0,transparent 43%),r
 <div class="heading"><div><h1>Big or Small</h1><p>Automatic trend signal display</p></div><div class="chip">30 SEC</div></div>
 <section class="maincard"><div class="overline">✦ &nbsp; YOUR LIVE SIGNAL &nbsp; ✦</div><div class="signalwrap"><div class="orbit"></div><div class="signal" id="signal">BIG</div></div><div class="divider"></div>
 <div class="stats"><div class="stat"><div class="statlabel">DKWIN PERIOD</div><div class="statvalue round" id="round">—</div></div><div class="stat"><div class="statlabel">NEXT SIGNAL IN</div><div class="statvalue" id="timer">00:30</div><div class="progress"><span id="progress"></span></div></div></div></section>
-<section class="confidence-card"><div class="confidence-top"><div class="confidence-label">ANALYSIS CONFIDENCE</div><div class="confidence-value" id="confidenceValue">0%</div></div><div class="confidence-track"><div class="confidence-fill" id="confidenceFill"></div></div><div class="confidence-top" style="margin-top:10px"><span class="confidence-note" id="confidenceNote">Waiting for verified DKWIN results</span><span class="confidence-badge" id="confidenceBadge">NO DATA</span></div></section>
+<section class="confidence-card"><div class="confidence-top"><div class="confidence-label">TREND STRENGTH</div><div class="confidence-value" id="confidenceValue">0%</div></div><div class="confidence-track"><div class="confidence-fill" id="confidenceFill"></div></div><div class="confidence-top" style="margin-top:10px"><span class="confidence-note" id="confidenceNote">Waiting for verified DKWIN results</span><span class="confidence-badge" id="confidenceBadge">NO DATA</span></div></section>
+<section class="confidence-card" style="margin-top:11px"><div class="confidence-label">UPDATE ACTUAL RESULT</div><div class="confidence-note">After each DKWIN period ends, tap the actual result below so the next estimate can learn from it.</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px"><button id="addBig" type="button" style="border:1px solid #167b50;background:#0b3828;color:#38f18c;border-radius:9px;padding:12px;font-weight:900">+ BIG RESULT</button><button id="addSmall" type="button" style="border:1px solid #9e354b;background:#421b28;color:#ff687b;border-radius:9px;padding:12px;font-weight:900">+ SMALL RESULT</button></div><div class="confidence-note" id="dataCount" style="margin-top:9px">60 results loaded</div></section>
 <section class="summary"><div class="summarybox"><span>TOTAL</span><b id="total">0</b></div><div class="summarybox"><span>BIG</span><b class="bignum" id="bigCount">0</b></div><div class="summarybox"><span>SMALL</span><b class="smallnum" id="smallCount">0</b></div></section>
 
 <section class="history"><div class="historytop"><b>SIGNAL HISTORY</b><span id="historyCount">0 / 24H</span></div><div class="historylist" id="history"><div class="empty">Waiting for signals…</div></div></section>
 <div class="foot">DKWIN SIGNAL · WINGO 30S</div>
 </main>
 <script>
-const $=id=>document.getElementById(id),KEY='dkwin_analysis_state_v4',ALERT_KEY='dkwin_signal_alerts_v1';
+const $=id=>document.getElementById(id),KEY='dkwin_analysis_state_v5',ALERT_KEY='dkwin_signal_alerts_v1';
 setTimeout(()=>{document.body.classList.add('app-ready');setTimeout(()=>document.getElementById('introSplash')?.remove(),750)},1900);
 const starter=[{period:'1861',number:6},{period:'1860',number:7},{period:'1859',number:5},{period:'1858',number:4},{period:'1857',number:3},{period:'1856',number:3},{period:'1855',number:0},{period:'1854',number:1},{period:'1853',number:6},{period:'1852',number:7}];
-let state={round:-1,signal:'NO SIGNAL',history:[],actual:starter},alerts=false,lastRound=-1;
+const suppliedHistoryNewestFirst=["BIG","SMALL","SMALL","SMALL","SMALL","BIG","SMALL","BIG","BIG","SMALL","SMALL","SMALL","BIG","SMALL","BIG","BIG","BIG","BIG","SMALL","SMALL","SMALL","BIG","SMALL","BIG","BIG","BIG","BIG","SMALL","BIG","BIG","BIG","BIG","BIG","BIG","BIG","SMALL","SMALL","BIG","SMALL","SMALL","BIG","SMALL","BIG","BIG","BIG","SMALL","BIG","SMALL","SMALL","SMALL","BIG","BIG","BIG","SMALL","SMALL","SMALL","SMALL","SMALL","BIG","BIG"];\nlet state={round:-1,signal:'—',confidence:0,reason:'60 manually supplied past results loaded. Add each new DKWIN result to refresh the analysis.',history:[],actual:suppliedHistoryNewestFirst.map(size=>({size,at:Date.now()}))},alerts=false,lastRound=-1;
 try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&Array.isArray(v.actual))state={...state,...v}}catch(e){}
 try{alerts=localStorage.getItem(ALERT_KEY)==='1'}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
@@ -295,7 +296,7 @@ function render(){
  const score=Number.isFinite(state.confidence)?state.confidence:0;
  $('confidenceValue').textContent=score+'%';$('confidenceFill').style.width=score+'%';
  $('confidenceNote').textContent=state.reason||'No verified live DKWIN results are connected; no prediction is being issued.';
- $('confidenceBadge').textContent=score>=70?'HIGH':score>=50?'MEDIUM':'NO DATA';
+ $('confidenceBadge').textContent=score>=75?'STRONG TREND':score>=60?'TREND':'WEAK TREND';\n $('dataCount').textContent=state.actual.length+' results in analysis history (newest first)';
  $('historyCount').textContent=h.length+' / 24H';$('total').textContent=h.length;
  $('bigCount').textContent=h.filter(x=>x.signal==='BIG').length;
  $('smallCount').textContent=h.filter(x=>x.signal==='SMALL').length;
@@ -304,7 +305,7 @@ function render(){
 }
 function updateAlerts(){const b=$('alerts');b.textContent=alerts?'ALERTS ON':'ALERTS OFF';b.classList.toggle('on',alerts);b.setAttribute('aria-pressed',String(alerts))}
 
-$('alerts').addEventListener('click',()=>{alerts=!alerts;try{localStorage.setItem(ALERT_KEY,alerts?'1':'0')}catch(e){}updateAlerts();if(alerts&&navigator.vibrate)navigator.vibrate(60)});
+function addActual(size){state.actual.unshift({size,at:Date.now()});state.actual=state.actual.slice(0,200);const result=analyze();state.signal=result.signal;state.confidence=result.confidence;state.reason=result.reason;save();render();}\n$('addBig').addEventListener('click',()=>addActual('BIG'));$('addSmall').addEventListener('click',()=>addActual('SMALL'));\n$('alerts').addEventListener('click',()=>{alerts=!alerts;try{localStorage.setItem(ALERT_KEY,alerts?'1':'0')}catch(e){}updateAlerts();if(alerts&&navigator.vibrate)navigator.vibrate(60)});
 function tick(){cycle();const p=getGamePeriod();$('timer').textContent='00:'+String(Math.ceil(p.remainingMs/1000)).padStart(2,'0');$('progress').style.width=((1-p.progress)*100)+'%'}
 updateAlerts();render();cycle();tick();setInterval(tick,250);
 </script></body></html>
