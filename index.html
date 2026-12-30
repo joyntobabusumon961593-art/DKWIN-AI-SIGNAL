@@ -191,6 +191,54 @@ body{background:radial-gradient(ellipse at 50% -15%,#123d66 0,transparent 42%),r
 @keyframes introPulse{to{transform:scale(1.06);box-shadow:0 0 42px #25bdff80,0 12px 35px #0008}}
 @media(max-width:360px){.shell{padding:14px 10px 24px}.header{padding:10px}.maincard{padding:20px 12px 15px}}
 
+
+/* Refined glass-panel layout — preserve the current blue, green and red palette */
+body{background:radial-gradient(ellipse at 50% -18%,#164b73 0,transparent 43%),radial-gradient(ellipse at 100% 62%,#123452 0,transparent 34%),linear-gradient(155deg,#050d18 0%,#081a2b 48%,#06111e 100%)}
+.shell{width:min(470px,100%);padding:17px 14px 32px}
+.powered{margin:0 auto 15px;padding:7px 15px;border-radius:8px;letter-spacing:2.1px;background:linear-gradient(105deg,#0c2942,#10263b);border-color:#2b6487;box-shadow:0 7px 22px #0003,0 0 20px #27baff12}
+.header{padding:13px 14px;margin-bottom:22px;border-radius:17px;border:1px solid #254760;background:linear-gradient(120deg,#10283eeb,#0a1b2ded);box-shadow:0 12px 28px #0004,inset 0 1px #ffffff0b}
+.identity{gap:11px}.symbol{width:46px;height:46px;border-radius:14px}
+.name{font-size:14px;letter-spacing:1.9px}.tagline{font-size:9px;letter-spacing:2.3px;margin-top:4px}
+.actions{gap:6px}.status,.alertbtn{padding:8px 9px;border-radius:8px;font-size:8px;letter-spacing:.8px}
+.heading{margin:0 3px 12px;align-items:center}.heading h1{font-size:23px;letter-spacing:-.9px}.heading p{font-size:10px;margin-top:5px}
+.chip{padding:7px 10px;border-radius:7px;font-weight:800;letter-spacing:1.3px}
+.maincard{border-radius:25px;padding:22px 17px 17px;border:1px solid #2a5875;background:linear-gradient(150deg,#102a40 0%,#0b1d30 52%,#091725 100%);box-shadow:0 22px 48px #0007,inset 0 1px #ffffff0c}
+.maincard:before{width:270px;height:270px;top:55px;background:#24baff12;filter:blur(38px)}
+.overline{display:inline-flex;align-items:center;justify-content:center;width:100%;font-size:9px;letter-spacing:2.6px;color:#9dd7f2}
+.signalwrap{width:100%;height:168px;margin:10px auto 5px}
+.orbit{width:144px;height:144px;border:1px solid #3c8db455;box-shadow:0 0 0 9px #24baff0b,0 0 0 20px #24baff07}
+.orbit:after{inset:10px;border-color:#54cfff65}
+.signal{font-size:70px;letter-spacing:-4px;font-weight:1000;color:#20ef80;text-shadow:0 0 17px #20ef8075,0 0 42px #20ef8038}
+.signal.small{color:#ff405b;text-shadow:0 0 17px #ff405b85,0 0 42px #ff405b40}
+.divider{margin:17px 0 14px;background:linear-gradient(90deg,transparent,#32769a,transparent)}
+.stats{gap:9px}.stat{padding:12px 13px;border-radius:12px;background:linear-gradient(145deg,#0d2234,#091827);border-color:#254b65}
+.statlabel{font-size:8px;letter-spacing:1.25px;color:#8fb5cc}
+.statvalue{font-size:21px;margin-top:5px}.statvalue.round{font-size:10px;padding-top:8px}
+.progress{height:4px;margin-top:9px;border-radius:8px;background:#1b3a50}.progress span{border-radius:8px;background:linear-gradient(90deg,#22bfff,#67e3ff)}
+.summary{gap:9px;margin-top:11px}
+.summarybox{padding:13px 8px 12px;border-radius:13px;border-color:#254b65;background:linear-gradient(150deg,#102940,#0a1b2c);box-shadow:0 7px 17px #0003,inset 0 1px #ffffff08}
+.summarybox span{font-size:8px;letter-spacing:1.3px;color:#8eafc5}
+.summarybox b{font-size:22px;margin-top:5px}
+.summarybox .bignum{color:#20ef80}.summarybox .smallnum{color:#ff536a}
+.history{margin-top:12px;padding:14px;border-radius:16px;border:1px solid #254b65;background:linear-gradient(145deg,#10263b,#091a2a);box-shadow:0 10px 24px #0004}
+.historytop{margin-bottom:12px;padding:1px 2px 10px;border-bottom:1px solid #23445b}
+.historytop b{font-size:10px;letter-spacing:1.6px}.historytop span{font-size:9px;color:#8eafc5}
+.historylist{gap:7px;max-height:350px}
+.historyrow{padding:11px 12px;border-radius:10px;background:linear-gradient(100deg,#10263a,#0b1c2b);border-color:#23445b}
+.historyrow small{font-size:9px;color:#a4bfd1;letter-spacing:.25px}
+.pill{font-size:9px;min-width:54px;text-align:center;padding:6px 10px;border-radius:7px}
+.pill.big{color:#38f18c;background:#0b3828;border-color:#167b50}
+.pill.small{color:#ff687b;background:#421b28;border-color:#9e354b}
+.empty{padding:22px 10px;color:#91aabd}
+.foot{margin-top:18px;color:#6d9fbd;font-size:8px;letter-spacing:2.2px}
+#introSplash{background:radial-gradient(circle at 50% 42%,#16486b 0,#091b2b 43%,#050b13 82%)}
+#introSplash:before,#introSplash:after{border-color:#35caff45}
+#introSplash:after{border-color:#35caff25}
+.intro-logo{background:linear-gradient(145deg,#69e3ff,#137ab4);box-shadow:0 0 30px #25bdff60,0 12px 35px #0008}
+.intro-sub{color:#5bd7ff}
+.intro-line{background:#19364b}.intro-line:after{background:#39caff;box-shadow:0 0 12px #39caff}
+@media(max-width:380px){.shell{padding:13px 10px 25px}.header{padding:10px 11px}.identity{gap:8px}.symbol{width:41px;height:41px}.name{font-size:12px}.status,.alertbtn{padding:7px 7px;font-size:7px}.maincard{padding:19px 12px 14px}.signalwrap{height:150px}.orbit{width:132px;height:132px}.signal{font-size:62px}.stat{padding:10px}.summarybox{padding:11px 5px}.history{padding:12px}}
+
 </style>
 </head>
 <body><div id="introSplash" aria-label="DKWIN SIGNAL loading"><div class="intro-content"><img class="intro-logo" src="/logo.svg" alt="DKWIN"><div class="intro-title">DKWIN SIGNAL</div><div class="intro-sub">POWERED BY JOYNTO ✦</div><div class="intro-line"></div></div></div><main class="shell">
