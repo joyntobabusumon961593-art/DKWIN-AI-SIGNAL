@@ -153,7 +153,7 @@ body.app-ready #introSplash{opacity:0;visibility:hidden;transition:opacity .65s 
 <div class="stats"><div class="stat"><div class="statlabel">DKWIN PERIOD</div><div class="statvalue round" id="round">—</div></div><div class="stat"><div class="statlabel">NEXT SIGNAL IN</div><div class="statvalue" id="timer">00:30</div><div class="progress"><span id="progress"></span></div></div></div></section>
 <section class="summary"><div class="summarybox"><span>TOTAL</span><b id="total">0</b></div><div class="summarybox"><span>BIG</span><b class="bignum" id="bigCount">0</b></div><div class="summarybox"><span>SMALL</span><b class="smallnum" id="smallCount">0</b></div></section>
 
-<section class="history"><div class="historytop"><b>SIGNAL HISTORY</b><span id="historyCount">0 / 50</span></div><div class="historylist" id="history"><div class="empty">Waiting for signals…</div></div></section>
+<section class="history"><div class="historytop"><b>SIGNAL HISTORY</b><span id="historyCount">0 / 24H</span></div><div class="historylist" id="history"><div class="empty">Waiting for signals…</div></div></section>
 <div class="foot">DKWIN SIGNAL · WINGO 30S</div>
 </main>
 <script>
@@ -178,11 +178,12 @@ function getGamePeriod(nowMs=Date.now()+1000){
  const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');
  return {period:y+m+day+'100005'+String(index).padStart(4,'0'),remainingMs:30000-(elapsed%30000),progress:(elapsed%30000)/30000};
 }
-function cycle(){const p=getGamePeriod();if(state.round!==p.period){state.round=p.period;const result=analyze();state.signal=result.signal;state.reason=result.reason;state.history.unshift({round:p.period,signal:state.signal});state.history=state.history.slice(0,50);save();render();if(lastRound!==-1)notifySignal();lastRound=p.period}}
+function cycle(){const p=getGamePeriod();if(state.round!==p.period){state.round=p.period;const result=analyze();state.signal=result.signal;state.reason=result.reason;state.history.unshift({round:p.period,signal:state.signal,time:Date.now()});state.history=state.history.filter(x=>x.time&&Date.now()-x.time<86400000);save();render();if(lastRound!==-1)notifySignal();lastRound=p.period}}
 function render(){
+ state.history=state.history.filter(x=>x.time&&Date.now()-x.time<86400000);save();
  const el=$('signal');el.textContent=state.signal;el.className='signal'+(state.signal==='SMALL'?' small':'');el.style.fontSize=state.signal==='NO SIGNAL'?'36px':'';el.style.animation='none';void el.offsetWidth;el.style.animation='';
- $('round').textContent=String(state.round);const h=state.history.slice(0,50);
- $('historyCount').textContent=h.length+' / 50';$('total').textContent=h.length;
+ $('round').textContent=String(state.round);const h=state.history;
+ $('historyCount').textContent=h.length+' / 24H';$('total').textContent=h.length;
  $('bigCount').textContent=h.filter(x=>x.signal==='BIG').length;
  $('smallCount').textContent=h.filter(x=>x.signal==='SMALL').length;
  $('history').innerHTML=h.length?h.map(x=>'<div class="historyrow"><small>PERIOD '+x.round+'</small><strong class="pill '+String(x.signal).toLowerCase()+'">'+x.signal+'</strong></div>').join(''):'<div class="empty">Waiting for signals…</div>';
