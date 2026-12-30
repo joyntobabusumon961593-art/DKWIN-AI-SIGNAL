@@ -267,11 +267,11 @@ body{background:radial-gradient(ellipse at 50% -18%,#164b73 0,transparent 43%),r
 <div class="foot">DKWIN SIGNAL · WINGO 30S</div>
 </main>
 <script>
-const $=id=>document.getElementById(id),KEY='dkwin_analysis_state_v5';
+const $=id=>document.getElementById(id),KEY='dkwin_analysis_state_v6';
 setTimeout(()=>{document.body.classList.add('app-ready');setTimeout(()=>document.getElementById('introSplash')?.remove(),750)},1900);
 const starter=[{period:'1861',number:6},{period:'1860',number:7},{period:'1859',number:5},{period:'1858',number:4},{period:'1857',number:3},{period:'1856',number:3},{period:'1855',number:0},{period:'1854',number:1},{period:'1853',number:6},{period:'1852',number:7}];
 const suppliedHistoryNewestFirst=["BIG","SMALL","SMALL","SMALL","SMALL","BIG","SMALL","BIG","BIG","SMALL","SMALL","SMALL","BIG","SMALL","BIG","BIG","BIG","BIG","SMALL","SMALL","SMALL","BIG","SMALL","BIG","BIG","BIG","BIG","SMALL","BIG","BIG","BIG","BIG","BIG","BIG","BIG","SMALL","SMALL","BIG","SMALL","SMALL","BIG","SMALL","BIG","BIG","BIG","SMALL","BIG","SMALL","SMALL","SMALL","BIG","BIG","BIG","SMALL","SMALL","SMALL","SMALL","SMALL","BIG","BIG"];
-let state={round:-1,signal:'—',confidence:0,reason:'60 manually supplied past results loaded. Add each new DKWIN result to refresh the analysis.',history:[],actual:suppliedHistoryNewestFirst.map(size=>({size,at:Date.now()}))},lastRound=-1;
+let state={round:-1,signal:'—',confidence:0,reason:'60 manually supplied past results loaded. Add each new DKWIN result to refresh the analysis.',history:[],actual:[]},lastRound=-1;
 try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&Array.isArray(v.actual))state={...state,...v}}catch(e){}
 
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
