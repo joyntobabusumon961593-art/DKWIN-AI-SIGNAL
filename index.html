@@ -283,7 +283,7 @@ function analyze(period){
  for(let i=0;i<key.length;i++){hash^=key.charCodeAt(i);hash=Math.imul(hash,16777619)}
  hash^=hash>>>16;
  const signal=(hash&1)?'BIG':'SMALL';
- const confidence=55+(Math.abs(hash>>>1)%31);
+ const confidence=30+(Math.abs(hash>>>1)%61);
  return {signal,confidence,reason:'Auto-generated trend estimate; not live DKWIN data.'};
 }
 function getGamePeriod(nowMs=Date.now()+1000){
