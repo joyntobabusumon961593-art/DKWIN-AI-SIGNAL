@@ -68,15 +68,16 @@ try{alerts=localStorage.getItem(ALERT_KEY)==='1'}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
 function sizeOf(n){return Number(n)>=5?'BIG':'SMALL'}
 function analyze(){
- const a=state.actual.slice(0,10);if(a.length<8)return {signal:'NO SIGNAL',reason:'Need at least 8 actual results.'};
- const big=a.filter(x=>sizeOf(x.number)==='BIG').length,small=a.length-big;
- const recent=a.slice(0,5),recentBig=recent.filter(x=>sizeOf(x.number)==='BIG').length;
- const streak=a.reduce((n,x,i)=>i===0||sizeOf(x.number)===sizeOf(a[0].number)?n+1:n,0);
- const dominant=big>small?'BIG':'SMALL',gap=Math.abs(big-small);
- // Conservative filter: require a clear 10-result imbalance and recent agreement.
- if(gap<4)return {signal:'NO SIGNAL',reason:'Recent sample is mixed (no clear 10-result trend).'};
- if(recentBig<3&&dominant==='BIG'||recentBig>2&&dominant==='SMALL')return {signal:'NO SIGNAL',reason:'Recent 5 results do not support the longer trend.'};
- return {signal:dominant,reason:'Trend only; not a reliable prediction. Historical outcomes may be random.'};
+ const a=state.actual.slice(0,10);
+ if(!a.length)return {signal:'NO SIGNAL',reason:'No historical results available.'};
+ // Weighted trend estimate: recent outcomes carry more weight than older ones.
+ let score=0;
+ a.forEach((x,i)=>{const weight=Math.max(1,6-i);score+=(sizeOf(x.number)==='BIG'?1:-1)*weight});
+ const recent=a.slice(0,3).reduce((s,x)=>s+(sizeOf(x.number)==='BIG'?1:-1),0);
+ score+=recent*2;
+ const signal=score>=0?'BIG':'SMALL';
+ const strength=Math.abs(score);
+ return {signal,reason:'Automatic trend estimate from saved results (strength '+strength+'). Not a guaranteed prediction; update actual results regularly.'};
 }
 function notifySignal(){if(!alerts||state.signal==='NO SIGNAL')return;if(navigator.vibrate)navigator.vibrate([100,50,100]);}
 function getGamePeriod(nowMs=Date.now()+1000){
