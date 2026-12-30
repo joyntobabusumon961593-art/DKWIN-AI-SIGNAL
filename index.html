@@ -276,28 +276,15 @@ try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&Array.isArray(v.
 
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
 function sizeOf(n){return Number(n)>=5?'BIG':'SMALL'}
-function analyze(){
- // Estimate a direction from manually entered historical results; this is not a live DKWIN feed or a winning probability.
- const data=Array.isArray(state.actual)?state.actual:[];
- if(!data.length)return {signal:'BIG',confidence:50,reason:'No result history yet. This is a neutral estimate; add actual results to update the trend.'};
- let bigWeight=0,totalWeight=0;
- data.slice(0,60).forEach((item,i)=>{const w=i<10?3:i<20?2:1;totalWeight+=w;if(item.size==='BIG')bigWeight+=w});
- const frequency=totalWeight?bigWeight/totalWeight:0.5;
- let afterBig=0,bigAfterBig=0,afterSmall=0,bigAfterSmall=0;
- // Data is newest first; pair older result -> newer result.
- for(let i=0;i<data.length-1&&i<59;i++){
-  const older=data[i+1]?.size,newer=data[i]?.size;
-  if(older==='BIG'){afterBig++;if(newer==='BIG')bigAfterBig++}
-  if(older==='SMALL'){afterSmall++;if(newer==='BIG')bigAfterSmall++}
- }
- const last=data[0]?.size;
- const transitionCount=last==='BIG'?afterBig:afterSmall;
- const transitionBig=last==='BIG'?bigAfterBig:bigAfterSmall;
- const transitionRate=transitionCount>=3?transitionBig/transitionCount:frequency;
- const score=Math.max(0,Math.min(1,frequency*0.65+transitionRate*0.35));
- const signal=score>=0.5?'BIG':'SMALL';
- const strength=Math.max(50,Math.min(95,Math.round(50+Math.abs(score-0.5)*90)));
- return {signal,confidence:strength,reason:'Historical trend estimate from '+Math.min(data.length,60)+' manually entered results. Trend strength is not a win probability; outcomes can be random.'};
+function analyze(period){
+ // Auto-generated demo trend only. It is not based on live DKWIN results and is not a winning probability.
+ const key=String(period||Date.now());
+ let hash=2166136261;
+ for(let i=0;i<key.length;i++){hash^=key.charCodeAt(i);hash=Math.imul(hash,16777619)}
+ hash^=hash>>>16;
+ const signal=(hash&1)?'BIG':'SMALL';
+ const confidence=55+(Math.abs(hash>>>1)%31);
+ return {signal,confidence,reason:'Auto-generated trend estimate; not live DKWIN data.'};
 }
 function getGamePeriod(nowMs=Date.now()+1000){
  const now=new Date(nowMs),start=new Date(now.getFullYear(),now.getMonth(),now.getDate(),6,0,0,0);
@@ -306,7 +293,7 @@ function getGamePeriod(nowMs=Date.now()+1000){
  const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');
  return {period:y+m+day+'100005'+String(index).padStart(4,'0'),remainingMs:30000-(elapsed%30000),progress:(elapsed%30000)/30000};
 }
-function cycle(){const p=getGamePeriod();if(state.round!==p.period){state.round=p.period;const result=analyze();state.signal=result.signal;state.confidence=result.confidence;state.reason=result.reason;state.history.unshift({round:p.period,signal:state.signal,time:Date.now(),confidence:state.confidence});state.history=state.history.filter(x=>x.time&&Date.now()-x.time<86400000);save();render();lastRound=p.period}}
+function cycle(){const p=getGamePeriod();if(state.round!==p.period){state.round=p.period;const result=analyze(p.period);state.signal=result.signal;state.confidence=result.confidence;state.reason=result.reason;state.history.unshift({round:p.period,signal:state.signal,time:Date.now(),confidence:state.confidence});state.history=state.history.filter(x=>x.time&&Date.now()-x.time<86400000);save();render();lastRound=p.period}}
 function render(){
  state.history=state.history.filter(x=>x.time&&Date.now()-x.time<86400000);save();
  const el=$('signal');el.textContent=state.signal;el.className='signal'+(state.signal==='SMALL'?' small':'')+(state.signal==='NO SIGNAL'?' nosignal':'');el.style.fontSize=state.signal==='NO SIGNAL'?'34px':'';el.style.animation='none';void el.offsetWidth;el.style.animation='';
