@@ -166,16 +166,9 @@ try{alerts=localStorage.getItem(ALERT_KEY)==='1'}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
 function sizeOf(n){return Number(n)>=5?'BIG':'SMALL'}
 function analyze(){
- const a=state.actual.slice(0,10);
- if(!a.length)return {signal:'NO SIGNAL',reason:'No historical results available.'};
- // Weighted trend estimate: recent outcomes carry more weight than older ones.
- let score=0;
- a.forEach((x,i)=>{const weight=Math.max(1,6-i);score+=(sizeOf(x.number)==='BIG'?1:-1)*weight});
- const recent=a.slice(0,3).reduce((s,x)=>s+(sizeOf(x.number)==='BIG'?1:-1),0);
- score+=recent*2;
- const signal=score>=0?'BIG':'SMALL';
- const strength=Math.abs(score);
- return {signal,reason:'Automatic trend estimate from saved results (strength '+strength+'). Not a guaranteed prediction; update actual results regularly.'};
+ // Random BIG/SMALL selection once per new period.
+ const signal=Math.random()<0.5?'BIG':'SMALL';
+ return {signal,reason:'Random BIG/SMALL signal. This is not based on live DKWIN results and is not a guaranteed prediction.'};
 }
 function notifySignal(){if(!alerts||state.signal==='NO SIGNAL')return;if(navigator.vibrate)navigator.vibrate([100,50,100]);}
 function getGamePeriod(nowMs=Date.now()+1000){
