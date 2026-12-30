@@ -241,7 +241,7 @@ body{background:radial-gradient(ellipse at 50% -18%,#164b73 0,transparent 43%),r
 
 
 /* Confidence meter and low-confidence safety state */
-.confidence-card{margin-top:11px;padding:14px 15px;border:1px solid #28506c;border-radius:15px;background:linear-gradient(145deg,#10263b,#091827);box-shadow:0 8px 20px #0003}
+.confidence-card{margin-top:11px;padding:13px 15px;border:1px solid #28506c;border-radius:15px;background:linear-gradient(145deg,#10263b,#091827);box-shadow:0 8px 20px #0003}.signal-direction-card{text-align:center;padding:13px 15px 12px}.direction-caption{font-size:8px;font-weight:850;letter-spacing:2px;color:#9bc2d9}.direction-value{display:inline-block;margin-top:7px;padding:5px 24px;border-radius:9px;border:1px solid #167b50;background:#0b3828;color:#38f18c;font-size:22px;font-weight:1000;letter-spacing:1.5px;text-shadow:0 0 15px #20ef8050}.direction-value.small-direction{color:#ff687b;background:#421b28;border-color:#9e354b;text-shadow:0 0 15px #ff405b50}.direction-sub{margin-top:6px;color:#7899b0;font-size:7px;font-weight:800;letter-spacing:2px}
 .confidence-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .confidence-label{font-size:9px;font-weight:850;letter-spacing:1.5px;color:#9bc2d9}
 .confidence-value{font-size:22px;font-weight:900;color:#ffcf63;font-variant-numeric:tabular-nums}
@@ -250,7 +250,7 @@ body{background:radial-gradient(ellipse at 50% -18%,#164b73 0,transparent 43%),r
 .confidence-note{font-size:10px;color:#a9bfd0;margin-top:9px;line-height:1.5}
 .confidence-badge{font-size:8px;font-weight:900;letter-spacing:1px;padding:5px 8px;border-radius:6px;border:1px solid #7b6330;background:#302712;color:#ffdb83}
 .signal.nosignal{font-size:34px!important;letter-spacing:-1px;color:#ffcf63;text-shadow:0 0 18px #ffcf6340}
-@media(max-width:380px){.confidence-card{padding:12px}.confidence-value{font-size:20px}}
+@media(max-width:380px){.confidence-card{padding:12px}.direction-value{font-size:20px}}
 
 </style>
 </head>
@@ -260,7 +260,7 @@ body{background:radial-gradient(ellipse at 50% -18%,#164b73 0,transparent 43%),r
 <div class="heading"><div><h1>Big or Small</h1><p>Automatic trend signal display</p></div><div class="chip">30 SEC</div></div>
 <section class="maincard"><div class="overline">✦ &nbsp; YOUR LIVE SIGNAL &nbsp; ✦</div><div class="signalwrap"><div class="orbit"></div><div class="signal" id="signal">BIG</div></div><div class="divider"></div>
 <div class="stats"><div class="stat"><div class="statlabel">DKWIN PERIOD</div><div class="statvalue round" id="round">—</div></div><div class="stat"><div class="statlabel">NEXT SIGNAL IN</div><div class="statvalue" id="timer">00:30</div><div class="progress"><span id="progress"></span></div></div></div></section>
-<section class="confidence-card"><div class="confidence-top"><div class="confidence-label">TREND STRENGTH</div><div class="confidence-value" id="confidenceValue">0%</div></div><div class="confidence-track"><div class="confidence-fill" id="confidenceFill"></div></div><div class="confidence-top" style="margin-top:10px"><span class="confidence-note" id="confidenceNote">Waiting for verified DKWIN results</span><span class="confidence-badge" id="confidenceBadge">NO DATA</span></div></section>
+<section class="confidence-card signal-direction-card"><div class="direction-caption">CURRENT SIGNAL DIRECTION</div><div class="direction-value" id="confidenceValue">BIG</div><div class="direction-sub">AUTOMATIC SIGNAL</div></section>
 <section class="summary"><div class="summarybox"><span>TOTAL</span><b id="total">0</b></div><div class="summarybox"><span>BIG</span><b class="bignum" id="bigCount">0</b></div><div class="summarybox"><span>SMALL</span><b class="smallnum" id="smallCount">0</b></div></section>
 
 <section class="history"><div class="historytop"><b>SIGNAL HISTORY</b><span id="historyCount">0 / 24H</span></div><div class="historylist" id="history"><div class="empty">Waiting for signals…</div></div></section>
@@ -312,9 +312,7 @@ function render(){
  const el=$('signal');el.textContent=state.signal;el.className='signal'+(state.signal==='SMALL'?' small':'')+(state.signal==='NO SIGNAL'?' nosignal':'');el.style.fontSize=state.signal==='NO SIGNAL'?'34px':'';el.style.animation='none';void el.offsetWidth;el.style.animation='';
  $('round').textContent=String(state.round);const h=state.history;
  const score=Number.isFinite(state.confidence)?state.confidence:0;
- $('confidenceValue').textContent=score+'%';$('confidenceFill').style.width=score+'%';
- $('confidenceNote').textContent='';$('confidenceNote').style.display='none';
- $('confidenceBadge').textContent=score>=75?'STRONG TREND':score>=60?'TREND':'WEAK TREND';
+ const direction=$('confidenceValue');direction.textContent=state.signal;direction.className='direction-value'+(state.signal==='SMALL'?' small-direction':'');
  
  $('historyCount').textContent=h.length+' / 24H';$('total').textContent=h.length;
  $('bigCount').textContent=h.filter(x=>x.signal==='BIG').length;
