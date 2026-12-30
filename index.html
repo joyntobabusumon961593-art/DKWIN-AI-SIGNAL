@@ -157,7 +157,7 @@ body.app-ready #introSplash{opacity:0;visibility:hidden;transition:opacity .65s 
 <div class="foot">DKWIN SIGNAL · WINGO 30S</div>
 </main>
 <script>
-const $=id=>document.getElementById(id),KEY='dkwin_analysis_state_v3',ALERT_KEY='dkwin_signal_alerts_v1';
+const $=id=>document.getElementById(id),KEY='dkwin_analysis_state_v4',ALERT_KEY='dkwin_signal_alerts_v1';
 setTimeout(()=>{document.body.classList.add('app-ready');setTimeout(()=>document.getElementById('introSplash')?.remove(),750)},1900);
 const starter=[{period:'1861',number:6},{period:'1860',number:7},{period:'1859',number:5},{period:'1858',number:4},{period:'1857',number:3},{period:'1856',number:3},{period:'1855',number:0},{period:'1854',number:1},{period:'1853',number:6},{period:'1852',number:7}];
 let state={round:-1,signal:'NO SIGNAL',history:[],actual:starter},alerts=false,lastRound=-1;
