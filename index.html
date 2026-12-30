@@ -20,8 +20,6 @@
 <div class="stats"><div class="stat"><div class="statlabel">ROUND</div><div class="statvalue round" id="round">—</div></div><div class="stat"><div class="statlabel">NEXT SIGNAL IN</div><div class="statvalue" id="timer">00:30</div><div class="progress"><span id="progress"></span></div></div></div>
 </section>
 <section class="history"><div class="historytop"><b>RECENT SIGNALS</b><span>PREVIOUS 5</span></div><div class="list" id="history"></div></section>
-<p class="note">Random demo only. Not connected to DKWIN and not a prediction.</p>
-<footer class="foot">INDEPENDENT RANDOM GENERATOR</footer>
 </main>
 <script>
 const $=id=>document.getElementById(id),KEY='dkwin_random_signal_state_v1';let state={round:-1,signal:'BIG',history:[]};try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&Array.isArray(v.history))state=v}catch(e){}
