@@ -64,7 +64,7 @@ try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&Array.isArray(v.
 try{alerts=localStorage.getItem(ALERT_KEY)==='1'}catch(e){}
 function makeSignal(){return Math.random()<.5?'BIG':'SMALL'}
 function notifySignal(){if(!alerts)return;if(navigator.vibrate)navigator.vibrate([100,50,100]);try{const Ctx=window.AudioContext||window.webkitAudioContext;if(Ctx){const ctx=new Ctx(),osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.value=state.signal==='BIG'?740:520;gain.gain.setValueAtTime(.0001,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.12,ctx.currentTime+.02);gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.22);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.24);osc.onended=()=>ctx.close()}}catch(e){}}
-function getGamePeriod(nowMs=Date.now()){
+function getGamePeriod(nowMs=Date.now()+1000){
  const now=new Date(nowMs);
  const start=new Date(now.getFullYear(),now.getMonth(),now.getDate(),6,0,0,0);
  if(nowMs<start.getTime())start.setDate(start.getDate()-1);
