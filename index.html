@@ -182,10 +182,10 @@ function cycle(){const p=getGamePeriod();if(state.round!==p.period){state.round=
 function render(){
  const el=$('signal');el.textContent=state.signal;el.className='signal'+(state.signal==='SMALL'?' small':'');el.style.fontSize=state.signal==='NO SIGNAL'?'36px':'';el.style.animation='none';void el.offsetWidth;el.style.animation='';
  $('round').textContent=String(state.round);const h=state.history.slice(0,50);
- $('historyCount').textContent=h.length+' / 50';$('total').textContent=state.actual.length;
- $('bigCount').textContent=state.actual.filter(x=>sizeOf(x.number)==='BIG').length;
- $('smallCount').textContent=state.actual.filter(x=>sizeOf(x.number)==='SMALL').length;
- $('history').innerHTML=state.actual.slice(0,50).map(x=>'<div class="historyrow"><small>PERIOD '+x.period+' · NUMBER '+x.number+'</small><strong class="pill '+sizeOf(x.number).toLowerCase()+'">'+sizeOf(x.number)+'</strong></div>').join('');
+ $('historyCount').textContent=h.length+' / 50';$('total').textContent=h.length;
+ $('bigCount').textContent=h.filter(x=>x.signal==='BIG').length;
+ $('smallCount').textContent=h.filter(x=>x.signal==='SMALL').length;
+ $('history').innerHTML=h.length?h.map(x=>'<div class="historyrow"><small>PERIOD '+x.round+'</small><strong class="pill '+String(x.signal).toLowerCase()+'">'+x.signal+'</strong></div>').join(''):'<div class="empty">Waiting for signals…</div>';
 
 }
 function updateAlerts(){const b=$('alerts');b.textContent=alerts?'ALERTS ON':'ALERTS OFF';b.classList.toggle('on',alerts);b.setAttribute('aria-pressed',String(alerts))}
