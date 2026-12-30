@@ -241,7 +241,7 @@ body{background:radial-gradient(ellipse at 50% -18%,#164b73 0,transparent 43%),r
 
 
 /* Confidence meter and low-confidence safety state */
-.confidence-card{margin-top:11px;padding:13px 15px;border:1px solid #28506c;border-radius:15px;background:linear-gradient(145deg,#10263b,#091827);box-shadow:0 8px 20px #0003}.signal-direction-card{text-align:center;padding:13px 15px 12px}.direction-caption{font-size:8px;font-weight:850;letter-spacing:2px;color:#9bc2d9}.direction-value{display:inline-block;margin-top:7px;padding:5px 24px;border-radius:9px;border:1px solid #167b50;background:#0b3828;color:#38f18c;font-size:22px;font-weight:1000;letter-spacing:1.5px;text-shadow:0 0 15px #20ef8050}.direction-value.small-direction{color:#ff687b;background:#421b28;border-color:#9e354b;text-shadow:0 0 15px #ff405b50}.direction-sub{margin-top:6px;color:#7899b0;font-size:7px;font-weight:800;letter-spacing:2px}
+.confidence-card{margin-top:11px;padding:13px 15px;border:1px solid #28506c;border-radius:15px;background:linear-gradient(145deg,#10263b,#091827);box-shadow:0 8px 20px #0003}.win-score{position:relative;display:flex;justify-content:center;align-items:baseline;gap:7px;margin:12px auto -5px;color:#9bc2d9}.win-score span{font-size:8px;font-weight:900;letter-spacing:1.6px}.win-score b{font-size:17px;font-weight:950;color:#ffcf63;font-variant-numeric:tabular-nums;text-shadow:0 0 12px #ffcf6340}
 .confidence-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .confidence-label{font-size:9px;font-weight:850;letter-spacing:1.5px;color:#9bc2d9}
 .confidence-value{font-size:22px;font-weight:900;color:#ffcf63;font-variant-numeric:tabular-nums}
@@ -258,9 +258,9 @@ body{background:radial-gradient(ellipse at 50% -18%,#164b73 0,transparent 43%),r
 <div class="powered">POWERED BY <span>JOYNTO</span> ✦</div>
 <header class="header"><div class="identity"><img class="symbol" src="/logo.svg" alt="DKWIN crown logo" width="45" height="45"><div><div class="name">DKWIN SIGNAL</div><div class="tagline">WINGO / 30S</div></div></div><div class="actions"><div class="status">AUTO ON</div></div></header>
 <div class="heading"><div><h1>Big or Small</h1><p>Automatic trend signal display</p></div><div class="chip">30 SEC</div></div>
-<section class="maincard"><div class="overline">✦ &nbsp; YOUR LIVE SIGNAL &nbsp; ✦</div><div class="signalwrap"><div class="orbit"></div><div class="signal" id="signal">BIG</div></div><div class="divider"></div>
+<section class="maincard"><div class="overline">✦ &nbsp; YOUR LIVE SIGNAL &nbsp; ✦</div><div class="win-score"><span>TREND %</span><b id="confidenceValue">0%</b></div><div class="signalwrap"><div class="orbit"></div><div class="signal" id="signal">BIG</div></div><div class="divider"></div>
 <div class="stats"><div class="stat"><div class="statlabel">DKWIN PERIOD</div><div class="statvalue round" id="round">—</div></div><div class="stat"><div class="statlabel">NEXT SIGNAL IN</div><div class="statvalue" id="timer">00:30</div><div class="progress"><span id="progress"></span></div></div></div></section>
-<section class="confidence-card signal-direction-card"><div class="direction-caption">CURRENT SIGNAL DIRECTION</div><div class="direction-value" id="confidenceValue">BIG</div><div class="direction-sub">AUTOMATIC SIGNAL</div></section>
+
 <section class="summary"><div class="summarybox"><span>TOTAL</span><b id="total">0</b></div><div class="summarybox"><span>BIG</span><b class="bignum" id="bigCount">0</b></div><div class="summarybox"><span>SMALL</span><b class="smallnum" id="smallCount">0</b></div></section>
 
 <section class="history"><div class="historytop"><b>SIGNAL HISTORY</b><span id="historyCount">0 / 24H</span></div><div class="historylist" id="history"><div class="empty">Waiting for signals…</div></div></section>
@@ -312,7 +312,7 @@ function render(){
  const el=$('signal');el.textContent=state.signal;el.className='signal'+(state.signal==='SMALL'?' small':'')+(state.signal==='NO SIGNAL'?' nosignal':'');el.style.fontSize=state.signal==='NO SIGNAL'?'34px':'';el.style.animation='none';void el.offsetWidth;el.style.animation='';
  $('round').textContent=String(state.round);const h=state.history;
  const score=Number.isFinite(state.confidence)?state.confidence:0;
- const direction=$('confidenceValue');direction.textContent=state.signal;direction.className='direction-value'+(state.signal==='SMALL'?' small-direction':'');
+ $('confidenceValue').textContent=score+'%';
  
  $('historyCount').textContent=h.length+' / 24H';$('total').textContent=h.length;
  $('bigCount').textContent=h.filter(x=>x.signal==='BIG').length;
