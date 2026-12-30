@@ -55,31 +55,50 @@ body{background:radial-gradient(ellipse at 50% -10%,#4a1680 0,transparent 38%),r
 <section class="maincard"><div class="overline">✦ &nbsp; YOUR LIVE SIGNAL &nbsp; ✦</div><div class="signalwrap"><div class="orbit"></div><div class="signal" id="signal">BIG</div></div><div class="divider"></div>
 <div class="stats"><div class="stat"><div class="statlabel">DKWIN PERIOD</div><div class="statvalue round" id="round">—</div></div><div class="stat"><div class="statlabel">NEXT SIGNAL IN</div><div class="statvalue" id="timer">00:30</div><div class="progress"><span id="progress"></span></div></div></div></section>
 <section class="summary"><div class="summarybox"><span>TOTAL</span><b id="total">0</b></div><div class="summarybox"><span>BIG</span><b class="bignum" id="bigCount">0</b></div><div class="summarybox"><span>SMALL</span><b class="smallnum" id="smallCount">0</b></div></section>
+<section class="history" style="margin-top:12px"><div class="historytop"><b>ACTUAL RESULT INPUT</b><span>Enter latest DKWIN result</span></div><div style="display:flex;gap:8px;align-items:center"><select id="actualNumber" aria-label="Actual DKWIN number" style="flex:1;min-width:0;padding:12px;border-radius:9px;background:#160d31;border:1px solid #6334a8;color:#fff;font-size:15px"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select><button id="addActual" type="button" style="flex:2;padding:12px;border:0;border-radius:9px;background:#42ff79;color:#07130b;font-weight:900">ADD RESULT</button></div><p id="analysisNote" style="font-size:10px;line-height:1.5;color:#b9a8d7;margin:10px 0 0">Initial sample: 10 previous results. Add each new actual result after the round ends.</p></section>
 <section class="history"><div class="historytop"><b>SIGNAL HISTORY</b><span id="historyCount">0 / 50</span></div><div class="historylist" id="history"><div class="empty">Waiting for signals…</div></div></section>
 <div class="foot">DKWIN SIGNAL · WINGO 30S</div>
 </main>
 <script>
-const $=id=>document.getElementById(id),KEY='dkwin_random_signal_state_v2',ALERT_KEY='dkwin_signal_alerts_v1';let state={round:-1,signal:'BIG',history:[]},alerts=false,lastRound=-1;
-try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&Array.isArray(v.history))state=v}catch(e){}
+const $=id=>document.getElementById(id),KEY='dkwin_analysis_state_v3',ALERT_KEY='dkwin_signal_alerts_v1';
+const starter=[{period:'1861',number:6},{period:'1860',number:7},{period:'1859',number:5},{period:'1858',number:4},{period:'1857',number:3},{period:'1856',number:3},{period:'1855',number:0},{period:'1854',number:1},{period:'1853',number:6},{period:'1852',number:7}];
+let state={round:-1,signal:'NO SIGNAL',history:[],actual:starter},alerts=false,lastRound=-1;
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&Array.isArray(v.actual))state={...state,...v}}catch(e){}
 try{alerts=localStorage.getItem(ALERT_KEY)==='1'}catch(e){}
-function makeSignal(){return Math.random()<.5?'BIG':'SMALL'}
-function notifySignal(){if(!alerts)return;if(navigator.vibrate)navigator.vibrate([100,50,100]);try{const Ctx=window.AudioContext||window.webkitAudioContext;if(Ctx){const ctx=new Ctx(),osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.value=state.signal==='BIG'?740:520;gain.gain.setValueAtTime(.0001,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.12,ctx.currentTime+.02);gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.22);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.24);osc.onended=()=>ctx.close()}}catch(e){}}
-function getGamePeriod(nowMs=Date.now()+1000){
- const now=new Date(nowMs);
- const start=new Date(now.getFullYear(),now.getMonth(),now.getDate(),6,0,0,0);
- if(nowMs<start.getTime())start.setDate(start.getDate()-1);
- const elapsed=nowMs-start.getTime();
- const index=Math.floor(elapsed/30000)+1;
- const d=start;
- const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');
- const period=y+ m + day + '100005' + String(index).padStart(4,'0');
- const phase=elapsed%30000;
- return {period,index,remainingMs:30000-phase,progress:phase/30000};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function sizeOf(n){return Number(n)>=5?'BIG':'SMALL'}
+function analyze(){
+ const a=state.actual.slice(0,10);if(a.length<8)return {signal:'NO SIGNAL',reason:'Need at least 8 actual results.'};
+ const big=a.filter(x=>sizeOf(x.number)==='BIG').length,small=a.length-big;
+ const recent=a.slice(0,5),recentBig=recent.filter(x=>sizeOf(x.number)==='BIG').length;
+ const streak=a.reduce((n,x,i)=>i===0||sizeOf(x.number)===sizeOf(a[0].number)?n+1:n,0);
+ const dominant=big>small?'BIG':'SMALL',gap=Math.abs(big-small);
+ // Conservative filter: require a clear 10-result imbalance and recent agreement.
+ if(gap<4)return {signal:'NO SIGNAL',reason:'Recent sample is mixed (no clear 10-result trend).'};
+ if(recentBig<3&&dominant==='BIG'||recentBig>2&&dominant==='SMALL')return {signal:'NO SIGNAL',reason:'Recent 5 results do not support the longer trend.'};
+ return {signal:dominant,reason:'Trend only; not a reliable prediction. Historical outcomes may be random.'};
 }
-function cycle(){const p=getGamePeriod();if(state.round!==p.period){state.round=p.period;state.signal=makeSignal();state.history.unshift({round:p.period,signal:state.signal});state.history=state.history.slice(0,50);try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}render();if(lastRound!==-1)notifySignal();lastRound=p.period}}
-function render(){const el=$('signal');el.textContent=state.signal;el.className='signal'+(state.signal==='SMALL'?' small':'');el.style.animation='none';void el.offsetWidth;el.style.animation='';$('round').textContent=String(state.round);const h=state.history.slice(0,50);$('historyCount').textContent=h.length+' / 50';$('total').textContent=h.length;$('bigCount').textContent=h.filter(x=>x.signal==='BIG').length;$('smallCount').textContent=h.filter(x=>x.signal==='SMALL').length;$('history').innerHTML=h.map(x=>'<div class="historyrow"><small>PERIOD '+x.round+'</small><strong class="pill '+x.signal.toLowerCase()+'">'+x.signal+'</strong></div>').join('')||'<div class="empty">Waiting for signals…</div>'}
+function notifySignal(){if(!alerts||state.signal==='NO SIGNAL')return;if(navigator.vibrate)navigator.vibrate([100,50,100]);}
+function getGamePeriod(nowMs=Date.now()+1000){
+ const now=new Date(nowMs),start=new Date(now.getFullYear(),now.getMonth(),now.getDate(),6,0,0,0);
+ if(nowMs<start.getTime())start.setDate(start.getDate()-1);
+ const elapsed=nowMs-start.getTime(),index=Math.floor(elapsed/30000)+1,d=start;
+ const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');
+ return {period:y+m+day+'100005'+String(index).padStart(4,'0'),remainingMs:30000-(elapsed%30000),progress:(elapsed%30000)/30000};
+}
+function cycle(){const p=getGamePeriod();if(state.round!==p.period){state.round=p.period;const result=analyze();state.signal=result.signal;state.reason=result.reason;state.history.unshift({round:p.period,signal:state.signal});state.history=state.history.slice(0,50);save();render();if(lastRound!==-1)notifySignal();lastRound=p.period}}
+function render(){
+ const el=$('signal');el.textContent=state.signal;el.className='signal'+(state.signal==='SMALL'?' small':'');el.style.fontSize=state.signal==='NO SIGNAL'?'36px':'';el.style.animation='none';void el.offsetWidth;el.style.animation='';
+ $('round').textContent=String(state.round);const h=state.history.slice(0,50);
+ $('historyCount').textContent=h.length+' / 50';$('total').textContent=state.actual.length;
+ $('bigCount').textContent=state.actual.filter(x=>sizeOf(x.number)==='BIG').length;
+ $('smallCount').textContent=state.actual.filter(x=>sizeOf(x.number)==='SMALL').length;
+ $('history').innerHTML=state.actual.slice(0,50).map(x=>'<div class="historyrow"><small>PERIOD '+x.period+' · NUMBER '+x.number+'</small><strong class="pill '+sizeOf(x.number).toLowerCase()+'">'+sizeOf(x.number)+'</strong></div>').join('');
+ $('analysisNote').textContent=(state.reason||analyze().reason)+' Add each new actual DKWIN result after the round ends.';
+}
 function updateAlerts(){const b=$('alerts');b.textContent=alerts?'ALERTS ON':'ALERTS OFF';b.classList.toggle('on',alerts);b.setAttribute('aria-pressed',String(alerts))}
-$('alerts').addEventListener('click',()=>{alerts=!alerts;try{localStorage.setItem(ALERT_KEY,alerts?'1':'0')}catch(e){}updateAlerts();if(alerts){if(navigator.vibrate)navigator.vibrate(60);try{const Ctx=window.AudioContext||window.webkitAudioContext;if(Ctx){const c=new Ctx(),o=c.createOscillator(),g=c.createGain();o.frequency.value=660;g.gain.value=.08;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.12);o.onended=()=>c.close()}}catch(e){}}});
-function tick(){cycle();const p=getGamePeriod();const left=Math.ceil(p.remainingMs/1000);$('timer').textContent='00:'+String(left).padStart(2,'0');$('progress').style.width=((1-p.progress)*100)+'%'}
-updateAlerts();cycle();tick();setInterval(tick,250);
+$('addActual').addEventListener('click',()=>{const n=Number($('actualNumber').value);const last=state.actual[0];const period=String(Number(last.period)+1);state.actual.unshift({period,number:n});state.actual=state.actual.slice(0,100);const r=analyze();state.signal=r.signal;state.reason=r.reason;save();render()});
+$('alerts').addEventListener('click',()=>{alerts=!alerts;try{localStorage.setItem(ALERT_KEY,alerts?'1':'0')}catch(e){}updateAlerts();if(alerts&&navigator.vibrate)navigator.vibrate(60)});
+function tick(){cycle();const p=getGamePeriod();$('timer').textContent='00:'+String(Math.ceil(p.remainingMs/1000)).padStart(2,'0');$('progress').style.width=((1-p.progress)*100)+'%'}
+updateAlerts();render();cycle();tick();setInterval(tick,250);
 </script></body></html>
