@@ -143,6 +143,54 @@ body.app-ready #introSplash{opacity:0;visibility:hidden;transition:opacity .65s 
 @keyframes introPulse{to{transform:scale(1.06);box-shadow:0 0 42px #ffd21a80,0 12px 35px #0008}}
 @keyframes introLoad{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
 @media(prefers-reduced-motion:reduce){#introSplash:before,#introSplash:after,.intro-content,.intro-logo,.intro-line:after{animation:none}}
+
+/* New midnight-blue signal terminal design */
+:root{--bg:#07111f;--surface:#0d1b2b;--line:#203b54;--muted:#8ea7bd;--white:#f4f9ff;--lime:#24e879;--pink:#ff465f;--gold:#39c8ff}
+body{background:radial-gradient(ellipse at 50% -15%,#123d66 0,transparent 42%),radial-gradient(ellipse at 100% 70%,#102b49 0,transparent 34%),linear-gradient(160deg,#06101d,#091827 58%,#050c16);background-attachment:fixed;color:#f4f9ff}
+.shell{width:min(500px,100%);padding:18px 14px 30px}
+.powered{border:1px solid #245477;border-radius:9px;background:linear-gradient(110deg,#0d2942,#101b2c);box-shadow:0 0 22px #27baff18;color:#c5e8ff;letter-spacing:2px}
+.powered span{color:#42d2ff;text-shadow:0 0 12px #42d2ff70}
+.header{padding:13px 14px;margin-bottom:20px;border:1px solid #23435d;border-radius:16px;background:linear-gradient(120deg,#10243a,#0b1929);box-shadow:0 10px 26px #0005}
+.symbol{border-radius:13px;background:linear-gradient(145deg,#55dcff,#147eb5);box-shadow:0 0 20px #2bbdff40;filter:none}
+.name{color:#f4faff;letter-spacing:1.8px}.tagline{color:#75b9dc}
+.status{background:#0c3028;border-color:#167a52;color:#45f59a}
+.status:before{background:#32ed8a;box-shadow:0 0 9px #32ed8a}
+.alertbtn{background:#12263a;border-color:#31536d;color:#b9d8ed}
+.alertbtn.on{background:#103b35;border-color:#25a878;color:#65ffc0}
+.heading h1{color:#f6fbff;font-size:24px}.heading p{color:#91a9bf}
+.chip{border-color:#28618a;background:#0d2b43;color:#78d9ff;border-radius:8px}
+.maincard{border:1px solid #28506c;border-radius:24px;background:linear-gradient(145deg,#10263b 0%,#0b1a2a 60%,#091523 100%);box-shadow:0 20px 48px #0008,0 0 30px #1b9ddd12;padding-top:25px}
+.maincard:before{background:#20bfff14;width:250px;height:250px;top:65px}
+.overline{color:#8bc9e9;letter-spacing:2.5px}
+.orbit{border-color:#32c8ff55;box-shadow:0 0 0 12px #24baff0d,0 0 0 26px #24baff08}
+.orbit:after{border-color:#5bd6ff75}
+.signal{color:#20ef80;text-shadow:0 0 18px #20ef8080,0 0 46px #20ef8040;letter-spacing:-3px}
+.signal.small{color:#ff405b;text-shadow:0 0 18px #ff405b90,0 0 46px #ff405b45}
+.divider{background:linear-gradient(90deg,transparent,#2b6689,transparent)}
+.stat{border:1px solid #25445e;background:#0a1928;border-radius:13px}
+.statlabel{color:#8eacc2}.statvalue{color:#f5fbff}
+.progress{background:#1b3449}.progress span{background:linear-gradient(90deg,#20bfff,#56e6ff)}
+.summarybox{border:1px solid #25445e;background:linear-gradient(145deg,#10243a,#0a1726);border-radius:13px;box-shadow:0 5px 16px #0003}
+.summarybox span{color:#8eacc2}.summarybox b{color:#f5fbff}
+.summarybox .bignum{color:#20ef80}.summarybox .smallnum{color:#ff536a}
+.history{border:1px solid #25445e;background:linear-gradient(145deg,#102239,#0a1726);border-radius:18px;box-shadow:0 10px 26px #0004}
+.historytop b{color:#f5fbff;letter-spacing:1.5px}.historytop span{color:#8eacc2}
+.historyrow{background:#0c1c2c;border:1px solid #203c54;border-radius:11px;padding:11px 13px}
+.historyrow small{color:#9ab3c7}
+.pill.big{color:#38f18c;background:#0b3828;border-color:#167b50}
+.pill.small{color:#ff687b;background:#421b28;border-color:#9e354b}
+.empty{color:#829db3}
+.foot{color:#6794b3;letter-spacing:2px}
+#introSplash{background:radial-gradient(circle at 50% 42%,#123d60 0,#091827 42%,#050b13 80%)}
+#introSplash:before,#introSplash:after{border-color:#35caff45}
+#introSplash:after{border-color:#35caff25}
+.intro-logo{background:linear-gradient(145deg,#69e3ff,#137ab4);box-shadow:0 0 30px #25bdff60,0 12px 35px #0008}
+.intro-sub{color:#5bd7ff}
+.intro-line{background:#19364b}
+.intro-line:after{background:#39caff;box-shadow:0 0 12px #39caff}
+@keyframes introPulse{to{transform:scale(1.06);box-shadow:0 0 42px #25bdff80,0 12px 35px #0008}}
+@media(max-width:360px){.shell{padding:14px 10px 24px}.header{padding:10px}.maincard{padding:20px 12px 15px}}
+
 </style>
 </head>
 <body><div id="introSplash" aria-label="DKWIN SIGNAL loading"><div class="intro-content"><img class="intro-logo" src="/logo.svg" alt="DKWIN"><div class="intro-title">DKWIN SIGNAL</div><div class="intro-sub">POWERED BY JOYNTO ✦</div><div class="intro-line"></div></div></div><main class="shell">
