@@ -51,11 +51,11 @@ body{background:radial-gradient(ellipse at 50% -10%,#4a1680 0,transparent 38%),r
 </head>
 <body><main class="shell">
 <header class="header"><div class="identity"><img class="symbol" src="/logo.svg" alt="DKWIN crown logo" width="45" height="45"><div><div class="name">DKWIN SIGNAL</div><div class="tagline">WINGO / 30S</div></div></div><div class="actions"><div class="status">AUTO ON</div><button class="alertbtn" id="alerts" type="button" aria-pressed="false">ALERTS OFF</button></div></header>
-<div class="heading"><div><h1>Big or Small</h1><p>Automatic signal display</p></div><div class="chip">30 SEC</div></div>
+<div class="heading"><div><h1>Big or Small</h1><p>Automatic trend signal display</p></div><div class="chip">30 SEC</div></div>
 <section class="maincard"><div class="overline">✦ &nbsp; YOUR LIVE SIGNAL &nbsp; ✦</div><div class="signalwrap"><div class="orbit"></div><div class="signal" id="signal">BIG</div></div><div class="divider"></div>
 <div class="stats"><div class="stat"><div class="statlabel">DKWIN PERIOD</div><div class="statvalue round" id="round">—</div></div><div class="stat"><div class="statlabel">NEXT SIGNAL IN</div><div class="statvalue" id="timer">00:30</div><div class="progress"><span id="progress"></span></div></div></div></section>
 <section class="summary"><div class="summarybox"><span>TOTAL</span><b id="total">0</b></div><div class="summarybox"><span>BIG</span><b class="bignum" id="bigCount">0</b></div><div class="summarybox"><span>SMALL</span><b class="smallnum" id="smallCount">0</b></div></section>
-<section class="history" style="margin-top:12px"><div class="historytop"><b>ACTUAL RESULT INPUT</b><span>Enter latest DKWIN result</span></div><div style="display:flex;gap:8px;align-items:center"><select id="actualNumber" aria-label="Actual DKWIN number" style="flex:1;min-width:0;padding:12px;border-radius:9px;background:#160d31;border:1px solid #6334a8;color:#fff;font-size:15px"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select><button id="addActual" type="button" style="flex:2;padding:12px;border:0;border-radius:9px;background:#42ff79;color:#07130b;font-weight:900">ADD RESULT</button></div><p id="analysisNote" style="font-size:10px;line-height:1.5;color:#b9a8d7;margin:10px 0 0">Initial sample: 10 previous results. Add each new actual result after the round ends.</p></section>
+
 <section class="history"><div class="historytop"><b>SIGNAL HISTORY</b><span id="historyCount">0 / 50</span></div><div class="historylist" id="history"><div class="empty">Waiting for signals…</div></div></section>
 <div class="foot">DKWIN SIGNAL · WINGO 30S</div>
 </main>
@@ -95,10 +95,10 @@ function render(){
  $('bigCount').textContent=state.actual.filter(x=>sizeOf(x.number)==='BIG').length;
  $('smallCount').textContent=state.actual.filter(x=>sizeOf(x.number)==='SMALL').length;
  $('history').innerHTML=state.actual.slice(0,50).map(x=>'<div class="historyrow"><small>PERIOD '+x.period+' · NUMBER '+x.number+'</small><strong class="pill '+sizeOf(x.number).toLowerCase()+'">'+sizeOf(x.number)+'</strong></div>').join('');
- $('analysisNote').textContent=(state.reason||analyze().reason)+' Add each new actual DKWIN result after the round ends.';
+
 }
 function updateAlerts(){const b=$('alerts');b.textContent=alerts?'ALERTS ON':'ALERTS OFF';b.classList.toggle('on',alerts);b.setAttribute('aria-pressed',String(alerts))}
-$('addActual').addEventListener('click',()=>{const n=Number($('actualNumber').value);const last=state.actual[0];const period=String(Number(last.period)+1);state.actual.unshift({period,number:n});state.actual=state.actual.slice(0,100);const r=analyze();state.signal=r.signal;state.reason=r.reason;save();render()});
+
 $('alerts').addEventListener('click',()=>{alerts=!alerts;try{localStorage.setItem(ALERT_KEY,alerts?'1':'0')}catch(e){}updateAlerts();if(alerts&&navigator.vibrate)navigator.vibrate(60)});
 function tick(){cycle();const p=getGamePeriod();$('timer').textContent='00:'+String(Math.ceil(p.remainingMs/1000)).padStart(2,'0');$('progress').style.width=((1-p.progress)*100)+'%'}
 updateAlerts();render();cycle();tick();setInterval(tick,250);
