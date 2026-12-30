@@ -12,12 +12,47 @@
 .summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.summarybox{border:1px solid #202a35;background:#0d131b;border-radius:13px;padding:12px 10px;text-align:center}.summarybox span{display:block;color:#82909f;font-size:8px;font-weight:800;letter-spacing:1px}.summarybox b{display:block;font-size:20px;margin-top:4px;font-variant-numeric:tabular-nums}.summarybox .bignum{color:var(--lime)}.summarybox .smallnum{color:var(--pink)}
 .history{margin-top:13px;padding:16px;border:1px solid #202a35;border-radius:18px;background:#0c1118}.historytop{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.historytop b{font-size:11px;letter-spacing:1.2px}.historytop span{font-size:9px;color:#748292}.historylist{display:grid;gap:7px;max-height:330px;overflow-y:auto;padding-right:3px}.historyrow{display:flex;justify-content:space-between;align-items:center;background:#111923;border:1px solid #202c38;border-radius:10px;padding:10px 12px}.historyrow small{font-size:9px;color:#82909f}.pill{font-size:9px;font-weight:900;letter-spacing:.5px;padding:5px 9px;border-radius:7px}.pill.big{color:var(--lime);background:#c6ff4d12;border:1px solid #c6ff4d30}.pill.small{color:var(--pink);background:#ff668512;border:1px solid #ff668530}.empty{text-align:center;color:#718092;font-size:11px;padding:18px}.foot{text-align:center;margin-top:19px;color:#485563;font-size:8px;letter-spacing:2px}
 @keyframes spin{to{transform:rotate(360deg)}}@keyframes pop{from{transform:scale(.88);opacity:.5}to{transform:scale(1);opacity:1}}@media(max-width:360px){.shell{padding:16px 11px}.maincard{padding:21px 13px 16px}.signalwrap{height:155px}.orbit{width:148px;height:148px}.signal{font-size:58px}.name{font-size:12px}.status{padding:7px 8px}}
+
+/* Premium compact neon treatment */
+:root{--bg:#07051a;--surface:#100c2b;--line:#38206f;--muted:#a49bbd;--white:#f8f5ff;--lime:#42ff79;--pink:#ff3e69;--gold:#ffd35c}
+body{background:radial-gradient(ellipse at 50% -10%,#4a1680 0,transparent 38%),radial-gradient(ellipse at 100% 65%,#32105c 0,transparent 35%),linear-gradient(155deg,#07051a,#09071e 58%,#12082a);background-attachment:fixed}
+.shell{width:min(480px,100%);padding:15px 13px 25px}
+.header{padding:3px 2px 19px}
+.symbol{height:45px;width:45px;border-radius:15px;background:linear-gradient(145deg,#ffe78b,#d78a16 55%,#8b4b09);color:#24113c;font-size:27px;box-shadow:0 0 25px #ffbd4548;border:1px solid #ffe7a0}
+.name{font-size:15px;letter-spacing:1.7px;color:#fff}
+.tagline{color:#c5a9ff;letter-spacing:2.2px}
+.status{border-color:#1d8045;background:#0c2a20;color:#53ff8b}
+.alertbtn{border-color:#5830a1;background:#170d35;color:#d6c2ff}
+.alertbtn.on{border-color:#9a61ff;background:#28104e;color:#fff}
+.heading h1{font-size:21px}.heading p{color:#a79bbb}
+.chip{border-color:#6334a8;background:#180d36;color:#e1caff}
+.maincard{border:1px solid #7138c6;border-radius:22px;background:linear-gradient(150deg,#1a0e3c,#0b0821 72%);box-shadow:0 16px 45px #0008,0 0 22px #873cff18}
+.maincard:before{background:#a13cff18}
+.overline{color:#d2b5ff;letter-spacing:2px}
+.orbit{border-color:#a65aff55;box-shadow:0 0 0 12px #9b4cff0c,0 0 0 26px #9b4cff08}
+.orbit:after{border-color:#c28aff66}
+.signal{color:#4dff83;text-shadow:0 0 25px #42ff7980,0 0 48px #42ff7940}
+.signal.small{color:#ff5577;text-shadow:0 0 25px #ff3e6980,0 0 48px #ff3e6940}
+.under{color:#c2b4dc}
+.divider{background:linear-gradient(90deg,transparent,#7840c2,transparent)}
+.stat{border-color:#42216f;background:#100a28}
+.statlabel{color:#b3a0d2}.statvalue{color:#fff}.progress{background:#35234f}.progress span{background:linear-gradient(90deg,#a83dff,#ffe06c)}
+.summarybox{border-color:#42216f;background:linear-gradient(145deg,#170d35,#0c0820)}
+.summarybox span{color:#b9a8d7}.summarybox .bignum{color:#48ff82}.summarybox .smallnum{color:#ff5577}
+.history{border-color:#7138c6;background:linear-gradient(150deg,#170d35,#0c0820)}
+.historytop b{color:#fff}.historytop span{color:#bba8d8}
+.historyrow{background:#160d31;border-color:#3c2167}
+.historyrow small{color:#c0afd9}
+.pill.big{color:#55ff8a;background:#0c3b25;border-color:#1b9e54}
+.pill.small{color:#ff6a86;background:#421025;border-color:#b72d50}
+.foot{color:#a78acb;letter-spacing:1.5px}
+@media(max-width:360px){.shell{padding:12px 10px 22px}.header{padding-bottom:15px}.maincard{padding:19px 12px 15px}}
 </style>
 </head>
 <body><main class="shell">
-<header class="header"><div class="identity"><div class="symbol">D</div><div><div class="name">DKWIN SIGNAL</div><div class="tagline">WINGO / 30S</div></div></div><div class="actions"><div class="status">AUTO ON</div><button class="alertbtn" id="alerts" type="button" aria-pressed="false">ALERTS OFF</button></div></header>
+<header class="header"><div class="identity"><div class="symbol" aria-label="DKWIN crown logo">♛</div><div><div class="name">DKWIN SIGNAL</div><div class="tagline">WINGO / 30S</div></div></div><div class="actions"><div class="status">AUTO ON</div><button class="alertbtn" id="alerts" type="button" aria-pressed="false">ALERTS OFF</button></div></header>
 <div class="heading"><div><h1>Big or Small</h1><p>Automatic signal display</p></div><div class="chip">30 SEC</div></div>
-<section class="maincard"><div class="overline">CURRENT SIGNAL</div><div class="signalwrap"><div class="orbit"></div><div class="signal" id="signal">BIG</div></div><div class="under">New signal every 30 seconds</div><div class="divider"></div>
+<section class="maincard"><div class="overline">✦ &nbsp; YOUR LIVE SIGNAL &nbsp; ✦</div><div class="signalwrap"><div class="orbit"></div><div class="signal" id="signal">BIG</div></div><div class="under">✧ &nbsp; New random signal every 30 seconds &nbsp; ✧</div><div class="divider"></div>
 <div class="stats"><div class="stat"><div class="statlabel">LOCAL ROUND</div><div class="statvalue round" id="round">—</div></div><div class="stat"><div class="statlabel">NEXT SIGNAL IN</div><div class="statvalue" id="timer">00:30</div><div class="progress"><span id="progress"></span></div></div></div></section>
 <section class="summary"><div class="summarybox"><span>TOTAL</span><b id="total">0</b></div><div class="summarybox"><span>BIG</span><b class="bignum" id="bigCount">0</b></div><div class="summarybox"><span>SMALL</span><b class="smallnum" id="smallCount">0</b></div></section>
 <section class="history"><div class="historytop"><b>SIGNAL HISTORY</b><span id="historyCount">0 / 50</span></div><div class="historylist" id="history"><div class="empty">Waiting for signals…</div></div></section>
