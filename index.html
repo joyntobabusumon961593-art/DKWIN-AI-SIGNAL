@@ -18,7 +18,7 @@
 body{background:radial-gradient(ellipse at 50% -10%,#4a1680 0,transparent 38%),radial-gradient(ellipse at 100% 65%,#32105c 0,transparent 35%),linear-gradient(155deg,#07051a,#09071e 58%,#12082a);background-attachment:fixed}
 .shell{width:min(480px,100%);padding:15px 13px 25px}
 .header{padding:3px 2px 19px}
-.symbol{height:45px;width:45px;border-radius:15px;background:linear-gradient(145deg,#ffe78b,#d78a16 55%,#8b4b09);color:#24113c;font-size:27px;box-shadow:0 0 25px #ffbd4548;border:1px solid #ffe7a0}
+.symbol{display:block;height:45px;width:45px;object-fit:contain;border-radius:15px;filter:drop-shadow(0 0 10px #ffbd4548)}
 .name{font-size:15px;letter-spacing:1.7px;color:#fff}
 .tagline{color:#c5a9ff;letter-spacing:2.2px}
 .status{border-color:#1d8045;background:#0c2a20;color:#53ff8b}
@@ -50,7 +50,7 @@ body{background:radial-gradient(ellipse at 50% -10%,#4a1680 0,transparent 38%),r
 </style>
 </head>
 <body><main class="shell">
-<header class="header"><div class="identity"><div class="symbol" aria-label="DKWIN crown logo">♛</div><div><div class="name">DKWIN SIGNAL</div><div class="tagline">WINGO / 30S</div></div></div><div class="actions"><div class="status">AUTO ON</div><button class="alertbtn" id="alerts" type="button" aria-pressed="false">ALERTS OFF</button></div></header>
+<header class="header"><div class="identity"><img class="symbol" src="/logo.svg" alt="DKWIN crown logo" width="45" height="45"><div><div class="name">DKWIN SIGNAL</div><div class="tagline">WINGO / 30S</div></div></div><div class="actions"><div class="status">AUTO ON</div><button class="alertbtn" id="alerts" type="button" aria-pressed="false">ALERTS OFF</button></div></header>
 <div class="heading"><div><h1>Big or Small</h1><p>Automatic signal display</p></div><div class="chip">30 SEC</div></div>
 <section class="maincard"><div class="overline">✦ &nbsp; YOUR LIVE SIGNAL &nbsp; ✦</div><div class="signalwrap"><div class="orbit"></div><div class="signal" id="signal">BIG</div></div><div class="under">✧ &nbsp; New random signal every 30 seconds &nbsp; ✧</div><div class="divider"></div>
 <div class="stats"><div class="stat"><div class="statlabel">LOCAL ROUND</div><div class="statvalue round" id="round">—</div></div><div class="stat"><div class="statlabel">NEXT SIGNAL IN</div><div class="statvalue" id="timer">00:30</div><div class="progress"><span id="progress"></span></div></div></div></section>
