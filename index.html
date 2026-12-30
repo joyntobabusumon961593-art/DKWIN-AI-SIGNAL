@@ -278,8 +278,27 @@ try{alerts=localStorage.getItem(ALERT_KEY)==='1'}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
 function sizeOf(n){return Number(n)>=5?'BIG':'SMALL'}
 function analyze(){
- // No verified live DKWIN result feed is connected. Never invent a confidence score or random prediction.
- return {signal:'NO SIGNAL',confidence:0,reason:'No verified live DKWIN results are connected. Signal is paused to avoid presenting a random guess as analysis.'};
+ // Estimate a direction from manually entered historical results; this is not a live DKWIN feed or a winning probability.
+ const data=Array.isArray(state.actual)?state.actual:[];
+ if(!data.length)return {signal:'BIG',confidence:50,reason:'No result history yet. This is a neutral estimate; add actual results to update the trend.'};
+ let bigWeight=0,totalWeight=0;
+ data.slice(0,60).forEach((item,i)=>{const w=i<10?3:i<20?2:1;totalWeight+=w;if(item.size==='BIG')bigWeight+=w});
+ const frequency=totalWeight?bigWeight/totalWeight:0.5;
+ let afterBig=0,bigAfterBig=0,afterSmall=0,bigAfterSmall=0;
+ // Data is newest first; pair older result -> newer result.
+ for(let i=0;i<data.length-1&&i<59;i++){
+  const older=data[i+1]?.size,newer=data[i]?.size;
+  if(older==='BIG'){afterBig++;if(newer==='BIG')bigAfterBig++}
+  if(older==='SMALL'){afterSmall++;if(newer==='BIG')bigAfterSmall++}
+ }
+ const last=data[0]?.size;
+ const transitionCount=last==='BIG'?afterBig:afterSmall;
+ const transitionBig=last==='BIG'?bigAfterBig:bigAfterSmall;
+ const transitionRate=transitionCount>=3?transitionBig/transitionCount:frequency;
+ const score=Math.max(0,Math.min(1,frequency*0.65+transitionRate*0.35));
+ const signal=score>=0.5?'BIG':'SMALL';
+ const strength=Math.max(50,Math.min(95,Math.round(50+Math.abs(score-0.5)*90)));
+ return {signal,confidence:strength,reason:'Historical trend estimate from '+Math.min(data.length,60)+' manually entered results. Trend strength is not a win probability; outcomes can be random.'};
 }
 function notifySignal(){if(!alerts||state.signal==='NO SIGNAL')return;if(navigator.vibrate)navigator.vibrate([100,50,100]);}
 function getGamePeriod(nowMs=Date.now()+1000){
