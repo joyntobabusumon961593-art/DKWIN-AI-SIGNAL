@@ -313,7 +313,7 @@ function render(){
  $('round').textContent=String(state.round);const h=state.history;
  const score=Number.isFinite(state.confidence)?state.confidence:0;
  $('confidenceValue').textContent=score+'%';$('confidenceFill').style.width=score+'%';
- $('confidenceNote').textContent=state.reason||'No verified live DKWIN results are connected; no prediction is being issued.';
+ $('confidenceNote').textContent='';$('confidenceNote').style.display='none';
  $('confidenceBadge').textContent=score>=75?'STRONG TREND':score>=60?'TREND':'WEAK TREND';
  
  $('historyCount').textContent=h.length+' / 24H';$('total').textContent=h.length;
