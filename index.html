@@ -93,7 +93,7 @@ async function fetchLiveResults(){
   const response=await fetch('/api/dkwin-results?ts='+Date.now(),{cache:'no-store'});
   if(!response.ok)throw new Error('HTTP '+response.status);
   const payload=await response.json();
-  const rows=payload?.data?.data?.list;
+  const rows=payload?.data?.list;
   if(!payload?.ok||!Array.isArray(rows)||!rows.length)throw new Error('No valid result list');
   const cleaned=rows.map(row=>{
    const number=Number(row.number);
