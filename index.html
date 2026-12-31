@@ -269,7 +269,7 @@ function onFeedResult(period,actualSignal){
  const item=state.history.find(x=>String(x.round)===String(period));
  if(!item||!['BIG','SMALL'].includes(actualSignal)||state.checkedPeriods.includes(String(period)))return;
  state.checkedPeriods.push(String(period));state.checkedPeriods=state.checkedPeriods.slice(-300);
- if(item.signal===actualSignal){state.lossStreak=0;state.winStreak=(state.winStreak||0)+1;state.threeDayResults.push({time:Date.now(),result:'WIN'});celebrateWin()}else{state.lossStreak=(state.lossStreak||0)+1;state.winStreak=0;state.threeDayResults.push({time:Date.now(),result:'LOSS'})}
+ if(item.signal===actualSignal){state.lossStreak=0;state.winStreak=(state.winStreak||0)+1;state.threeDayResults.push({time:Date.now(),result:'WIN'})}else{state.lossStreak=(state.lossStreak||0)+1;state.winStreak=0;state.threeDayResults.push({time:Date.now(),result:'LOSS'})}
  if(state.lossStreak===7){pruneSevenLossEvents();state.sevenLossEvents.push(Date.now());state.pausedUntil=Date.now()+180000;state.lossStreak=7}
  save();renderSafety();
 }
