@@ -137,6 +137,17 @@
 @keyframes signalCleanIn{0%{opacity:0;transform:translateY(14px) scale(.88)}65%{opacity:1;transform:translateY(-3px) scale(1.035)}100%{opacity:1;transform:translateY(0) scale(1)}}
 
 
+/* Keep PERIOD and NEXT SIGNAL timer clearly below the large signal panel */
+.signal-head{display:flex;position:relative;margin-bottom:22px;min-height:205px}
+.signal-box{flex:1 1 auto;min-width:0}
+.stats{position:relative;z-index:4;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:0}
+.stat{position:relative;z-index:1;min-width:0;overflow:hidden;padding:13px 11px;border:1px solid #46516f;border-radius:13px;background:linear-gradient(145deg,#1b2940,#111b2d);isolation:isolate}
+.statlabel{display:block;white-space:normal;line-height:1.35}
+.statvalue{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.statvalue.round{font-size:clamp(9px,2.6vw,11px);letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:clip;padding-top:8px}
+.divider{position:relative;z-index:2}
+@media(max-width:380px){.signal-head{margin-bottom:18px}.stat{padding:11px 8px}.statvalue.round{font-size:9px}}
+
 /* Signal colors: BIG green, SMALL red */
 .signal-box .signal{color:#35e58b;text-shadow:0 3px 0 #103b2a,0 7px 16px #0008}
 .signal-box .signal.small{color:#ff5364;text-shadow:0 3px 0 #4a1721,0 7px 16px #0008}
