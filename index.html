@@ -195,6 +195,28 @@
 @keyframes orbitSmoothReverse{from{transform:translate(-50%,-50%) rotate(360deg)}to{transform:translate(-50%,-50%) rotate(0deg)}}
 @media(max-width:380px){.signal-box:before{width:174px;height:174px}.signal-box:after{width:144px;height:144px}}
 @media(prefers-reduced-motion:reduce){.signal-box:before,.signal-box:after{animation:none}}
+
+/* Result celebration: brief premium WIN overlay */
+.maincard{position:relative}
+.win-celebration{position:absolute;z-index:20;inset:8px;display:grid;place-items:center;overflow:hidden;border:1px solid #55f0ad;border-radius:20px;background:radial-gradient(circle at 50% 48%,#174c3ceF 0%,#102b32f5 48%,#101a2cf7 100%);opacity:0;visibility:hidden;pointer-events:none;transform:scale(.96)}
+.win-celebration.show{visibility:visible;animation:winOverlayIn .28s ease-out forwards,winOverlayOut .35s ease-in 1.75s forwards}
+.win-message{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:7px;text-shadow:0 3px 18px #16e98c66;animation:winMessagePop .55s cubic-bezier(.16,1,.3,1) both}
+.win-message strong{font-size:clamp(52px,15vw,76px);line-height:1;font-weight:1000;letter-spacing:3px;color:#76ffc0;text-shadow:0 0 12px #2cff9c,0 0 34px #18d982aa}
+.win-message small{font-size:10px;font-weight:950;letter-spacing:4px;color:#d4ffe9}
+.win-check{display:grid;place-items:center;width:43px;height:43px;border:2px solid #8bffca;border-radius:50%;font-size:25px;font-weight:1000;color:#a5ffd5;box-shadow:0 0 24px #31f49a88;animation:winCheckPop .5s .12s cubic-bezier(.16,1,.3,1) both}
+.win-burst{position:absolute;width:110px;height:110px;border:2px solid #8bffca;border-radius:50%;box-shadow:0 0 0 12px #3dff9b18,0 0 0 27px #3dff9b10,0 0 38px #3dff9b55;animation:winBurst .95s ease-out both}
+.win-confetti{position:absolute;inset:0}
+.win-confetti i{position:absolute;left:50%;top:50%;width:7px;height:13px;border-radius:2px;background:#8bffca;opacity:0;animation:winConfetti .95s ease-out both}
+.win-confetti i:nth-child(2n){background:#ffe28a}.win-confetti i:nth-child(3n){background:#72dfff}
+.win-confetti i:nth-child(1){--x:-125px;--y:-65px;--r:35deg}.win-confetti i:nth-child(2){--x:110px;--y:-90px;--r:-45deg}.win-confetti i:nth-child(3){--x:-155px;--y:20px;--r:70deg}.win-confetti i:nth-child(4){--x:145px;--y:30px;--r:-65deg}.win-confetti i:nth-child(5){--x:-80px;--y:100px;--r:20deg}.win-confetti i:nth-child(6){--x:75px;--y:105px;--r:-25deg}.win-confetti i:nth-child(7){--x:-35px;--y:-125px;--r:55deg}.win-confetti i:nth-child(8){--x:35px;--y:-135px;--r:-55deg}.win-confetti i:nth-child(9){--x:-175px;--y:-75px;--r:15deg}.win-confetti i:nth-child(10){--x:170px;--y:-65px;--r:-15deg}.win-confetti i:nth-child(11){--x:-115px;--y:90px;--r:65deg}.win-confetti i:nth-child(12){--x:120px;--y:85px;--r:-65deg}
+@keyframes winOverlayIn{to{opacity:1;transform:scale(1)}}
+@keyframes winOverlayOut{to{opacity:0;visibility:hidden;transform:scale(1.025)}}
+@keyframes winMessagePop{0%{opacity:0;transform:translateY(15px) scale(.7)}70%{opacity:1;transform:translateY(-3px) scale(1.06)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes winCheckPop{0%{transform:scale(0) rotate(-90deg)}80%{transform:scale(1.15) rotate(8deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes winBurst{0%{opacity:0;transform:scale(.2)}35%{opacity:.9}100%{opacity:0;transform:scale(2.5)}}
+@keyframes winConfetti{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(0)}18%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1) rotate(var(--r))}}
+@media(prefers-reduced-motion:reduce){.win-celebration.show,.win-message,.win-check,.win-burst,.win-confetti i{animation:none}.win-celebration.show{opacity:1;visibility:visible}}
+
 </style>
 </head>
 <body>
@@ -202,7 +224,7 @@
 <main class="shell">
 <header class="header"><div class="identity"><img class="symbol" src="/logo.svg" alt="DKWIN crown logo" width="45" height="45"><div><div class="name">DKWIN SIGNAL</div><div class="tagline">WINGO / 30S</div></div></div><div class="status">AUTO SIGNAL</div></header>
 <div class="heading"><div class="heading-title"><div class="title-line"><h1>Big or Small</h1><div class="powered heading-powered">POWERED BY <span>JOYNTO</span> ✦</div></div><p>Automatic live signal</p></div><div class="chip">30 SEC</div></div>
-<section class="maincard"><div class="signal-head"><div class="signal-box"><span class="signal-caption">CURRENT</span><div class="signal" id="signal">BIG</div></div></div><div class="stats"><div class="stat"><div class="statlabel">PERIOD</div><div class="statvalue round" id="round">—</div></div><div class="stat"><div class="statlabel">NEXT SIGNAL IN</div><div class="statvalue" id="timer">00:30</div><div class="progress"><span id="progress"></span></div></div></div><div class="divider"></div>
+<section class="maincard"><div class="win-celebration" id="winCelebration" aria-live="polite"><div class="win-burst"></div><div class="win-confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="win-message"><span class="win-check">✓</span><strong>WIN!</strong><small>GREAT RESULT</small></div></div><div class="signal-head"><div class="signal-box"><span class="signal-caption">CURRENT</span><div class="signal" id="signal">BIG</div></div></div><div class="stats"><div class="stat"><div class="statlabel">PERIOD</div><div class="statvalue round" id="round">—</div></div><div class="stat"><div class="statlabel">NEXT SIGNAL IN</div><div class="statvalue" id="timer">00:30</div><div class="progress"><span id="progress"></span></div></div></div><div class="divider"></div>
 <div class="streak-cards"><div class="streak-card loss-card"><span class="streak-label">LOSS STREAK</span><b id="safetyCount">0/7</b></div><div class="streak-card win-card"><span class="streak-label">WIN STRIKE</span><div class="win-value"><span class="win-flame" id="winFlame" style="font-size:18px" aria-hidden="true"></span><b id="winCount">0</b></div></div><div class="streak-card seven-loss-card"><span class="streak-label">7-LOSS COUNT</span><b id="sevenLossCount">0</b></div></div></section>
 <section class="summary"><div class="summarybox"><span>TOTAL</span><b id="total">0</b></div><div class="summarybox"><span>BIG</span><b class="bignum" id="bigCount">0</b></div><div class="summarybox"><span>SMALL</span><b class="smallnum" id="smallCount">0</b></div></section><section class="live-feed" id="liveFeedPanel"><div class="live-feed-head"><b>WINGO LIVE RESULT</b><span class="feed-status" id="feedStatus">CONNECTING…</span></div><div class="live-columns"><span>PERIOD</span><span>NUMBER</span><span style="text-align:right">RESULT</span></div><div class="live-results" id="liveResults"><div class="feed-empty">Waiting for live results…</div></div></section>
 
@@ -230,11 +252,18 @@ function getGamePeriod(nowMs=Date.now()+1000){
 function cycle(){const p=getGamePeriod();if(Date.now()<(state.pausedUntil||0)){renderSafety();return}if(state.pausedUntil){state.pausedUntil=0;state.lossStreak=0;state.round=-1;save();renderSafety()}if(state.round!==p.period){state.round=p.period;const result=analyze(p.period);let nextSignal=result.signal;const recentSignals=state.history.slice(0,4).map(x=>x.signal);if(recentSignals.length===4&&recentSignals.every(x=>x===recentSignals[0]))nextSignal=recentSignals[0]==='BIG'?'SMALL':'BIG';state.signal=nextSignal;state.confidence=result.confidence;state.reason=result.reason;state.history.unshift({round:p.period,signal:state.signal,time:Date.now(),confidence:state.confidence});state.history=state.history.filter(x=>x.time&&Date.now()-x.time<86400000);save();renderSafety();render(true);lastRound=p.period}}
 // Match each exact period against the available public feed.
 // The upstream feed is not verified as an official DKWIN source; this is demo-only tracking.
+let winAnimationTimer=null;
+function celebrateWin(){
+ const layer=$('winCelebration');if(!layer)return;
+ layer.classList.remove('show');void layer.offsetWidth;layer.classList.add('show');
+ clearTimeout(winAnimationTimer);
+ winAnimationTimer=setTimeout(()=>layer.classList.remove('show'),2150);
+}
 function onFeedResult(period,actualSignal){
  const item=state.history.find(x=>String(x.round)===String(period));
  if(!item||!['BIG','SMALL'].includes(actualSignal)||state.checkedPeriods.includes(String(period)))return;
  state.checkedPeriods.push(String(period));state.checkedPeriods=state.checkedPeriods.slice(-300);
- if(item.signal===actualSignal){state.lossStreak=0;state.winStreak=(state.winStreak||0)+1}else{state.lossStreak=(state.lossStreak||0)+1;state.winStreak=0}
+ if(item.signal===actualSignal){state.lossStreak=0;state.winStreak=(state.winStreak||0)+1;celebrateWin()}else{state.lossStreak=(state.lossStreak||0)+1;state.winStreak=0}
  if(state.lossStreak===7){pruneSevenLossEvents();state.sevenLossEvents.push(Date.now());state.pausedUntil=Date.now()+180000;state.lossStreak=7}
  save();renderSafety();
 }
