@@ -32,13 +32,13 @@
 <div id="introSplash" aria-label="DKWIN SIGNAL loading"><div class="intro-content"><img class="intro-logo" src="/logo.svg" alt="DKWIN"><div class="intro-title">DKWIN SIGNAL</div><div class="intro-sub">POWERED BY JOYNTO ✦</div><div class="intro-line"></div></div></div>
 <main class="shell">
 <div class="powered">POWERED BY <span>JOYNTO</span> ✦</div>
-<header class="header"><div class="identity"><img class="symbol" src="/logo.svg" alt="DKWIN crown logo" width="45" height="45"><div><div class="name">DKWIN SIGNAL</div><div class="tagline">WINGO / 30S</div></div></div><div class="status">AUTO DEMO</div></header>
+<header class="header"><div class="identity"><img class="symbol" src="/logo.svg" alt="DKWIN crown logo" width="45" height="45"><div><div class="name">DKWIN SIGNAL</div><div class="tagline">WINGO / 30S</div></div></div><div class="status">AUTO SIGNAL</div></header>
 <div class="heading"><div><h1>Big or Small</h1><p>Automatic demo trend signal</p></div><div class="chip">30 SEC</div></div>
-<section class="maincard"><div class="overline"><span class="overline-label">AUTO DEMO SIGNAL</span><span class="top-streak">LOSS <b id="safetyCount">0/7</b></span></div><div class="win-score"><span>TREND %</span><b id="confidenceValue">0%</b></div><div class="signalwrap"><div class="orbit"></div><div class="signal" id="signal">BIG</div></div><div class="divider"></div>
+<section class="maincard"><div class="overline"><span class="overline-label">RESULT ANALYSIS SIGNAL</span><span class="top-streak">LOSS <b id="safetyCount">0/7</b></span></div><div class="signalwrap"><div class="orbit"></div><div class="signal" id="signal">BIG</div></div><div class="divider"></div>
 <div class="stats"><div class="stat"><div class="statlabel">PERIOD</div><div class="statvalue round" id="round">—</div></div><div class="stat"><div class="statlabel">NEXT SIGNAL IN</div><div class="statvalue" id="timer">00:30</div><div class="progress"><span id="progress"></span></div></div></div></section>
 <section class="summary"><div class="summarybox"><span>TOTAL</span><b id="total">0</b></div><div class="summarybox"><span>BIG</span><b class="bignum" id="bigCount">0</b></div><div class="summarybox"><span>SMALL</span><b class="smallnum" id="smallCount">0</b></div></section><section class="safety" id="safetyPanel"><div class="safety-head"><b>7-LOSS SAFETY BREAK</b><span class="safety-state" id="safetyState">ACTIVE</span></div><div class="safety-track" id="safetyTrack"><i class="safety-step"></i><i class="safety-step"></i><i class="safety-step"></i><i class="safety-step"></i><i class="safety-step"></i><i class="safety-step"></i><i class="safety-step"></i></div></section><section class="live-feed" id="liveFeedPanel"><div class="live-feed-head"><b>WINGO LIVE RESULT</b><span class="feed-status" id="feedStatus">CONNECTING…</span></div><div class="live-columns"><span>PERIOD</span><span>NUMBER</span><span style="text-align:right">RESULT</span></div><div class="live-results" id="liveResults"><div class="feed-empty">Waiting for live results…</div></div></section>
 
-<div class="foot">DKWIN SIGNAL · WINGO 30S · DEMO ONLY</div>
+<div class="foot">DKWIN SIGNAL · WINGO 30S</div>
 </main>
 <script>
 const $=id=>document.getElementById(id),KEY='dkwin_analysis_state_v7';
@@ -47,15 +47,29 @@ let state={round:-1,signal:'—',confidence:0,reason:'Auto-generated demo trend;
 try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&Array.isArray(v.actual))state={...state,...v}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
 function analyze(period){
- // Stable, mixed demo sequence. This is not based on DKWIN results or a winning probability.
- const key=String(period||Date.now());
- let h=0x811c9dc5;
- for(let i=0;i<key.length;i++){h^=key.charCodeAt(i);h=Math.imul(h,0x01000193)}
- h^=h>>>16;h=Math.imul(h,0x7feb352d);h^=h>>>15;h=Math.imul(h,0x846ca68b);h^=h>>>16;
- h>>>=0;
- const signal=(h&1)?'BIG':'SMALL';
- const confidence=30+((h>>>1)%61);
- return {signal,confidence,reason:'Auto-generated demo trend; not live DKWIN data.'};
+ // Experimental historical-pattern heuristic. It cannot predict random draws.
+ const rows=Array.isArray(state.actual)?state.actual.slice(0,30):[];
+ if(rows.length<5){
+   return {signal:rows.filter(x=>x.side==='BIG').length>=rows.filter(x=>x.side==='SMALL').length?'BIG':'SMALL',confidence:0,reason:'Insufficient historical results'};
+ }
+ let score=0,weightTotal=0;
+ rows.forEach((row,i)=>{
+   const weight=Math.max(1,30-i);
+   score+=(row.side==='BIG'?1:-1)*weight;
+   weightTotal+=weight;
+ });
+ // Give recent continuation and transition patterns a small influence.
+ const recent=rows.slice(0,5);
+ const recentScore=recent.reduce((n,x)=>n+(x.side==='BIG'?1:-1),0);
+ const transitions=rows.slice(0,12);
+ let same=0,changes=0;
+ for(let i=0;i<transitions.length-1;i++){
+   if(transitions[i].side===transitions[i+1].side)same++;else changes++;
+ }
+ const transitionBias=(same-changes)*0.35;
+ const finalScore=score/weightTotal*100+recentScore*1.4+transitionBias;
+ const signal=finalScore>=0?'BIG':'SMALL';
+ return {signal,confidence:0,reason:'Historical result pattern heuristic; not a verified prediction.'};
 }
 function getGamePeriod(nowMs=Date.now()+1000){
  const now=new Date(nowMs),start=new Date(now.getFullYear(),now.getMonth(),now.getDate(),6,0,0,0);
@@ -87,7 +101,7 @@ function render(){
  state.history=state.history.filter(x=>x.time&&Date.now()-x.time<86400000);save();
  const el=$('signal');el.textContent=state.signal;el.className='signal'+(state.signal==='SMALL'?' small':'');el.style.animation='none';void el.offsetWidth;el.style.animation='';
  $('round').textContent=String(state.round);const h=state.history;
- $('confidenceValue').textContent=(Number.isFinite(state.confidence)?state.confidence:0)+'%';
+
 
 }
 
@@ -109,6 +123,13 @@ async function fetchLiveResults(){
   if(!cleaned.length)throw new Error('Result format not recognized');
   status.textContent='FEED CONNECTED';status.className='feed-status live';
   list.innerHTML=cleaned.slice(0,50).map(row=>'<div class="live-result"><small>'+row.period+'</small><span class="result-number">'+row.number+'</span><strong class="'+row.side.toLowerCase()+'">'+row.side+'</strong></div>').join('');
+  state.actual=cleaned.map(row=>({period:row.period,number:row.number,side:row.side})).slice(0,50);
+  save();
+  const current=state.history.find(item=>String(item.round)===String(state.round));
+  if(current){
+    const revised=analyze(state.round);
+    current.signal=revised.signal;current.confidence=0;state.signal=revised.signal;state.confidence=0;state.reason=revised.reason;save();render();
+  }
   const counted=cleaned.slice(0,50);$('total').textContent=counted.length;$('bigCount').textContent=counted.filter(row=>row.side==='BIG').length;$('smallCount').textContent=counted.filter(row=>row.side==='SMALL').length;
   // Process every newly available exact-period result once for demo loss tracking.
   cleaned.forEach(row=>onFeedResult(row.period,row.side));
