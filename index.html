@@ -37,8 +37,7 @@
 <section class="maincard"><div class="overline"><span class="overline-label">AUTO DEMO SIGNAL</span><span class="top-streak">LOSS <b id="safetyCount">0/7</b></span></div><div class="win-score"><span>TREND %</span><b id="confidenceValue">0%</b></div><div class="signalwrap"><div class="orbit"></div><div class="signal" id="signal">BIG</div></div><div class="divider"></div>
 <div class="stats"><div class="stat"><div class="statlabel">PERIOD</div><div class="statvalue round" id="round">—</div></div><div class="stat"><div class="statlabel">NEXT SIGNAL IN</div><div class="statvalue" id="timer">00:30</div><div class="progress"><span id="progress"></span></div></div></div></section>
 \n<section class="live-feed" id="liveFeedPanel"><div class="live-feed-head"><b>LIVE RESULT FEED</b><span class="feed-status" id="feedStatus">CONNECTING…</span></div><p class="feed-meta" id="feedMeta">Checking public WinGo 30S result source…</p><div class="live-results" id="liveResults"><div class="feed-empty">Waiting for result data…</div></div></section>
-<section class="summary"><div class="summarybox"><span>TOTAL</span><b id="total">0</b></div><div class="summarybox"><span>BIG</span><b class="bignum" id="bigCount">0</b></div><div class="summarybox"><span>SMALL</span><b class="smallnum" id="smallCount">0</b></div></section>
-<section class="history"><div class="historytop"><div class="history-title"><span class="history-mark">◷</span><b>WINGO SIGNAL HISTORY</b></div><span id="historyCount">0 / 24H</span></div><div class="history-columns"><span>PERIOD</span><span>SIGNAL</span><span style="text-align:right">TIME</span></div><div class="historylist" id="history"><div class="empty">Waiting for signals…</div></div></section>
+
 <div class="foot">DKWIN SIGNAL · WINGO 30S · DEMO ONLY</div>
 </main>
 <script>
@@ -84,9 +83,7 @@ function render(){
  const el=$('signal');el.textContent=state.signal;el.className='signal'+(state.signal==='SMALL'?' small':'');el.style.animation='none';void el.offsetWidth;el.style.animation='';
  $('round').textContent=String(state.round);const h=state.history;
  $('confidenceValue').textContent=(Number.isFinite(state.confidence)?state.confidence:0)+'%';
- $('historyCount').textContent=h.length+' / 24H';$('total').textContent=h.length;
- $('bigCount').textContent=h.filter(x=>x.signal==='BIG').length;$('smallCount').textContent=h.filter(x=>x.signal==='SMALL').length;
- $('history').innerHTML=h.length?h.map((x,i)=>'<div class="historyrow"><div><div class="history-period">'+x.round+'</div><div class="history-index">ROUND '+String(h.length-i).padStart(2,'0')+'</div></div><strong class="pill '+String(x.signal).toLowerCase()+'">'+x.signal+'</strong><span class="history-time">'+new Date(x.time).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false})+'</span></div>').join(''):'<div class="empty">Waiting for signals…</div>';
+
 }
 
 let feedLastIssue='';
