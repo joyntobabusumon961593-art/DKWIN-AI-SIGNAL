@@ -280,7 +280,7 @@ async function fetchSharedState(){
    if(x.result==='LOSS'){lossRun++;winRun=0;if(lossRun===7)sevenEvents++}
    else if(x.result==='WIN'){winRun++;lossRun=0}
   }
-  state.lossStreak=lossRun;state.winStreak=winRun;
+  state.lossStreak=lossRun;state.winStreak=winRun;const latestOutcome=outcomes[outcomes.length-1];state.pausedUntil=(lossRun>=7&&latestOutcome&&Date.now()-Date.parse(latestOutcome.result_at)<180000)?Date.parse(latestOutcome.result_at)+180000:0;
   state.sevenLossEvents=Array.from({length:sevenEvents},()=>Date.now());
   const p=getGamePeriod();
   const current=sharedRows.find(x=>String(x.period)===String(p.period));
