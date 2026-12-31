@@ -240,7 +240,7 @@
 (async()=>{
  const gate=document.getElementById('loginGate'),form=document.getElementById('loginForm'),input=document.getElementById('loginPassword'),error=document.getElementById('loginError'),button=form.querySelector('button');
  const unlock=()=>{gate.remove();};
- try{const r=await fetch('/api/auth',{cache:'no-store'});const d=await r.json();if(d.authenticated){unlock();return;}}catch(e){}
+ // Always require the password when the app is opened, even if a previous session cookie exists.
  form.addEventListener('submit',async event=>{
   event.preventDefault();error.textContent='';button.disabled=true;button.textContent='CHECKING…';
   try{
