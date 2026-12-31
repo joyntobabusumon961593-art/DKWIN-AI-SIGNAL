@@ -192,7 +192,7 @@ function renderSafety(){
  $('safetyCount').textContent=(state.lossStreak||0)+'/7';
  const wins=state.winStreak||0,flame=$('winFlame'),winCount=$('winCount');
  if(winCount)winCount.textContent=String(wins);
- if(flame)flame.style.fontSize=Math.min(18+wins*5,58)+'px';
+ // Keep the flame at its original fixed size; only the win count changes.
  const stateEl=$('safetyState'),copy=$('safetyCopy'),track=$('safetyTrack');
  if(stateEl)stateEl.textContent=paused?'PAUSED · '+Math.ceil((state.pausedUntil-Date.now())/1000)+'s':'ACTIVE';
 
