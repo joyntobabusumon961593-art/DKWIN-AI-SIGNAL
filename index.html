@@ -255,7 +255,47 @@ function getGamePeriod(nowMs=Date.now()+1000){
  const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');
  return {period:y+m+day+'10005'+String(index).padStart(4,'0'),remainingMs:30000-(elapsed%30000),progress:(elapsed%30000)/30000};
 }
-function cycle(){const p=getGamePeriod();if(Date.now()<(state.pausedUntil||0)){renderSafety();return}if(state.pausedUntil){state.pausedUntil=0;state.lossStreak=0;state.round=-1;save();renderSafety()}if(state.round!==p.period){state.round=p.period;const result=analyze(p.period);let nextSignal=result.signal;const recentSignals=state.history.slice(0,4).map(x=>x.signal);if(recentSignals.length===4&&recentSignals.every(x=>x===recentSignals[0]))nextSignal=recentSignals[0]==='BIG'?'SMALL':'BIG';state.signal=nextSignal;state.confidence=result.confidence;state.reason=result.reason;state.history.unshift({round:p.period,signal:state.signal,time:Date.now(),confidence:state.confidence});state.history=state.history.filter(x=>x.time&&Date.now()-x.time<86400000);save();renderSafety();render(true);lastRound=p.period}}
+let sharedRows=[];
+function cycle(){
+ const p=getGamePeriod();
+ const item=sharedRows.find(x=>String(x.period)===String(p.period));
+ if(item){
+  const changed=state.round!==item.period||state.signal!==item.signal;
+  state.round=item.period;state.signal=item.signal;
+  if(changed){state.history.unshift({round:item.period,signal:item.signal,time:Date.now(),confidence:0});state.history=state.history.slice(0,100);render(true)}
+ }
+}
+async function fetchSharedState(){
+ try{
+  const response=await fetch('/api/dkwin-state?ts='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const payload=await response.json();
+  if(!payload.ok||!Array.isArray(payload.rows))throw new Error('Invalid shared state');
+  sharedRows=payload.rows;
+  const cutoff=Date.now()-72*60*60*1000;
+  const outcomes=sharedRows.filter(x=>x.result&&x.result_at&&Date.parse(x.result_at)>=cutoff).sort((a,b)=>String(a.period).localeCompare(String(b.period)));
+  state.threeDayResults=outcomes.map(x=>({time:Date.parse(x.result_at),result:x.result}));
+  let lossRun=0,winRun=0,sevenEvents=0;
+  for(const x of outcomes){
+   if(x.result==='LOSS'){lossRun++;winRun=0;if(lossRun===7)sevenEvents++}
+   else if(x.result==='WIN'){winRun++;lossRun=0}
+  }
+  state.lossStreak=lossRun;state.winStreak=winRun;
+  state.sevenLossEvents=Array.from({length:sevenEvents},()=>Date.now());
+  const p=getGamePeriod();
+  const current=sharedRows.find(x=>String(x.period)===String(p.period));
+  if(current){
+   const changed=state.round!==current.period||state.signal!==current.signal;
+   state.round=current.period;state.signal=current.signal;
+   if(changed)render(true);
+  }
+  renderSafety();
+ }catch(error){
+  const status=$('feedStatus');
+  if(status&&status.textContent!=='FEED CONNECTED'){status.textContent='STATE SYNC…';status.className='feed-status'}
+ }
+}
+ 
 // Match each exact period against the available public feed.
 // The upstream feed is not verified as an official DKWIN source; this is demo-only tracking.
 let winAnimationTimer=null;
@@ -266,12 +306,7 @@ function celebrateWin(){
  winAnimationTimer=setTimeout(()=>layer.classList.remove('show'),2150);
 }
 function onFeedResult(period,actualSignal){
- const item=state.history.find(x=>String(x.round)===String(period));
- if(!item||!['BIG','SMALL'].includes(actualSignal)||state.checkedPeriods.includes(String(period)))return;
- state.checkedPeriods.push(String(period));state.checkedPeriods=state.checkedPeriods.slice(-300);
- if(item.signal===actualSignal){state.lossStreak=0;state.winStreak=(state.winStreak||0)+1;state.threeDayResults.push({time:Date.now(),result:'WIN'})}else{state.lossStreak=(state.lossStreak||0)+1;state.winStreak=0;state.threeDayResults.push({time:Date.now(),result:'LOSS'})}
- if(state.lossStreak===7){pruneSevenLossEvents();state.sevenLossEvents.push(Date.now());state.pausedUntil=Date.now()+180000;state.lossStreak=7}
- save();renderSafety();
+ // WIN/LOSS results are recorded once by the server-side scheduler.
 }
 function renderSafety(){
  pruneSevenLossEvents();
@@ -326,7 +361,7 @@ async function fetchLiveResults(){
 }
 
 function tick(){cycle();const p=getGamePeriod();const paused=Date.now()<(state.pausedUntil||0);$('timer').textContent=paused?'PAUSE '+String(Math.ceil((state.pausedUntil-Date.now())/1000))+'s':'00:'+String(Math.ceil(p.remainingMs/1000)).padStart(2,'0');$('progress').style.width=paused?'0%':((1-p.progress)*100)+'%';renderSafety()}
-render();cycle();tick();fetchLiveResults();setInterval(fetchLiveResults,5000);setInterval(tick,250);
+render();cycle();tick();fetchSharedState();fetchLiveResults();setInterval(fetchSharedState,5000);setInterval(fetchLiveResults,5000);setInterval(tick,250);
 </script>
 </body>
 </html>
