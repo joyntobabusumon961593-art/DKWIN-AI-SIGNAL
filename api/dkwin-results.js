@@ -7,38 +7,50 @@ export default async function handler(req, res) {
     return res.status(405).json({ ok: false, error: 'Method not allowed' });
   }
 
-  const candidates = [
-    'https://draw.ar-lottery02.com/WinGo/WinGo_30S/GetHistoryIssuePage.json?pageSize=50&pageNo=1',
-    'https://draw.ar-lottery01.com/WinGo/WinGo_30S/GetHistoryIssuePage.json?pageSize=50&pageNo=1'
+  const hosts = [
+    'https://draw.ar-lottery02.com/WinGo/WinGo_30S/GetHistoryIssuePage.json',
+    'https://draw.ar-lottery01.com/WinGo/WinGo_30S/GetHistoryIssuePage.json'
   ];
-
   const failures = [];
-  for (const url of candidates) {
+
+  for (const base of hosts) {
     try {
-      const response = await fetch(url, {
-        headers: {
-          'Accept': 'application/json, text/plain, */*',
-          'User-Agent': 'Mozilla/5.0 DKWIN-SIGNAL-result-check/1.0'
-        },
-        signal: AbortSignal.timeout(8000)
-      });
-      if (!response.ok) {
-        failures.push({ host: new URL(url).host, status: response.status });
-        continue;
-      }
-      const data = await response.json();
+      const pages = await Promise.all(Array.from({ length: 5 }, async (_, i) => {
+        const url = base + '?pageSize=10&pageNo=' + (i + 1);
+        const response = await fetch(url, {
+          headers: {
+            'Accept': 'application/json, text/plain, */*',
+            'User-Agent': 'Mozilla/5.0 DKWIN-SIGNAL-result-check/1.0'
+          },
+          signal: AbortSignal.timeout(8000)
+        });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.json();
+      }));
+
+      const first = pages[0];
+      const allRows = pages.flatMap(page => page && page.data && Array.isArray(page.data.list) ? page.data.list : []);
+      if (!allRows.length) throw new Error('Empty result history');
+
+      const unique = Array.from(new Map(allRows.map(row => [String(row.issueNumber), row])).values())
+        .sort((a, b) => String(b.issueNumber).localeCompare(String(a.issueNumber)))
+        .slice(0, 50);
+
       return res.status(200).json({
         ok: true,
         verifiedForDkwin: false,
-        source: new URL(url).host,
+        source: new URL(base).host,
         game: 'WinGo_30S',
         fetchedAt: new Date().toISOString(),
-        data
+        data: {
+          ...first.data,
+          data: { ...first.data.data, list: unique, returnedCount: unique.length }
+        }
       });
     } catch (error) {
       failures.push({
-        host: new URL(url).host,
-        error: error && error.name === 'TimeoutError' ? 'timeout' : 'fetch_or_json_error'
+        host: new URL(base).host,
+        error: error && error.name === 'TimeoutError' ? 'timeout' : String(error && error.message || 'fetch_error')
       });
     }
   }
@@ -46,7 +58,7 @@ export default async function handler(req, res) {
   return res.status(502).json({
     ok: false,
     verifiedForDkwin: false,
-    error: 'No candidate public result feed responded with valid JSON.',
+    error: 'No candidate public result feed returned five valid pages.',
     attempts: failures
   });
 }
