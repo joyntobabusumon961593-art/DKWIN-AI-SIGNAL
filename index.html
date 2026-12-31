@@ -171,6 +171,29 @@
 @media(max-width:350px){
   .statvalue.round{font-size:clamp(8px,2.85vw,10px);letter-spacing:-.45px}
 }
+
+/* New smooth orbital animation behind BIG / SMALL */
+.signal-box{isolation:isolate}
+.signal-box:before{
+  z-index:1;inset:auto;width:184px;height:184px;left:50%;top:50%;
+  transform:translate(-50%,-50%);border:0;border-radius:50%;
+  background:conic-gradient(from 0deg,transparent 0 12%,#43f5c8 22%,#8c78ff 38%,transparent 49% 61%,#43dfff 76%,transparent 88% 100%);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#fff calc(100% - 1px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#fff calc(100% - 1px));
+  box-shadow:none;animation:orbitSmooth 4.8s linear infinite;
+}
+.signal-box:after{
+  z-index:1;inset:auto;width:154px;height:154px;left:50%;top:50%;
+  transform:translate(-50%,-50%);border:1px solid #9b8aff88;border-radius:50%;
+  border-left:2px solid #55f4df;border-bottom:2px dashed #8f7cff;
+  background:transparent;box-shadow:0 0 15px #8b79ff25;
+  animation:orbitSmoothReverse 7s linear infinite;
+}
+.signal-box .signal,.signal-box .signal.small,.signal-caption{z-index:3}
+@keyframes orbitSmooth{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes orbitSmoothReverse{from{transform:translate(-50%,-50%) rotate(360deg)}to{transform:translate(-50%,-50%) rotate(0deg)}}
+@media(max-width:380px){.signal-box:before{width:174px;height:174px}.signal-box:after{width:144px;height:144px}}
+@media(prefers-reduced-motion:reduce){.signal-box:before,.signal-box:after{animation:none}}
 </style>
 </head>
 <body>
