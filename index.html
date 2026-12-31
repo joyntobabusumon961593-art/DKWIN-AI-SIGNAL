@@ -88,7 +88,7 @@ function render(){
 
 let feedLastIssue='';
 async function fetchLiveResults(){
- const status=$('feedStatus'),meta=$('feedMeta'),list=$('liveResults');
+ const status=$('feedStatus'),list=$('liveResults');
  try{
   const response=await fetch('/api/dkwin-results?ts='+Date.now(),{cache:'no-store'});
   if(!response.ok)throw new Error('HTTP '+response.status);
@@ -103,13 +103,11 @@ async function fetchLiveResults(){
   }).filter(Boolean);
   if(!cleaned.length)throw new Error('Result format not recognized');
   status.textContent='FEED CONNECTED';status.className='feed-status live';
-  meta.textContent='';
   list.innerHTML=cleaned.slice(0,20).map(row=>'<div class="live-result"><small>'+row.period+'</small><span class="result-number">'+row.number+'</span><strong class="'+row.side.toLowerCase()+'">'+row.side+'</strong></div>').join('');
   const counted=cleaned.slice(0,20);$('total').textContent=counted.length;$('bigCount').textContent=counted.filter(row=>row.side==='BIG').length;$('smallCount').textContent=counted.filter(row=>row.side==='SMALL').length;
   feedLastIssue=cleaned[0].period;
  }catch(error){
   status.textContent='FEED OFFLINE';status.className='feed-status';
-  meta.textContent='';
   if(!feedLastIssue)list.innerHTML='<div class="feed-empty">Live result data is currently unavailable.</div>';
  }
 }
