@@ -235,26 +235,6 @@
 </style>
 </head>
 <body>
-<div id="loginGate"><form class="login-card" id="loginForm"><img class="login-mark" src="/logo.svg" alt="DKWIN"><div class="login-title">DKWIN SIGNAL</div><div class="login-sub">SECURE ACCESS · PASSWORD REQUIRED</div><input class="login-input" id="loginPassword" type="password" placeholder="Enter password" autocomplete="current-password" required><button class="login-button" type="submit">UNLOCK DASHBOARD</button><a class="login-contact" href="https://t.me/Joynto_Babu_Sumon" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">✈</span> CONTACT TELEGRAM FOR PASSWORD</a><div class="login-error" id="loginError" role="alert"></div></form></div>
-<script>
-(async()=>{
- const gate=document.getElementById('loginGate'),form=document.getElementById('loginForm'),input=document.getElementById('loginPassword'),error=document.getElementById('loginError'),button=form.querySelector('button');
- const unlock=()=>{gate.remove();};
- // Always require the password when the app is opened, even if a previous session cookie exists.
- form.addEventListener('submit',async event=>{
-  event.preventDefault();error.textContent='';button.disabled=true;button.textContent='CHECKING…';
-  try{
-   const r=await fetch('/api/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:input.value})});
-   const d=await r.json();
-   if(!r.ok||!d.authenticated)throw new Error(d.error||'Login failed');
-   unlock();
-  }catch(e){error.textContent=e.message==='Incorrect password'?'Incorrect password. Try again.':'Unable to login. Please try again.';input.select();}
-  finally{button.disabled=false;button.textContent='UNLOCK DASHBOARD';}
- });
- input.focus();
-})();
-</script>
-
 <div id="introSplash" aria-label="DKWIN SIGNAL loading"><div class="intro-content"><img class="intro-logo" src="/logo.svg" alt="DKWIN"><div class="intro-title">DKWIN SIGNAL</div><div class="intro-sub">POWERED BY JOYNTO ✦</div><div class="intro-line"></div></div></div>
 <main class="shell">
 <header class="header"><div class="identity"><img class="symbol" src="/logo.svg" alt="DKWIN crown logo" width="45" height="45"><div><div class="name">DKWIN SIGNAL</div><div class="tagline">WINGO / 30S</div></div></div><div class="status">AUTO SIGNAL</div></header>
