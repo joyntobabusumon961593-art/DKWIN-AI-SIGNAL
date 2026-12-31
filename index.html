@@ -103,8 +103,8 @@ async function fetchLiveResults(){
   }).filter(Boolean);
   if(!cleaned.length)throw new Error('Result format not recognized');
   status.textContent='FEED CONNECTED';status.className='feed-status live';
-  list.innerHTML=cleaned.slice(0,20).map(row=>'<div class="live-result"><small>'+row.period+'</small><span class="result-number">'+row.number+'</span><strong class="'+row.side.toLowerCase()+'">'+row.side+'</strong></div>').join('');
-  const counted=cleaned.slice(0,20);$('total').textContent=counted.length;$('bigCount').textContent=counted.filter(row=>row.side==='BIG').length;$('smallCount').textContent=counted.filter(row=>row.side==='SMALL').length;
+  list.innerHTML=cleaned.slice(0,50).map(row=>'<div class="live-result"><small>'+row.period+'</small><span class="result-number">'+row.number+'</span><strong class="'+row.side.toLowerCase()+'">'+row.side+'</strong></div>').join('');
+  const counted=cleaned.slice(0,50);$('total').textContent=counted.length;$('bigCount').textContent=counted.filter(row=>row.side==='BIG').length;$('smallCount').textContent=counted.filter(row=>row.side==='SMALL').length;
   feedLastIssue=cleaned[0].period;
  }catch(error){
   status.textContent='FEED OFFLINE';status.className='feed-status';
