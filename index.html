@@ -102,6 +102,22 @@
 @media(prefers-reduced-motion:reduce){.signal-box:before,.signal-box:after,.signal-box .signal.signal-enter{animation:none}}
 
 @media(prefers-reduced-motion:reduce){#introSplash:before,#introSplash:after,.intro-content,.intro-logo,.intro-line:after,.orbit:after{animation:none}}
+
+/* Centered oversized signal with a fresh neon energy-scan animation */
+.signal-head{width:100%;min-height:205px;justify-content:center;align-items:stretch}
+.signal-box{width:100%;min-width:0;flex:1 1 100%;min-height:196px;padding:18px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center;position:relative;isolation:isolate;overflow:hidden;border-radius:23px;border:1px solid #55e7d4;background:radial-gradient(ellipse at 50% 48%,#183e55 0%,#14243d 48%,#11172e 100%);box-shadow:0 14px 38px #0008,0 0 30px #25dfcf30,inset 0 1px #ffffff24}
+.signal-box:before{content:"";position:absolute;z-index:-1;inset:-55%;background:conic-gradient(from 0deg,transparent 0 28%,#28e4d255 36%,transparent 45% 68%,#8b6dff55 78%,transparent 88%);animation:energyRotate 5s linear infinite}
+.signal-box:after{content:"";position:absolute;z-index:0;left:-70%;top:0;width:45%;height:100%;transform:skewX(-18deg);background:linear-gradient(90deg,transparent,#9bfff055,transparent);animation:energySweep 2.7s ease-in-out infinite;pointer-events:none}
+.signal-caption{position:relative;z-index:2;font-size:11px;letter-spacing:3px;color:#a8fff0;margin:0;text-align:center}
+.signal-box .signal,.signal-box .signal.small{position:relative;z-index:2;display:block;width:100%;font-size:clamp(68px,18vw,92px);line-height:1;letter-spacing:-2px;font-weight:1000;white-space:nowrap;overflow:visible;text-align:center;text-shadow:0 0 10px currentColor,0 0 26px currentColor,0 0 48px currentColor;animation:signalArrival .7s cubic-bezier(.16,1,.3,1)}
+.signal-box .signal.signal-enter{animation:signalArrival .7s cubic-bezier(.16,1,.3,1),signalFlash .9s ease}
+@keyframes energyRotate{to{transform:rotate(360deg)}}
+@keyframes energySweep{0%,12%{left:-70%;opacity:0}30%{opacity:1}70%,100%{left:130%;opacity:0}}
+@keyframes signalArrival{0%{opacity:0;transform:scale(.55) translateY(15px);filter:blur(9px)}65%{opacity:1;transform:scale(1.08);filter:blur(0)}100%{transform:scale(1)}}
+@keyframes signalFlash{0%,100%{filter:brightness(1)}45%{filter:brightness(1.8)}}
+@media(max-width:380px){.signal-head{min-height:188px}.signal-box{min-height:180px;padding:16px 9px}.signal-box .signal,.signal-box .signal.small{font-size:clamp(64px,19vw,76px)}}
+@media(prefers-reduced-motion:reduce){.signal-box:before,.signal-box:after,.signal-box .signal,.signal-box .signal.small,.signal-box .signal.signal-enter{animation:none}}
+
 </style>
 </head>
 <body>
