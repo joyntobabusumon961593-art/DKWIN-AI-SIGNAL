@@ -34,9 +34,9 @@
 <div class="powered">POWERED BY <span>JOYNTO</span> ✦</div>
 <header class="header"><div class="identity"><img class="symbol" src="/logo.svg" alt="DKWIN crown logo" width="45" height="45"><div><div class="name">DKWIN SIGNAL</div><div class="tagline">WINGO / 30S</div></div></div><div class="status">AUTO DEMO</div></header>
 <div class="heading"><div><h1>Big or Small</h1><p>Automatic demo trend signal</p></div><div class="chip">30 SEC</div></div>
-<section class="maincard"><div class="overline"><span class="overline-label">AUTO DEMO SIGNAL</span><span class="top-streak">LOSS <b id="safetyCount">0/7</b></span></div><div class="win-score"><span>TREND %</span><b id="confidenceValue">0%</b></div><div class="signalwrap"><div class="orbit"></div><div class="signal" id="signal">BIG</div></div><div class="divider"></div>
+<section class="maincard"><div class="overline"><span class="overline-label">AUTO DEMO SIGNAL</span></div><div class="win-score"><span>TREND %</span><b id="confidenceValue">0%</b></div><div class="signalwrap"><div class="orbit"></div><div class="signal" id="signal">BIG</div></div><div class="divider"></div>
 <div class="stats"><div class="stat"><div class="statlabel">PERIOD</div><div class="statvalue round" id="round">—</div></div><div class="stat"><div class="statlabel">NEXT SIGNAL IN</div><div class="statvalue" id="timer">00:30</div><div class="progress"><span id="progress"></span></div></div></div></section>
-<section class="summary"><div class="summarybox"><span>TOTAL</span><b id="total">0</b></div><div class="summarybox"><span>BIG</span><b class="bignum" id="bigCount">0</b></div><div class="summarybox"><span>SMALL</span><b class="smallnum" id="smallCount">0</b></div></section><section class="safety" id="safetyPanel"><div class="safety-head"><b>7-LOSS SAFETY BREAK</b><span class="safety-state" id="safetyState">ACTIVE</span></div><div class="safety-copy" id="safetyCopy">7 consecutive demo losses হলে ৩ মিনিট signal pause হবে।</div><div class="safety-track" id="safetyTrack"><i class="safety-step"></i><i class="safety-step"></i><i class="safety-step"></i><i class="safety-step"></i><i class="safety-step"></i><i class="safety-step"></i><i class="safety-step"></i></div></section><section class="live-feed" id="liveFeedPanel"><div class="live-feed-head"><b>WINGO LIVE RESULT</b><span class="feed-status" id="feedStatus">CONNECTING…</span></div><div class="live-columns"><span>PERIOD</span><span>NUMBER</span><span style="text-align:right">RESULT</span></div><div class="live-results" id="liveResults"><div class="feed-empty">Waiting for live results…</div></div></section>
+<section class="summary"><div class="summarybox"><span>TOTAL</span><b id="total">0</b></div><div class="summarybox"><span>BIG</span><b class="bignum" id="bigCount">0</b></div><div class="summarybox"><span>SMALL</span><b class="smallnum" id="smallCount">0</b></div></section><section class="live-feed" id="liveFeedPanel"><div class="live-feed-head"><b>WINGO LIVE RESULT</b><span class="feed-status" id="feedStatus">CONNECTING…</span></div><div class="live-columns"><span>PERIOD</span><span>NUMBER</span><span style="text-align:right">RESULT</span></div><div class="live-results" id="liveResults"><div class="feed-empty">Waiting for live results…</div></div></section>
 
 <div class="foot">DKWIN SIGNAL · WINGO 30S · DEMO ONLY</div>
 </main>
@@ -75,14 +75,7 @@ function onFeedResult(period,actualSignal){
  if(state.lossStreak>=7){state.pausedUntil=Date.now()+180000;state.lossStreak=7}
  save();renderSafety();
 }
-function renderSafety(){
- const paused=Date.now()<(state.pausedUntil||0);
- $('safetyCount').textContent=(state.lossStreak||0)+'/7';
- const stateEl=$('safetyState'),copy=$('safetyCopy'),track=$('safetyTrack');
- if(stateEl)stateEl.textContent=paused?'PAUSED · '+Math.ceil((state.pausedUntil-Date.now())/1000)+'s':'ACTIVE';
- if(copy)copy.textContent=paused?'৭টি ধারাবাহিক Loss হয়েছে। ৩ মিনিট বিরতি চলছে।':'৭টি ধারাবাহিক demo Loss হলে ৩ মিনিট signal pause হবে।';
- if(track)Array.from(track.children).forEach((node,i)=>node.classList.toggle('fail',i<(state.lossStreak||0)));
-}
+function renderSafety(){}
 function render(){
  state.history=state.history.filter(x=>x.time&&Date.now()-x.time<86400000);save();
  const el=$('signal');el.textContent=state.signal;el.className='signal'+(state.signal==='SMALL'?' small':'');el.style.animation='none';void el.offsetWidth;el.style.animation='';
