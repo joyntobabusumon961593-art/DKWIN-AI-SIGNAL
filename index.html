@@ -118,6 +118,17 @@
 @media(max-width:380px){.signal-head{min-height:188px}.signal-box{min-height:180px;padding:16px 9px}.signal-box .signal,.signal-box .signal.small{font-size:clamp(64px,19vw,76px)}}
 @media(prefers-reduced-motion:reduce){.signal-box:before,.signal-box:after,.signal-box .signal,.signal-box .signal.small,.signal-box .signal.signal-enter{animation:none}}
 
+
+/* Clearly visible twin rotating rings behind the centered signal */
+.signal-box:before{z-index:1;inset:auto;width:176px;height:176px;left:50%;top:50%;transform:translate(-50%,-50%);border:2px solid transparent;border-top-color:#52ffe5;border-right-color:#8c79ff;border-bottom-color:#52ffe566;border-radius:50%;background:transparent;box-shadow:0 0 12px #45f5e488,inset 0 0 14px #45f5e422;animation:signalRingSpin 3.2s linear infinite}
+.signal-box:after{z-index:1;inset:auto;width:148px;height:148px;left:50%;top:50%;transform:translate(-50%,-50%);border:2px dashed #a9a0ffb5;border-left-color:#4ffff0;border-radius:50%;background:transparent;box-shadow:0 0 20px #9b79ff35;animation:signalRingReverse 5.5s linear infinite}
+.signal-box .signal,.signal-box .signal.small{z-index:3}
+.signal-caption{z-index:3}
+@keyframes signalRingSpin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes signalRingReverse{from{transform:translate(-50%,-50%) rotate(360deg)}to{transform:translate(-50%,-50%) rotate(0deg)}}
+@media(max-width:380px){.signal-box:before{width:164px;height:164px}.signal-box:after{width:136px;height:136px}}
+@media(prefers-reduced-motion:reduce){.signal-box:before,.signal-box:after{animation:none}}
+
 </style>
 </head>
 <body>
