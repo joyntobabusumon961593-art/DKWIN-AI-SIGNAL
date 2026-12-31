@@ -12,7 +12,7 @@ import android.graphics.Color;
 
 public class MainActivity extends Activity {
     private WebView webView;
-    private static final String APP_URL = "https://dkwin-ai-signal.vercel.app";
+    private static final String APP_URL = "https://dkwin-ai-signal-git-main-joynto.vercel.app";
 
     @Override public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -31,7 +31,7 @@ public class MainActivity extends Activity {
         webView.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 String host = request.getUrl().getHost();
-                return host == null || !(host.equals("dkwin-ai-signal.vercel.app") || host.endsWith(".vercel.app"));
+                return host == null || !(host.equals("dkwin-ai-signal-git-main-joynto.vercel.app") || host.endsWith(".vercel.app"));
             }
         });
         setContentView(webView, new FrameLayout.LayoutParams(-1, -1));
