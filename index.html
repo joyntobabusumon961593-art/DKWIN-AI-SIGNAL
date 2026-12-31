@@ -4,6 +4,16 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07090d">
 <title>DKWIN — Signal</title>
 <style>
+#loginGate{position:fixed;inset:0;z-index:10001;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 10%,#1b4264 0,#081522 55%,#040910 100%)}
+.login-card{width:min(390px,100%);padding:28px 23px;border:1px solid #45628b;border-radius:23px;background:linear-gradient(145deg,#1a2540,#0b1424);box-shadow:0 24px 70px #0009;text-align:center}
+.login-mark{width:62px;height:62px;margin:0 auto 16px;object-fit:contain;padding:9px;border-radius:18px;background:#1d3654;box-shadow:0 0 24px #5a8cff35}
+.login-title{font-size:21px;font-weight:950;letter-spacing:2px;color:#f5f7ff}
+.login-sub{margin:8px 0 22px;color:#9baed0;font-size:10px;letter-spacing:1.7px;font-weight:800}
+.login-input{width:100%;height:51px;padding:0 15px;border:1px solid #465b83;border-radius:12px;outline:none;background:#0b1425;color:#fff;font-size:15px;letter-spacing:1px}
+.login-input:focus{border-color:#9b82ff;box-shadow:0 0 0 3px #9b82ff20}
+.login-button{width:100%;height:49px;margin-top:13px;border:0;border-radius:12px;background:linear-gradient(100deg,#7b5cff,#3b9cff);color:white;font-weight:950;letter-spacing:1.5px;font-size:12px;cursor:pointer;box-shadow:0 8px 22px #5e63ff35}
+.login-error{min-height:18px;margin:12px 0 0;color:#ff7183;font-size:11px;font-weight:750}
+
 :root{--bg:#07111f;--surface:#0d1b2b;--line:#203b54;--muted:#8ea7bd;--white:#f4f9ff;--lime:#24e879;--pink:#ff465f;--gold:#39c8ff}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -18%,#164b73 0,transparent 43%),radial-gradient(ellipse at 100% 62%,#123452 0,transparent 34%),linear-gradient(155deg,#050d18 0%,#081a2b 48%,#06111e 100%);color:#f4f9ff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif}
 .shell{width:min(470px,100%);margin:auto;padding:17px 14px 32px}
@@ -225,6 +235,26 @@
 </style>
 </head>
 <body>
+<div id="loginGate"><form class="login-card" id="loginForm"><img class="login-mark" src="/logo.svg" alt="DKWIN"><div class="login-title">DKWIN SIGNAL</div><div class="login-sub">SECURE ACCESS · PASSWORD REQUIRED</div><input class="login-input" id="loginPassword" type="password" placeholder="Enter password" autocomplete="current-password" required><button class="login-button" type="submit">UNLOCK DASHBOARD</button><div class="login-error" id="loginError" role="alert"></div></form></div>
+<script>
+(async()=>{
+ const gate=document.getElementById('loginGate'),form=document.getElementById('loginForm'),input=document.getElementById('loginPassword'),error=document.getElementById('loginError'),button=form.querySelector('button');
+ const unlock=()=>{gate.remove();};
+ try{const r=await fetch('/api/auth',{cache:'no-store'});const d=await r.json();if(d.authenticated){unlock();return;}}catch(e){}
+ form.addEventListener('submit',async event=>{
+  event.preventDefault();error.textContent='';button.disabled=true;button.textContent='CHECKING…';
+  try{
+   const r=await fetch('/api/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:input.value})});
+   const d=await r.json();
+   if(!r.ok||!d.authenticated)throw new Error(d.error||'Login failed');
+   unlock();
+  }catch(e){error.textContent=e.message==='Incorrect password'?'Incorrect password. Try again.':'Unable to login. Please try again.';input.select();}
+  finally{button.disabled=false;button.textContent='UNLOCK DASHBOARD';}
+ });
+ input.focus();
+})();
+</script>
+
 <div id="introSplash" aria-label="DKWIN SIGNAL loading"><div class="intro-content"><img class="intro-logo" src="/logo.svg" alt="DKWIN"><div class="intro-title">DKWIN SIGNAL</div><div class="intro-sub">POWERED BY JOYNTO ✦</div><div class="intro-line"></div></div></div>
 <main class="shell">
 <header class="header"><div class="identity"><img class="symbol" src="/logo.svg" alt="DKWIN crown logo" width="45" height="45"><div><div class="name">DKWIN SIGNAL</div><div class="tagline">WINGO / 30S</div></div></div><div class="status">AUTO SIGNAL</div></header>
