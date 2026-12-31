@@ -20,7 +20,7 @@
 .signal{position:relative;font-size:70px;letter-spacing:-4px;font-weight:1000;color:#20ef80;text-shadow:0 0 17px #20ef8075,0 0 42px #20ef8038;animation:pop .35s ease}.signal.small{color:#ff405b;text-shadow:0 0 17px #ff405b85,0 0 42px #ff405b40}
 .divider{height:1px;margin:17px 0 14px;background:linear-gradient(90deg,transparent,#32769a,transparent)}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat{padding:12px 13px;border:1px solid #254b65;border-radius:12px;background:linear-gradient(145deg,#0d2234,#091827)}.statlabel{font-size:8px;letter-spacing:1.25px;color:#8fb5cc;font-weight:800}.statvalue{font-size:21px;margin-top:5px;font-weight:850;font-variant-numeric:tabular-nums}.statvalue.round{font-size:10px;padding-top:8px;white-space:nowrap;overflow:hidden}.progress{height:4px;margin-top:9px;border-radius:8px;background:#1b3a50;overflow:hidden}.progress span{display:block;height:100%;width:100%;border-radius:8px;background:linear-gradient(90deg,#22bfff,#67e3ff)}
-.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:11px}.summarybox{padding:13px 8px 12px;border:1px solid #254b65;border-radius:13px;background:linear-gradient(150deg,#102940,#0a1b2c);text-align:center}.summarybox span{display:block;font-size:8px;letter-spacing:1.3px;color:#8eafc5}.summarybox b{display:block;font-size:22px;margin-top:5px}.bignum{color:#20ef80}.smallnum{color:#ff536a}
+.live-feed{margin-top:12px;padding:14px;border:1px solid #28618a;border-radius:15px;background:linear-gradient(145deg,#102940,#091a2a)}.live-feed-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.live-feed-head b{font-size:10px;letter-spacing:1.3px}.feed-status{font-size:8px;font-weight:900;color:#ffd36a;border:1px solid #765f2e;background:#302818;padding:6px 8px;border-radius:7px}.feed-status.live{color:#48f5a0;border-color:#187a52;background:#0c3028}.feed-meta{font-size:9px;color:#8eafc5;margin:0 0 10px}.live-results{display:grid;gap:6px}.live-result{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;border:1px solid #23445b;border-radius:9px;background:#0a1b2b}.live-result small{font-size:9px;color:#9bb6c9}.live-result strong{font-size:10px;letter-spacing:.5px}.live-result strong.big{color:#35ef8b}.live-result strong.small{color:#ff687b}.feed-empty{font-size:10px;color:#91aabd;text-align:center;padding:13px 4px}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:11px}.summarybox{padding:13px 8px 12px;border:1px solid #254b65;border-radius:13px;background:linear-gradient(150deg,#102940,#0a1b2c);text-align:center}.summarybox span{display:block;font-size:8px;letter-spacing:1.3px;color:#8eafc5}.summarybox b{display:block;font-size:22px;margin-top:5px}.bignum{color:#20ef80}.smallnum{color:#ff536a}
 .safety{margin-top:12px;padding:14px;border:1px solid #6d5730;border-radius:15px;background:linear-gradient(145deg,#2a2416,#111d29)}.safety-head{display:flex;justify-content:space-between;gap:8px;align-items:center}.safety-head b{font-size:10px;letter-spacing:1.4px}.safety-state{font-size:9px;color:#ffd36a;font-weight:850}.safety-copy{font-size:10px;color:#a9bfd0;margin-top:8px;line-height:1.5}.safety-track{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:11px}.safety-step{height:7px;border-radius:8px;background:#34414b;border:1px solid #52606a}.safety-step.fail{background:#ff536a;border-color:#ff536a}.safety-count{font-size:14px;color:#f4f9ff;margin:0 0 12px;font-weight:950;letter-spacing:1.1px;text-align:center;padding:10px 12px;border-radius:10px;background:linear-gradient(100deg,#38231f,#1a2530);border:1px solid #75404a;text-shadow:0 0 12px #ff536a35}.history{margin-top:12px;padding:14px;border-radius:16px;border:1px solid #254b65;background:linear-gradient(145deg,#10263b,#091a2a)}.historytop{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding:1px 2px 10px;border-bottom:1px solid #23445b}.historytop b{font-size:10px;letter-spacing:1.6px}.historytop span{font-size:9px;color:#8eafc5}.historylist{display:grid;gap:7px;max-height:350px;overflow-y:auto}.historyrow{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;border-radius:10px;background:linear-gradient(100deg,#10263a,#0b1c2b);border:1px solid #23445b}.historyrow small{font-size:9px;color:#a4bfd1}.pill{font-size:9px;font-weight:900;min-width:54px;text-align:center;padding:6px 10px;border-radius:7px}.pill.big{color:#38f18c;background:#0b3828;border:1px solid #167b50}.pill.small{color:#ff687b;background:#421b28;border:1px solid #9e354b}.empty{text-align:center;padding:22px 10px;color:#91aabd}.foot{text-align:center;margin-top:18px;color:#6d9fbd;font-size:8px;letter-spacing:2.2px}
 #introSplash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 42%,#16486b 0,#091b2b 43%,#050b13 82%)}#introSplash:before,#introSplash:after{content:'';position:absolute;width:270px;height:270px;border:1px solid #35caff45;border-radius:50%;animation:spin 3s linear infinite}#introSplash:after{width:330px;height:330px;border-style:dashed;opacity:.6;animation-duration:12s;animation-direction:reverse}.intro-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:13px;animation:rise .8s ease both}.intro-logo{width:82px;height:82px;object-fit:contain;padding:13px;border-radius:24px;background:linear-gradient(145deg,#69e3ff,#137ab4);box-shadow:0 0 30px #25bdff60,0 12px 35px #0008;animation:pulse 1.4s ease-in-out infinite alternate}.intro-title{font-size:21px;font-weight:950;letter-spacing:3px}.intro-sub{font-size:10px;font-weight:800;letter-spacing:3px;color:#5bd7ff}.intro-line{width:118px;height:3px;border-radius:5px;background:#19364b;overflow:hidden;margin-top:7px}.intro-line:after{content:'';display:block;width:42%;height:100%;border-radius:5px;background:#39caff;box-shadow:0 0 12px #39caff;animation:load 1.5s ease-in-out infinite}body.app-ready #introSplash{opacity:0;visibility:hidden;transition:opacity .65s ease,visibility .65s}
 @keyframes spin{to{transform:rotate(360deg)}}@keyframes pop{from{transform:scale(.88);opacity:.5}to{transform:scale(1);opacity:1}}@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.92)}to{opacity:1;transform:none}}@keyframes pulse{to{transform:scale(1.06)}}@keyframes load{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
@@ -36,7 +36,8 @@
 <div class="heading"><div><h1>Big or Small</h1><p>Automatic demo trend signal</p></div><div class="chip">30 SEC</div></div>
 <section class="maincard"><div class="overline"><span class="overline-label">AUTO DEMO SIGNAL</span><span class="top-streak">LOSS <b id="safetyCount">0/7</b></span></div><div class="win-score"><span>TREND %</span><b id="confidenceValue">0%</b></div><div class="signalwrap"><div class="orbit"></div><div class="signal" id="signal">BIG</div></div><div class="divider"></div>
 <div class="stats"><div class="stat"><div class="statlabel">PERIOD</div><div class="statvalue round" id="round">—</div></div><div class="stat"><div class="statlabel">NEXT SIGNAL IN</div><div class="statvalue" id="timer">00:30</div><div class="progress"><span id="progress"></span></div></div></div></section>
-\n<section class="summary"><div class="summarybox"><span>TOTAL</span><b id="total">0</b></div><div class="summarybox"><span>BIG</span><b class="bignum" id="bigCount">0</b></div><div class="summarybox"><span>SMALL</span><b class="smallnum" id="smallCount">0</b></div></section>
+\n<section class="live-feed" id="liveFeedPanel"><div class="live-feed-head"><b>LIVE RESULT FEED</b><span class="feed-status" id="feedStatus">CONNECTING…</span></div><p class="feed-meta" id="feedMeta">Checking public WinGo 30S result source…</p><div class="live-results" id="liveResults"><div class="feed-empty">Waiting for result data…</div></div></section>
+<section class="summary"><div class="summarybox"><span>TOTAL</span><b id="total">0</b></div><div class="summarybox"><span>BIG</span><b class="bignum" id="bigCount">0</b></div><div class="summarybox"><span>SMALL</span><b class="smallnum" id="smallCount">0</b></div></section>
 <section class="history"><div class="historytop"><b>SIGNAL HISTORY</b><span id="historyCount">0 / 24H</span></div><div class="historylist" id="history"><div class="empty">Waiting for signals…</div></div></section>
 <div class="foot">DKWIN SIGNAL · WINGO 30S · DEMO ONLY</div>
 </main>
@@ -87,8 +88,36 @@ function render(){
  $('bigCount').textContent=h.filter(x=>x.signal==='BIG').length;$('smallCount').textContent=h.filter(x=>x.signal==='SMALL').length;
  $('history').innerHTML=h.length?h.map(x=>'<div class="historyrow"><small>PERIOD '+x.round+'</small><strong class="pill '+String(x.signal).toLowerCase()+'">'+x.signal+'</strong></div>').join(''):'<div class="empty">Waiting for signals…</div>';
 }
+
+let feedLastIssue='';
+async function fetchLiveResults(){
+ const status=$('feedStatus'),meta=$('feedMeta'),list=$('liveResults');
+ try{
+  const response=await fetch('/api/dkwin-results?ts='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const payload=await response.json();
+  const rows=payload?.data?.data?.list;
+  if(!payload?.ok||!Array.isArray(rows)||!rows.length)throw new Error('No valid result list');
+  const cleaned=rows.map(row=>{
+   const number=Number(row.number);
+   const period=String(row.issueNumber||'');
+   if(!Number.isInteger(number)||number<0||number>9||!period)return null;
+   return {period,number,side:number>=5?'BIG':'SMALL'};
+  }).filter(Boolean);
+  if(!cleaned.length)throw new Error('Result format not recognized');
+  status.textContent='FEED CONNECTED';status.className='feed-status live';
+  meta.textContent='Public WinGo 30S feed · '+payload.source+' · latest completed period '+cleaned[0].period+' · DKWIN match pending';
+  list.innerHTML=cleaned.slice(0,8).map(row=>'<div class="live-result"><small>PERIOD '+row.period+' · NUMBER '+row.number+'</small><strong class="'+row.side.toLowerCase()+'">'+row.side+'</strong></div>').join('');
+  feedLastIssue=cleaned[0].period;
+ }catch(error){
+  status.textContent='FEED OFFLINE';status.className='feed-status';
+  meta.textContent='Could not load the public WinGo result feed. The demo signal is unchanged.';
+  if(!feedLastIssue)list.innerHTML='<div class="feed-empty">Live result data is currently unavailable.</div>';
+ }
+}
+
 function tick(){cycle();const p=getGamePeriod();const paused=Date.now()<(state.pausedUntil||0);$('timer').textContent=paused?'PAUSE '+String(Math.ceil((state.pausedUntil-Date.now())/1000))+'s':'00:'+String(Math.ceil(p.remainingMs/1000)).padStart(2,'0');$('progress').style.width=paused?'0%':((1-p.progress)*100)+'%';renderSafety()}
-render();cycle();tick();setInterval(tick,250);
+render();cycle();tick();fetchLiveResults();setInterval(fetchLiveResults,5000);setInterval(tick,250);
 </script>
 </body>
 </html>
