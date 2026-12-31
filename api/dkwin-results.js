@@ -1,7 +1,4 @@
-import { isAuthorized } from './_auth.js';
-
 export default async function handler(req, res) {
-  if (!isAuthorized(req)) return res.status(401).json({ ok: false, error: 'Unauthorized' });
   res.setHeader('Cache-Control', 'no-store, max-age=0');
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
 
