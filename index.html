@@ -47,30 +47,36 @@ let state={round:-1,signal:'—',confidence:0,reason:'Auto-generated demo trend;
 try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&Array.isArray(v.actual))state={...state,...v}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
 function analyze(period){
- // Experimental short-window trend heuristic; random draws cannot be reliably predicted.
+ // Experimental balanced trend heuristic. It does not predict random draws.
  const rows=Array.isArray(state.actual)?state.actual.slice(0,12):[];
  if(rows.length<5){
    const big=rows.filter(x=>x.side==='BIG').length;
    const small=rows.filter(x=>x.side==='SMALL').length;
-   return {signal:big>small?'BIG':small>big?'SMALL':(rows[0]?.side==='BIG'?'SMALL':'BIG'),confidence:0,reason:'Insufficient recent history'};
+   const signal=big>small?'BIG':small>big?'SMALL':(rows[0]?.side==='BIG'?'SMALL':'BIG');
+   return {signal,confidence:0,reason:'Insufficient recent history'};
  }
- // Use only recent results so an older streak cannot dominate every new period.
- let score=0,total=0;
+ // Normalize weighted evidence so one side cannot gain an artificial fixed bonus.
+ let weighted=0,weightTotal=0;
  rows.forEach((row,i)=>{
-   const weight=12-i;
-   score+=(row.side==='BIG'?1:-1)*weight;
-   total+=weight;
+   const weight=13-i;
+   weighted+=(row.side==='BIG'?1:-1)*weight;
+   weightTotal+=weight;
  });
+ const trend=weighted/weightTotal;
+ // A smaller recent window helps the signal respond when the direction changes.
  const recent=rows.slice(0,5);
- const recentScore=recent.reduce((n,x)=>n+(x.side==='BIG'?1:-1),0);
- const lastSide=rows[0].side;
- let run=1;
- for(let i=1;i<rows.length&&rows[i].side===lastSide;i++)run++;
- // A long uninterrupted run gets a modest reversal adjustment, not a forced alternation.
- const runAdjustment=run>=4?(lastSide==='BIG'?-12:12):0;
- const finalScore=(score/total)*65+recentScore*3+runAdjustment;
- let signal=finalScore>1?'BIG':finalScore< -1?'SMALL':(recentScore>0?'BIG':recentScore<0?'SMALL':(lastSide==='BIG'?'SMALL':'BIG'));
- return {signal,confidence:0,reason:'Recent 12-result trend heuristic; not a verified prediction.'};
+ const recentScore=recent.reduce((sum,row,i)=>sum+(row.side==='BIG'?1:-1)*(5-i),0)/15;
+ // Combine the two views without forcing a Big/Small alternation.
+ const score=trend*0.58+recentScore*0.42;
+ let signal;
+ if(score>0.075) signal='BIG';
+ else if(score< -0.075) signal='SMALL';
+ else {
+   // Neutral tie-break: follow the slight majority in the latest three results.
+   const lastThree=rows.slice(0,3).reduce((sum,row)=>sum+(row.side==='BIG'?1:-1),0);
+   signal=lastThree>0?'BIG':lastThree<0?'SMALL':(rows[0].side==='BIG'?'SMALL':'BIG');
+ }
+ return {signal,confidence:0,reason:'Balanced recent-trend heuristic; not a verified prediction.'};
 }
 function getGamePeriod(nowMs=Date.now()+1000){
  const now=new Date(nowMs),start=new Date(now.getFullYear(),now.getMonth(),now.getDate(),6,0,0,0);
