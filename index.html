@@ -196,27 +196,31 @@
 @media(max-width:380px){.signal-box:before{width:174px;height:174px}.signal-box:after{width:144px;height:144px}}
 @media(prefers-reduced-motion:reduce){.signal-box:before,.signal-box:after{animation:none}}
 
-/* Result celebration: brief premium WIN overlay */
+/* Luxury WIN reveal: champagne-gold spotlight, glass medallion and elegant spark trails */
 .maincard{position:relative}
-.win-celebration{position:absolute;z-index:20;inset:8px;display:grid;place-items:center;overflow:hidden;border:1px solid #55f0ad;border-radius:20px;background:radial-gradient(circle at 50% 48%,#174c3ceF 0%,#102b32f5 48%,#101a2cf7 100%);opacity:0;visibility:hidden;pointer-events:none;transform:scale(.96)}
-.win-celebration.show{visibility:visible;animation:winOverlayIn .28s ease-out forwards,winOverlayOut .35s ease-in 1.75s forwards}
-.win-message{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:7px;text-shadow:0 3px 18px #16e98c66;animation:winMessagePop .55s cubic-bezier(.16,1,.3,1) both}
-.win-message strong{font-size:clamp(52px,15vw,76px);line-height:1;font-weight:1000;letter-spacing:3px;color:#76ffc0;text-shadow:0 0 12px #2cff9c,0 0 34px #18d982aa}
-.win-message small{font-size:10px;font-weight:950;letter-spacing:4px;color:#d4ffe9}
-.win-check{display:grid;place-items:center;width:43px;height:43px;border:2px solid #8bffca;border-radius:50%;font-size:25px;font-weight:1000;color:#a5ffd5;box-shadow:0 0 24px #31f49a88;animation:winCheckPop .5s .12s cubic-bezier(.16,1,.3,1) both}
-.win-burst{position:absolute;width:110px;height:110px;border:2px solid #8bffca;border-radius:50%;box-shadow:0 0 0 12px #3dff9b18,0 0 0 27px #3dff9b10,0 0 38px #3dff9b55;animation:winBurst .95s ease-out both}
-.win-confetti{position:absolute;inset:0}
-.win-confetti i{position:absolute;left:50%;top:50%;width:7px;height:13px;border-radius:2px;background:#8bffca;opacity:0;animation:winConfetti .95s ease-out both}
-.win-confetti i:nth-child(2n){background:#ffe28a}.win-confetti i:nth-child(3n){background:#72dfff}
-.win-confetti i:nth-child(1){--x:-125px;--y:-65px;--r:35deg}.win-confetti i:nth-child(2){--x:110px;--y:-90px;--r:-45deg}.win-confetti i:nth-child(3){--x:-155px;--y:20px;--r:70deg}.win-confetti i:nth-child(4){--x:145px;--y:30px;--r:-65deg}.win-confetti i:nth-child(5){--x:-80px;--y:100px;--r:20deg}.win-confetti i:nth-child(6){--x:75px;--y:105px;--r:-25deg}.win-confetti i:nth-child(7){--x:-35px;--y:-125px;--r:55deg}.win-confetti i:nth-child(8){--x:35px;--y:-135px;--r:-55deg}.win-confetti i:nth-child(9){--x:-175px;--y:-75px;--r:15deg}.win-confetti i:nth-child(10){--x:170px;--y:-65px;--r:-15deg}.win-confetti i:nth-child(11){--x:-115px;--y:90px;--r:65deg}.win-confetti i:nth-child(12){--x:120px;--y:85px;--r:-65deg}
-@keyframes winOverlayIn{to{opacity:1;transform:scale(1)}}
-@keyframes winOverlayOut{to{opacity:0;visibility:hidden;transform:scale(1.025)}}
-@keyframes winMessagePop{0%{opacity:0;transform:translateY(15px) scale(.7)}70%{opacity:1;transform:translateY(-3px) scale(1.06)}100%{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes winCheckPop{0%{transform:scale(0) rotate(-90deg)}80%{transform:scale(1.15) rotate(8deg)}100%{transform:scale(1) rotate(0)}}
-@keyframes winBurst{0%{opacity:0;transform:scale(.2)}35%{opacity:.9}100%{opacity:0;transform:scale(2.5)}}
-@keyframes winConfetti{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(0)}18%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1) rotate(var(--r))}}
-@media(prefers-reduced-motion:reduce){.win-celebration.show,.win-message,.win-check,.win-burst,.win-confetti i{animation:none}.win-celebration.show{opacity:1;visibility:visible}}
-
+.win-celebration{position:absolute;z-index:20;inset:8px;display:grid;place-items:center;overflow:hidden;border:1px solid #b9914e;border-radius:20px;background:radial-gradient(ellipse at 50% 42%,#514027 0%,#20263a 42%,#101827 78%,#0b1422 100%);opacity:0;visibility:hidden;pointer-events:none;transform:scale(.97);isolation:isolate}
+.win-celebration:before{content:"";position:absolute;z-index:0;inset:-65%;background:conic-gradient(from 0deg,transparent 0 31%,#f6d58b20 37%,transparent 45% 58%,#fff0c62a 66%,transparent 75%);animation:luxWinRotate 8s linear infinite}
+.win-celebration:after{content:"";position:absolute;z-index:0;inset:0;background:linear-gradient(112deg,transparent 22%,#fff4d30a 40%,#ffe8ae35 50%,#fff4d30a 60%,transparent 78%);transform:translateX(-120%);animation:luxWinSweep 1.2s .18s ease-out both}
+.win-celebration.show{visibility:visible;animation:luxWinIn .42s cubic-bezier(.16,1,.3,1) forwards,luxWinOut .42s ease-in 1.85s forwards}
+.win-message{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:9px;animation:luxWinMessage .72s cubic-bezier(.16,1,.3,1) both}
+.win-message strong{font-size:clamp(58px,16vw,82px);line-height:1;font-weight:1000;letter-spacing:5px;color:#ffe4a0;background:linear-gradient(180deg,#fff8d9 5%,#f6d78f 38%,#c58a35 72%,#fff0b9 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 5px 0 #68471e) drop-shadow(0 0 20px #f4c66a80)}
+.win-message small{font-size:9px;font-weight:900;letter-spacing:4px;color:#f4dfb5;text-shadow:0 1px 12px #f4c66a55}
+.win-check{display:grid;place-items:center;width:50px;height:50px;border:1px solid #ffe6a7;border-radius:50%;font-size:25px;font-weight:1000;color:#fff1c9;background:radial-gradient(circle at 35% 25%,#fff0c9,#bd8539 58%,#65431f 100%);box-shadow:0 0 0 5px #f5d38b18,0 0 0 10px #f5d38b0d,0 8px 26px #0008,inset 0 1px #fff9;animation:luxWinMedal .7s .08s cubic-bezier(.16,1,.3,1) both}
+.win-burst{position:absolute;z-index:1;width:130px;height:130px;border:1px solid #f7d992;border-radius:50%;box-shadow:0 0 0 12px #f4ca7414,0 0 0 26px #f4ca740c,0 0 42px #f4ca743d;animation:luxWinRings 1.35s ease-out both}
+.win-confetti{position:absolute;z-index:2;inset:0}
+.win-confetti i{position:absolute;left:50%;top:50%;width:3px;height:17px;border-radius:4px;background:linear-gradient(#fff5c8,#d49a42);opacity:0;box-shadow:0 0 8px #f6d68b;animation:luxWinSpark 1.15s ease-out both}
+.win-confetti i:nth-child(2n){width:5px;height:5px;border-radius:50%;background:#fff0c2}
+.win-confetti i:nth-child(3n){height:10px;background:#fff9e6}
+.win-confetti i:nth-child(1){--x:-120px;--y:-72px;--r:55deg}.win-confetti i:nth-child(2){--x:112px;--y:-92px;--r:-40deg}.win-confetti i:nth-child(3){--x:-155px;--y:8px;--r:75deg}.win-confetti i:nth-child(4){--x:150px;--y:25px;--r:-65deg}.win-confetti i:nth-child(5){--x:-88px;--y:105px;--r:28deg}.win-confetti i:nth-child(6){--x:82px;--y:110px;--r:-30deg}.win-confetti i:nth-child(7){--x:-32px;--y:-132px;--r:48deg}.win-confetti i:nth-child(8){--x:42px;--y:-138px;--r:-48deg}.win-confetti i:nth-child(9){--x:-176px;--y:-74px;--r:18deg}.win-confetti i:nth-child(10){--x:174px;--y:-68px;--r:-18deg}.win-confetti i:nth-child(11){--x:-118px;--y:90px;--r:68deg}.win-confetti i:nth-child(12){--x:124px;--y:88px;--r:-68deg}
+@keyframes luxWinRotate{to{transform:rotate(360deg)}}
+@keyframes luxWinSweep{0%{transform:translateX(-120%);opacity:0}25%{opacity:1}100%{transform:translateX(120%);opacity:0}}
+@keyframes luxWinIn{0%{opacity:0;transform:scale(.94);filter:brightness(.7)}100%{opacity:1;transform:scale(1);filter:brightness(1)}}
+@keyframes luxWinOut{to{opacity:0;visibility:hidden;transform:scale(1.025)}}
+@keyframes luxWinMessage{0%{opacity:0;transform:translateY(18px) scale(.82);filter:blur(5px)}70%{opacity:1;transform:translateY(-3px) scale(1.035);filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes luxWinMedal{0%{transform:scale(0) rotate(-35deg)}75%{transform:scale(1.12) rotate(7deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes luxWinRings{0%{opacity:0;transform:scale(.45)}30%{opacity:.85}100%{opacity:0;transform:scale(2.1)}}
+@keyframes luxWinSpark{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(0)}20%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.75) rotate(var(--r))}}
+@media(prefers-reduced-motion:reduce){.win-celebration.show,.win-celebration:before,.win-celebration:after,.win-message,.win-check,.win-burst,.win-confetti i{animation:none}.win-celebration.show{opacity:1;visibility:visible}}
 </style>
 </head>
 <body>
