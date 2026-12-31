@@ -235,7 +235,7 @@
 </style>
 </head>
 <body>
-<div id="loginGate"><form class="login-card" id="loginForm"><img class="login-mark" src="/logo.svg" alt="DKWIN"><div class="login-title">DKWIN SIGNAL</div><div class="login-sub">SECURE ACCESS · PASSWORD REQUIRED</div><input class="login-input" id="loginPassword" type="password" placeholder="Enter password" autocomplete="current-password" required><button class="login-button" type="submit">UNLOCK DASHBOARD</button><a class="login-contact" href="https://t.me/Joynto_Babu_Sumon" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">✈</span> CONTACT TELEGRAM FOR PASSWORD</a><div class="login-error" id="loginError" role="alert"></div></form></div>
+<div id="loginGate"><form class="login-card" id="loginForm"><img class="login-mark" src="/logo.svg" alt="DKWIN"><div class="login-title">DKWIN SIGNAL</div><div class="login-sub">SECURE ACCESS · PASSWORD REQUIRED</div><input class="login-input" id="loginPassword" type="password" placeholder="Enter password" autocomplete="current-password" required><button class="login-button" type="submit">UNLOCK DASHBOARD</button><a class="login-contact" href="https://t.me/Joynto_Babu_Sumon" onclick="window.location.href=this.href;return false;"><span aria-hidden="true">✈</span> CONTACT TELEGRAM FOR PASSWORD</a><div class="login-error" id="loginError" role="alert"></div></form></div>
 <script>
 (async()=>{
  const gate=document.getElementById('loginGate'),form=document.getElementById('loginForm'),input=document.getElementById('loginPassword'),error=document.getElementById('loginError'),button=form.querySelector('button');
