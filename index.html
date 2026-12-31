@@ -36,7 +36,7 @@
 <div class="heading"><div><h1>Big or Small</h1><p>Automatic demo trend signal</p></div><div class="chip">30 SEC</div></div>
 <section class="maincard"><div class="overline"><span class="overline-label">AUTO DEMO SIGNAL</span><span class="top-streak">LOSS <b id="safetyCount">0/7</b></span></div><div class="win-score"><span>TREND %</span><b id="confidenceValue">0%</b></div><div class="signalwrap"><div class="orbit"></div><div class="signal" id="signal">BIG</div></div><div class="divider"></div>
 <div class="stats"><div class="stat"><div class="statlabel">PERIOD</div><div class="statvalue round" id="round">—</div></div><div class="stat"><div class="statlabel">NEXT SIGNAL IN</div><div class="statvalue" id="timer">00:30</div><div class="progress"><span id="progress"></span></div></div></div></section>
-\n<section class="live-feed" id="liveFeedPanel"><div class="live-feed-head"><b>LIVE RESULT FEED</b><span class="feed-status" id="feedStatus">CONNECTING…</span></div><p class="feed-meta" id="feedMeta">Checking public WinGo 30S result source…</p><div class="live-results" id="liveResults"><div class="feed-empty">Waiting for result data…</div></div></section>
+\n<section class="summary"><div class="summarybox"><span>TOTAL</span><b id="total">0</b></div><div class="summarybox"><span>BIG</span><b class="bignum" id="bigCount">0</b></div><div class="summarybox"><span>SMALL</span><b class="smallnum" id="smallCount">0</b></div></section><section class="live-feed" id="liveFeedPanel" style="display:none"><span id="feedStatus"></span><span id="feedMeta"></span><div id="liveResults"></div></section>
 
 <div class="foot">DKWIN SIGNAL · WINGO 30S · DEMO ONLY</div>
 </main>
@@ -105,6 +105,7 @@ async function fetchLiveResults(){
   status.textContent='FEED CONNECTED';status.className='feed-status live';
   meta.textContent='Public WinGo 30S feed · '+payload.source+' · latest completed period '+cleaned[0].period+' · DKWIN match pending';
   list.innerHTML=cleaned.slice(0,8).map(row=>'<div class="live-result"><small>PERIOD '+row.period+' · NUMBER '+row.number+'</small><strong class="'+row.side.toLowerCase()+'">'+row.side+'</strong></div>').join('');
+  const counted=cleaned.slice(0,20);$('total').textContent=counted.length;$('bigCount').textContent=counted.filter(row=>row.side==='BIG').length;$('smallCount').textContent=counted.filter(row=>row.side==='SMALL').length;
   feedLastIssue=cleaned[0].period;
  }catch(error){
   status.textContent='FEED OFFLINE';status.className='feed-status';
