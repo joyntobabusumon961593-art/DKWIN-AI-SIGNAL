@@ -152,6 +152,25 @@
 .signal-box .signal{color:#35e58b;text-shadow:0 3px 0 #103b2a,0 7px 16px #0008}
 .signal-box .signal.small{color:#ff5364;text-shadow:0 3px 0 #4a1721,0 7px 16px #0008}
 
+
+/* Make the PERIOD digits larger while keeping the full value inside its card */
+.statvalue.round{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  box-sizing:border-box;
+  font-size:clamp(9px,3vw,13px);
+  font-weight:900;
+  letter-spacing:-.35px;
+  line-height:1.25;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:clip;
+  font-variant-numeric:tabular-nums;
+}
+@media(max-width:350px){
+  .statvalue.round{font-size:clamp(8px,2.85vw,10px);letter-spacing:-.45px}
+}
 </style>
 </head>
 <body>
