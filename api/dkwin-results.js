@@ -41,12 +41,14 @@ export default async function handler(req, res) {
           if (page && page.data && page.data.data && Array.isArray(page.data.data.list)) return page.data.data.list;
           return [];
         });
-        const unique = Array.from(new Map(allRows.map(row => [String(row.issueNumber), row])).values())
+        const unique = Array.from(new Map(allRows.filter(row => row && row.issueNumber != null).map(row => [String(row.issueNumber), row])).values())
           .sort((a, b) => String(b.issueNumber).localeCompare(String(a.issueNumber)))
           .slice(0, 50);
 
-        if (unique.length < 50) {
-          throw new Error('Pagination key ' + pageKey + ' returned only ' + unique.length + ' unique results');
+        // Keep the live feed online even when the upstream ignores pagination.
+        // In that case, return the latest available unique rows (usually 10).
+        if (unique.length === 0) {
+          throw new Error('No history rows returned');
         }
 
         const first = pages[0];
@@ -56,6 +58,7 @@ export default async function handler(req, res) {
           verifiedForDkwin: false,
           source: new URL(base).host,
           pagination: pageKey,
+          paginationVerified: unique.length >= 50,
           game: 'WinGo_30S',
           fetchedAt: new Date().toISOString(),
           data: {
@@ -77,7 +80,7 @@ export default async function handler(req, res) {
   return res.status(502).json({
     ok: false,
     verifiedForDkwin: false,
-    error: 'Could not retrieve 50 distinct WinGo history rows from the public feed.',
+    error: 'Could not retrieve WinGo history from the public feed.',
     attempts: failures
   });
 }
