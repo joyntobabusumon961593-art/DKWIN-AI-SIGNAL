@@ -129,6 +129,12 @@
 @media(max-width:380px){.signal-box:before{width:164px;height:164px}.signal-box:after{width:136px;height:136px}}
 @media(prefers-reduced-motion:reduce){.signal-box:before,.signal-box:after{animation:none}}
 
+
+/* Clean premium signal typography: no light/glow emitted from letters */
+.signal-box .signal,.signal-box .signal.small{color:#ffffff;text-shadow:0 3px 0 #10172d,0 7px 16px #0008;filter:none}
+.signal-box .signal.signal-enter{animation:signalCleanIn .62s cubic-bezier(.2,.85,.25,1)}
+@keyframes signalCleanIn{0%{opacity:0;transform:translateY(14px) scale(.88)}65%{opacity:1;transform:translateY(-3px) scale(1.035)}100%{opacity:1;transform:translateY(0) scale(1)}}
+
 </style>
 </head>
 <body>
