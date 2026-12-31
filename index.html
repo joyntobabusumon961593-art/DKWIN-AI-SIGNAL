@@ -99,7 +99,7 @@ function renderSafety(){
 }
 function render(){
  state.history=state.history.filter(x=>x.time&&Date.now()-x.time<86400000);save();
- const el=$('signal');el.textContent=state.signal;el.className='signal'+(state.signal==='SMALL'?' small':'');el.style.animation='none';void el.offsetWidth;el.style.animation='';
+ const el=$('signal');const nextClass='signal'+(state.signal==='SMALL'?' small':'');const changed=el.textContent!==state.signal||el.className!==nextClass;if(changed){el.textContent=state.signal;el.className=nextClass;el.style.animation='none';void el.offsetWidth;el.style.animation='';}
  $('round').textContent=String(state.round);const h=state.history;
 
 
