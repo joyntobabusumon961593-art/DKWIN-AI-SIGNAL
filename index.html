@@ -36,7 +36,7 @@
 <div class="heading"><div><h1>Big or Small</h1><p>Automatic demo trend signal</p></div><div class="chip">30 SEC</div></div>
 <section class="maincard"><div class="overline"><span class="overline-label">AUTO DEMO SIGNAL</span><span class="top-streak">LOSS <b id="safetyCount">0/7</b></span></div><div class="win-score"><span>TREND %</span><b id="confidenceValue">0%</b></div><div class="signalwrap"><div class="orbit"></div><div class="signal" id="signal">BIG</div></div><div class="divider"></div>
 <div class="stats"><div class="stat"><div class="statlabel">PERIOD</div><div class="statvalue round" id="round">—</div></div><div class="stat"><div class="statlabel">NEXT SIGNAL IN</div><div class="statvalue" id="timer">00:30</div><div class="progress"><span id="progress"></span></div></div></div></section>
-<section class="summary"><div class="summarybox"><span>TOTAL</span><b id="total">0</b></div><div class="summarybox"><span>BIG</span><b class="bignum" id="bigCount">0</b></div><div class="summarybox"><span>SMALL</span><b class="smallnum" id="smallCount">0</b></div></section><section class="live-feed" id="liveFeedPanel"><div class="live-feed-head"><b>WINGO LIVE RESULT</b><span class="feed-status" id="feedStatus">CONNECTING…</span></div><div class="live-columns"><span>PERIOD</span><span>NUMBER</span><span style="text-align:right">RESULT</span></div><div class="live-results" id="liveResults"><div class="feed-empty">Waiting for live results…</div></div></section>
+<section class="summary"><div class="summarybox"><span>TOTAL</span><b id="total">0</b></div><div class="summarybox"><span>BIG</span><b class="bignum" id="bigCount">0</b></div><div class="summarybox"><span>SMALL</span><b class="smallnum" id="smallCount">0</b></div></section><section class="safety" id="safetyPanel"><div class="safety-head"><b>7-LOSS SAFETY BREAK</b><span class="safety-state" id="safetyState">ACTIVE</span></div><div class="safety-copy" id="safetyCopy">7 consecutive demo losses হলে ৩ মিনিট signal pause হবে।</div><div class="safety-track" id="safetyTrack"><i class="safety-step"></i><i class="safety-step"></i><i class="safety-step"></i><i class="safety-step"></i><i class="safety-step"></i><i class="safety-step"></i><i class="safety-step"></i></div></section><section class="live-feed" id="liveFeedPanel"><div class="live-feed-head"><b>WINGO LIVE RESULT</b><span class="feed-status" id="feedStatus">CONNECTING…</span></div><div class="live-columns"><span>PERIOD</span><span>NUMBER</span><span style="text-align:right">RESULT</span></div><div class="live-results" id="liveResults"><div class="feed-empty">Waiting for live results…</div></div></section>
 
 <div class="foot">DKWIN SIGNAL · WINGO 30S · DEMO ONLY</div>
 </main>
@@ -64,10 +64,10 @@ function getGamePeriod(nowMs=Date.now()+1000){
  const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');
  return {period:y+m+day+'10005'+String(index).padStart(4,'0'),remainingMs:30000-(elapsed%30000),progress:(elapsed%30000)/30000};
 }
-function cycle(){const p=getGamePeriod();if(Date.now()<(state.pausedUntil||0)){renderSafety();return}if(state.pausedUntil){state.pausedUntil=0;state.lossStreak=0;save();renderSafety()}if(state.round!==p.period){state.round=p.period;const result=analyze(p.period);state.signal=result.signal;state.confidence=result.confidence;state.reason=result.reason;state.history.unshift({round:p.period,signal:state.signal,time:Date.now(),confidence:state.confidence});state.history=state.history.filter(x=>x.time&&Date.now()-x.time<86400000);save();renderSafety();render();lastRound=p.period}}
-// Call this ONLY after an official DKWIN result for the exact period has been obtained.
-// No live DKWIN result source is connected in this build, so this verifier is intentionally not auto-fed.
-function onVerifiedResult(period,actualSignal){
+function cycle(){const p=getGamePeriod();if(Date.now()<(state.pausedUntil||0)){renderSafety();return}if(state.pausedUntil){state.pausedUntil=0;state.lossStreak=0;state.round=-1;save();renderSafety()}if(state.round!==p.period){state.round=p.period;const result=analyze(p.period);state.signal=result.signal;state.confidence=result.confidence;state.reason=result.reason;state.history.unshift({round:p.period,signal:state.signal,time:Date.now(),confidence:state.confidence});state.history=state.history.filter(x=>x.time&&Date.now()-x.time<86400000);save();renderSafety();render();lastRound=p.period}}
+// Match each exact period against the available public feed.
+// The upstream feed is not verified as an official DKWIN source; this is demo-only tracking.
+function onFeedResult(period,actualSignal){
  const item=state.history.find(x=>String(x.round)===String(period));
  if(!item||!['BIG','SMALL'].includes(actualSignal)||state.checkedPeriods.includes(String(period)))return;
  state.checkedPeriods.push(String(period));state.checkedPeriods=state.checkedPeriods.slice(-300);
@@ -76,7 +76,12 @@ function onVerifiedResult(period,actualSignal){
  save();renderSafety();
 }
 function renderSafety(){
+ const paused=Date.now()<(state.pausedUntil||0);
  $('safetyCount').textContent=(state.lossStreak||0)+'/7';
+ const stateEl=$('safetyState'),copy=$('safetyCopy'),track=$('safetyTrack');
+ if(stateEl)stateEl.textContent=paused?'PAUSED · '+Math.ceil((state.pausedUntil-Date.now())/1000)+'s':'ACTIVE';
+ if(copy)copy.textContent=paused?'৭টি ধারাবাহিক Loss হয়েছে। ৩ মিনিট বিরতি চলছে।':'৭টি ধারাবাহিক demo Loss হলে ৩ মিনিট signal pause হবে।';
+ if(track)Array.from(track.children).forEach((node,i)=>node.classList.toggle('fail',i<(state.lossStreak||0)));
 }
 function render(){
  state.history=state.history.filter(x=>x.time&&Date.now()-x.time<86400000);save();
@@ -105,6 +110,8 @@ async function fetchLiveResults(){
   status.textContent='FEED CONNECTED';status.className='feed-status live';
   list.innerHTML=cleaned.slice(0,50).map(row=>'<div class="live-result"><small>'+row.period+'</small><span class="result-number">'+row.number+'</span><strong class="'+row.side.toLowerCase()+'">'+row.side+'</strong></div>').join('');
   const counted=cleaned.slice(0,50);$('total').textContent=counted.length;$('bigCount').textContent=counted.filter(row=>row.side==='BIG').length;$('smallCount').textContent=counted.filter(row=>row.side==='SMALL').length;
+  // Process every newly available exact-period result once for demo loss tracking.
+  cleaned.forEach(row=>onFeedResult(row.period,row.side));
   feedLastIssue=cleaned[0].period;
  }catch(error){
   status.textContent='FEED OFFLINE';status.className='feed-status';
