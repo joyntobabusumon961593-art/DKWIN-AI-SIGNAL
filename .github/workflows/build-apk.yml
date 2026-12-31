@@ -4,7 +4,6 @@ on:
   push:
     paths:
       - 'app/**'
-      - '.github/workflows/build-apk.yml'
 jobs:
   build:
     runs-on: ubuntu-latest
