@@ -1,3 +1,7 @@
+function uniquePageNumbers(pages) {
+  return new Set(pages.map(page => page && page.data && page.data.pageNo).filter(value => value != null).map(String));
+}
+
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store, max-age=0');
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -16,11 +20,13 @@ export default async function handler(req, res) {
   for (const base of hosts) {
     try {
       const pages = await Promise.all(Array.from({ length: 5 }, async (_, i) => {
-        const url = base + '?pageSize=10&pageNo=' + (i + 1);
+        const url = base + '?pageSize=10&pageNo=' + (i + 1) + '&_=' + Date.now() + '-' + i;
         const response = await fetch(url, {
           headers: {
             'Accept': 'application/json, text/plain, */*',
-            'User-Agent': 'Mozilla/5.0 DKWIN-SIGNAL-result-check/1.0'
+            'User-Agent': 'Mozilla/5.0 DKWIN-SIGNAL-result-check/1.0',
+            'Cache-Control': 'no-cache',
+            'Pragma': 'no-cache'
           },
           signal: AbortSignal.timeout(8000)
         });
@@ -31,6 +37,7 @@ export default async function handler(req, res) {
       const first = pages[0];
       const allRows = pages.flatMap(page => page && page.data && Array.isArray(page.data.list) ? page.data.list : []);
       if (!allRows.length) throw new Error('Empty result history');
+      if (uniquePageNumbers(pages).length < 2) throw new Error('Pagination did not advance; upstream returned the same page for every request.');
 
       const unique = Array.from(new Map(allRows.map(row => [String(row.issueNumber), row])).values())
         .sort((a, b) => String(b.issueNumber).localeCompare(String(a.issueNumber)))
