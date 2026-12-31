@@ -79,6 +79,28 @@
  .signal-box .signal.small{font-size:31px}
 }
 
+/* Expanded signal stage with animated halo behind BIG / SMALL */
+.signal-head{width:100%;min-height:158px;justify-content:flex-start;align-items:stretch}
+.signal-box{position:relative;isolation:isolate;overflow:hidden;width:100%;min-width:0;flex:1 1 100%;min-height:150px;padding:15px 20px 17px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;border-radius:20px;border:1px solid #8b70db;background:linear-gradient(120deg,#241b46 0%,#171d3b 48%,#10283b 100%);box-shadow:0 12px 30px #0007,0 0 28px #9874ff24,inset 0 1px #ffffff20}
+.signal-box:before{content:"";position:absolute;z-index:-1;width:190px;height:190px;left:48%;top:50%;transform:translate(-50%,-50%);border:1px solid #9e83ff70;border-radius:50%;box-shadow:0 0 0 12px #9e83ff12,0 0 0 26px #6bdfff0a,0 0 36px #9c79ff45;animation:signalHalo 3.8s ease-in-out infinite}
+.signal-box:after{content:"";position:absolute;z-index:-1;width:150px;height:150px;left:48%;top:50%;transform:translate(-50%,-50%);border:1px dashed #83d9ff85;border-radius:50%;animation:signalOrbit 13s linear infinite}
+.signal-caption{position:relative;z-index:1;font-size:10px;letter-spacing:2.3px;color:#d4c8ff;margin:0 0 2px}
+.signal-box .signal{position:relative;z-index:1;display:block;width:auto;font-size:clamp(48px,13vw,66px);line-height:1;letter-spacing:-2px;font-weight:1000;white-space:nowrap;overflow:visible;text-align:left;text-shadow:0 0 16px currentColor,0 0 38px currentColor;animation:none}
+.signal-box .signal.small{font-size:clamp(46px,12.5vw,62px)}
+.signal-box .signal.signal-enter{animation:signalEnter .55s cubic-bezier(.2,.8,.2,1),signalGlow .9s ease-in-out}
+@keyframes signalHalo{0%,100%{opacity:.45;scale:.92}50%{opacity:1;scale:1.08}}
+@keyframes signalOrbit{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes signalGlow{0%,100%{filter:brightness(1)}45%{filter:brightness(1.55)}}
+@media(max-width:380px){
+ .signal-head{min-height:145px}
+ .signal-box{min-height:138px;padding:13px 15px}
+ .signal-box:before{width:164px;height:164px;left:55%}
+ .signal-box:after{width:132px;height:132px;left:55%}
+ .signal-box .signal{font-size:52px}
+ .signal-box .signal.small{font-size:49px}
+}
+@media(prefers-reduced-motion:reduce){.signal-box:before,.signal-box:after,.signal-box .signal.signal-enter{animation:none}}
+
 @media(prefers-reduced-motion:reduce){#introSplash:before,#introSplash:after,.intro-content,.intro-logo,.intro-line:after,.orbit:after{animation:none}}
 </style>
 </head>
