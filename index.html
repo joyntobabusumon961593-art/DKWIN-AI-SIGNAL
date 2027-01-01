@@ -351,21 +351,26 @@ body{background:radial-gradient(ellipse at 50% -12%,#183e60 0,transparent 42%),r
  const input=document.getElementById('loginPassword');
  const button=document.getElementById('loginButton');
  const error=document.getElementById('loginError');
+ const unlock=()=>{
+  gate.style.setProperty('display','none','important');
+  gate.remove();
+  document.body.classList.add('app-ready');
+ };
  const check=async()=>{
   try{
-   const r=await fetch('/api/auth',{credentials:'same-origin',cache:'no-store'});
+   const r=await fetch('/api/auth?check='+Date.now(),{credentials:'same-origin',cache:'no-store'});
    const d=await r.json();
-   if(d.ok&&d.authenticated){gate.hidden=true;return true;}
+   if(d.ok&&d.authenticated){unlock();return true;}
   }catch(e){}
   gate.hidden=false;return false;
  };
  form.addEventListener('submit',async e=>{
   e.preventDefault();error.textContent='';button.disabled=true;button.textContent='VERIFYING…';
   try{
-   const r=await fetch('/api/auth',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:input.value})});
+   const r=await fetch('/api/auth',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:input.value})});
    const d=await r.json();
    if(!r.ok||!d.authenticated)throw new Error(d.error||'Incorrect password');
-   button.textContent='ACCESS GRANTED';gate.hidden=true;input.value='';
+   button.textContent='ACCESS GRANTED';unlock();input.value='';
   }catch(err){error.textContent=err.message==='Incorrect password'?'Incorrect password. Try again.':'Unable to verify password. Please try again.';input.value='';input.focus();button.disabled=false;button.textContent='UNLOCK DASHBOARD';}
  });
  check();
