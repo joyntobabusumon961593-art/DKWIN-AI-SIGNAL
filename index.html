@@ -163,6 +163,8 @@
 /* Signal colors: BIG green, SMALL red */
 .signal-box .signal{color:#35e58b;text-shadow:0 3px 0 #103b2a,0 7px 16px #0008}
 .signal-box .signal.small{color:#ff5364;text-shadow:0 3px 0 #4a1721,0 7px 16px #0008}
+.signal-box .signal.analysing{font-size:clamp(25px,7vw,38px)!important;letter-spacing:0!important;color:#d7d0ff!important;text-shadow:0 0 12px #a99bff88!important;animation:analysingPulse 1s ease-in-out infinite alternate!important}
+@keyframes analysingPulse{from{opacity:.55}to{opacity:1}}
 
 
 /* Make the PERIOD digits larger while keeping the full value inside its card */
@@ -250,6 +252,7 @@ const $=id=>document.getElementById(id),KEY='dkwin_analysis_state_v7';
 setTimeout(()=>{document.body.classList.add('app-ready');setTimeout(()=>document.getElementById('introSplash')?.remove(),750)},1900);
 let state={round:-1,signal:'—',confidence:0,reason:'Auto-generated demo trend; not live DKWIN data.',history:[],actual:[],lossStreak:0,winStreak:0,pausedUntil:0,checkedPeriods:[],sevenLossEvents:[],threeDayResults:[]},lastRound=-1;
 try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&Array.isArray(v.actual))state={...state,...v}}catch(e){}
+state.round=-1;state.signal='ANALYSING';
 if(!Array.isArray(state.sevenLossEvents))state.sevenLossEvents=[];
 if(!Array.isArray(state.threeDayResults))state.threeDayResults=[];
 function pruneSevenLossEvents(){const cutoff=Date.now()-3*24*60*60*1000;state.sevenLossEvents=state.sevenLossEvents.filter(t=>Number.isFinite(t)&&t>cutoff);state.threeDayResults=state.threeDayResults.filter(x=>x&&Number.isFinite(x.time)&&x.time>cutoff&&['WIN','LOSS'].includes(x.result))}
@@ -269,10 +272,20 @@ let sharedRows=[];
 function cycle(){
  const p=getGamePeriod();
  const item=sharedRows.find(x=>String(x.period)===String(p.period));
- if(item){
-  const changed=state.round!==item.period||state.signal!==item.signal;
-  state.round=item.period;state.signal=item.signal;
-  if(changed){state.history.unshift({round:item.period,signal:item.signal,time:Date.now(),confidence:0});state.history=state.history.slice(0,100);render(true)}
+ if(!item){
+  if(String(state.round)!==String(p.period)||state.signal!=='ANALYSING'){
+   state.round=p.period;state.signal='ANALYSING';render(false);
+  }
+  return;
+ }
+ const changed=state.round!==item.period||state.signal!==item.signal;
+ state.round=item.period;state.signal=item.signal;
+ if(changed){
+  if(item.signal==='BIG'||item.signal==='SMALL'){
+   state.history.unshift({round:item.period,signal:item.signal,time:Date.now(),confidence:0});
+   state.history=state.history.slice(0,100);
+  }
+  render(true);
  }
 }
 async function fetchSharedState(){
@@ -299,7 +312,15 @@ async function fetchSharedState(){
   if(current){
    const changed=state.round!==current.period||state.signal!==current.signal;
    state.round=current.period;state.signal=current.signal;
-   if(changed)render(true);
+   if(changed){
+    if(current.signal==='BIG'||current.signal==='SMALL'){
+     state.history.unshift({round:current.period,signal:current.signal,time:Date.now(),confidence:0});
+     state.history=state.history.slice(0,100);
+    }
+    render(true);
+   }
+  }else if(String(state.round)!==String(p.period)||state.signal!=='ANALYSING'){
+   state.round=p.period;state.signal='ANALYSING';render(false);
   }
   renderSafety();
  }catch(error){
@@ -335,8 +356,11 @@ function renderSafety(){
 }
 function render(animate=false){
  state.history=state.history.filter(x=>x.time&&Date.now()-x.time<86400000);save();
- const el=$('signal');el.textContent=state.signal;el.className='signal'+(state.signal==='SMALL'?' small':'');
- if(animate){el.classList.remove('signal-enter');void el.offsetWidth;el.classList.add('signal-enter');}
+ const el=$('signal');
+ const analysing=state.signal==='ANALYSING';
+ el.textContent=analysing?'Analysing...':state.signal;
+ el.className='signal'+(state.signal==='SMALL'?' small':'')+(analysing?' analysing':'');
+ if(animate&&!analysing){el.classList.remove('signal-enter');void el.offsetWidth;el.classList.add('signal-enter');}
  $('round').textContent=String(state.round);const h=state.history;
 
 
