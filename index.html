@@ -1082,46 +1082,31 @@ function onFeedResult(period,actualSignal){
  // WIN/LOSS results are recorded once by the server-side scheduler.
 }
 function applySafetyFromOutcomes(outcomes){
- const now=Date.now();
- if(now<(Number(state.pausedUntil)||0))return;
- const resumeAfter=Number(state.safetyResumeAfter)||0;
- const eligible=outcomes.filter(x=>Date.parse(x.result_at)>resumeAfter);
- let lossRun=Number(state.lossStreak)||0,winRun=Number(state.winStreak)||0,triggerPause=false,showWinCelebration=false;
- let stage=Number(state.safetyStage)||0;
- for(const x of eligible){
-  if(x.result==='WIN')showWinCelebration=true;
-  const resultTime=Date.parse(x.result_at);
-  if(stage===1){
-   // This is the result of signal #7 after the three-period wait.
-   // Count a completed seven-loss event only if this signal is also a LOSS.
-   stage=0;
+  // Rebuild counters from the same shared ordered results on every device.
+  let lossRun=0,winRun=0,sevenCount=0,waitPeriods=0,showWinCelebration=false;
+  const ordered=[...outcomes].filter(x=>['WIN','LOSS'].includes(x.result)).sort((a,b)=>String(a.period).localeCompare(String(b.period)));
+  for(const x of ordered){
+   if(waitPeriods>0){waitPeriods--;continue}
    if(x.result==='LOSS'){
-    lossRun=7;winRun=0;
-    state.safetyPauseCount=(Number(state.safetyPauseCount)||0)+1;
-   }else if(x.result==='WIN'){lossRun=0;winRun=1}
-   state.safetyResumeAfter=resultTime;
-   continue;
+    lossRun++;winRun=0;
+   }else{
+    winRun++;lossRun=0;showWinCelebration=true;
+   }
+   if(lossRun===6){
+    waitPeriods=3;
+   }else if(lossRun===7){
+    sevenCount++;
+    lossRun=0;
+   }
   }
-  if(x.result==='LOSS'){
-   lossRun++;winRun=0;
-  }else if(x.result==='WIN'){
-   winRun++;lossRun=0;
-  }
-  state.safetyResumeAfter=resultTime;
-  // After six consecutive losses, wait three 30-second periods before signal #7.
-  if(lossRun===6){
-   stage=1;triggerPause=true;break;
-  }
- }
- if(showWinCelebration)celebrateWin();
- state.lossStreak=lossRun;state.winStreak=winRun;state.safetyStage=stage;
- if(triggerPause){
-  state.pausedUntil=now+90000;
-  state.safetyResumeAfter=state.pausedUntil;
+  state.lossStreak=lossRun;
+  state.winStreak=winRun;
+  state.safetyPauseCount=sevenCount;
+  state.safetyStage=waitPeriods>0?1:0;
+  state.pausedUntil=waitPeriods>0?Date.now()+waitPeriods*30000:0;
+  state.safetyResumeAfter=ordered.length?Date.parse(ordered[ordered.length-1].result_at)||0:0;
+  if(showWinCelebration)celebrateWin();
   save();
- }else if(eligible.length){
-  save();
- }
 }
 
 function animateCount(el,target,decimals=0,suffix=''){
