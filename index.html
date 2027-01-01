@@ -375,6 +375,22 @@ body{background:radial-gradient(ellipse at 50% -12%,#183e60 0,transparent 42%),r
 .signal-box .signal-meta{position:absolute!important;top:14px!important;left:14px!important;right:14px!important;justify-content:center!important;margin:0!important}
 @media(prefers-reduced-motion:reduce){.signal-box .signal-orbit:before,.signal-box .signal-orbit:after{animation:none!important}.progress span{transition:none!important}}
 
+
+/* Explicitly requested motion: keep these three effects active even when the
+   device/browser requests reduced motion. Other page animations stay untouched. */
+@media(prefers-reduced-motion:reduce){
+ .signal-box:before{animation:signalRingSpin 3.2s linear infinite!important}
+ .signal-box:after{animation:signalRingReverse 5.5s linear infinite!important}
+ .progress span{transition:width .92s linear!important}
+ .win-celebration:before{animation:luxWinRotate 8s linear infinite!important}
+ .win-celebration:after{animation:luxWinSweep 1.2s .18s ease-out both!important}
+ .win-celebration.show{animation:luxWinIn .42s cubic-bezier(.16,1,.3,1) forwards,luxWinOut .42s ease-in 1.85s forwards!important}
+ .win-message{animation:luxWinMessage .72s cubic-bezier(.16,1,.3,1) both!important}
+ .win-check{animation:luxWinMedal .7s .08s cubic-bezier(.16,1,.3,1) both!important}
+ .win-burst{animation:luxWinRings 1.35s ease-out both!important}
+ .win-confetti i{animation:luxWinSpark 1.15s ease-out both!important}
+}
+.progress span{transition:width .92s linear!important;will-change:width}
 </style>
 </head>
 <body>
