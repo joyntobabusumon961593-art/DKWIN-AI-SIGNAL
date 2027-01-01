@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
 const COOKIE = 'dkwin_access';
-const MAX_AGE = 30 * 24 * 60 * 60;
+const MAX_AGE = 24 * 60 * 60;
 
 function signature(payload) {
   return createHmac('sha256', process.env.DKWIN_AUTH_SECRET || '').update(payload).digest('hex');
