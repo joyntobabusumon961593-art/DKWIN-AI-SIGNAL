@@ -269,8 +269,18 @@ function getGamePeriod(nowMs=Date.now()+1000){
  return {period:y+m+day+'10005'+String(index).padStart(4,'0'),remainingMs:30000-(elapsed%30000),progress:(elapsed%30000)/30000};
 }
 let sharedRows=[];
+function isWaitingForSignal(p=getGamePeriod()){
+ // The game clock is intentionally aligned +1s; wait through the server's first refresh window.
+ return (30000-p.remainingMs)<6000;
+}
 function cycle(){
  const p=getGamePeriod();
+ if(isWaitingForSignal(p)){
+  if(String(state.round)!==String(p.period)||state.signal!=='ANALYSING'){
+   state.round=p.period;state.signal='ANALYSING';render(false);
+  }
+  return;
+ }
  const item=sharedRows.find(x=>String(x.period)===String(p.period));
  if(!item){
   if(String(state.round)!==String(p.period)||state.signal!=='ANALYSING'){
@@ -309,7 +319,11 @@ async function fetchSharedState(){
   state.sevenLossEvents=Array.from({length:sevenEvents},()=>Date.now());
   const p=getGamePeriod();
   const current=sharedRows.find(x=>String(x.period)===String(p.period));
-  if(current){
+  if(isWaitingForSignal(p)){
+   if(String(state.round)!==String(p.period)||state.signal!=='ANALYSING'){
+    state.round=p.period;state.signal='ANALYSING';render(false);
+   }
+  }else if(current){
    const changed=state.round!==current.period||state.signal!==current.signal;
    state.round=current.period;state.signal=current.signal;
    if(changed){
@@ -358,7 +372,7 @@ function render(animate=false){
  state.history=state.history.filter(x=>x.time&&Date.now()-x.time<86400000);save();
  const el=$('signal');
  const analysing=state.signal==='ANALYSING';
- el.textContent=analysing?'Analysing...':state.signal;
+ el.textContent=analysing?'Analysing..':state.signal;
  el.className='signal'+(state.signal==='SMALL'?' small':'')+(analysing?' analysing':'');
  if(animate&&!analysing){el.classList.remove('signal-enter');void el.offsetWidth;el.classList.add('signal-enter');}
  $('round').textContent=String(state.round);const h=state.history;
