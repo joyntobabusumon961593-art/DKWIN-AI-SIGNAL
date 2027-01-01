@@ -776,6 +776,22 @@ body{
  .history-columns,.historyrow{grid-template-columns:minmax(0,1fr) 48px 44px!important;gap:4px!important}
  .live-result strong{min-width:0!important;padding:5px 4px!important}
 }
+/* Fix the PERIOD card only: keep the full period ID inside its column */
+.stat{min-width:0!important}
+.statvalue.round{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  font-size:clamp(9px,2.7vw,12px)!important;
+  line-height:1.35!important;
+  letter-spacing:0!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:clip!important;
+  font-variant-numeric:tabular-nums!important;
+}
+
 </style>
 </head>
 <body>
