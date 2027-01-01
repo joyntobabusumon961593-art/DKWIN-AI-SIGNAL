@@ -242,7 +242,7 @@
 <header class="header"><div class="identity"><img class="symbol" src="/logo.jpg" alt="DKWIN crown logo" width="45" height="45"><div><div class="name">DKWIN SIGNAL</div><div class="tagline">WINGO / 30S</div></div></div><div class="status">AUTO SIGNAL</div></header>
 <div class="heading"><div class="heading-title"><div class="title-line"><h1>Big or Small</h1><div class="powered heading-powered">POWERED BY <span>JOYNTO</span> ✦</div></div><p>Automatic live signal</p></div><div class="chip">30 SEC</div></div>
 <section class="maincard"><div class="win-celebration" id="winCelebration" aria-live="polite"><div class="win-burst"></div><div class="win-confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="win-message"><span class="win-check">✓</span><strong>WIN!</strong><small>GREAT RESULT</small></div></div><div class="signal-head"><div class="signal-box"><span class="signal-caption">CURRENT</span><div class="signal" id="signal">BIG</div></div></div><div class="stats"><div class="stat"><div class="statlabel">PERIOD</div><div class="statvalue round" id="round">—</div></div><div class="stat"><div class="statlabel">NEXT SIGNAL IN</div><div class="statvalue" id="timer">00:30</div><div class="progress"><span id="progress"></span></div></div></div><div class="divider"></div>
-<div class="streak-cards"><div class="streak-card loss-card"><span class="streak-label">LOSS STREAK</span><b id="safetyCount">0/7</b></div><div class="streak-card win-card"><span class="streak-label">WIN STRIKE</span><div class="win-value"><span class="win-flame" id="winFlame" style="font-size:18px" aria-hidden="true"></span><b id="winCount">0</b></div></div><div class="streak-card seven-loss-card"><span class="streak-label">SAFETY PAUSES</span><b id="sevenLossCount">0</b></div></div><div class="three-day-stats"><div class="three-day-head"><span>3-DAY SIGNAL RECORD</span><small>LAST 72 HOURS · WIN % <b id="winRate">0.00%</b></small></div><div class="three-day-grid"><div class="three-day-item"><span>WIN SIGNALS</span><b id="threeDayWins">0</b></div><div class="three-day-item"><span>LOSS SIGNALS</span><b id="threeDayLosses">0</b></div></div></div></section>
+<div class="streak-cards"><div class="streak-card loss-card"><span class="streak-label">LOSS STREAK</span><b id="safetyCount">0/7</b></div><div class="streak-card win-card"><span class="streak-label">WIN STRIKE</span><div class="win-value"><span class="win-flame" id="winFlame" style="font-size:18px" aria-hidden="true"></span><b id="winCount">0</b></div></div><div class="streak-card seven-loss-card"><span class="streak-label">SAFETY PAUSES</span><b id="sevenLossCount">0</b></div></div><div class="three-day-stats"><div class="three-day-head"><span>2-DAY SIGNAL RECORD</span><small>LAST 48 HOURS · WIN % <b id="winRate">0.00%</b></small></div><div class="three-day-grid"><div class="three-day-item"><span>WIN SIGNALS</span><b id="threeDayWins">0</b></div><div class="three-day-item"><span>LOSS SIGNALS</span><b id="threeDayLosses">0</b></div></div></div></section>
 <section class="safety" id="safetyPanel"><div class="safety-head"><b>SAFETY MODE</b><span class="safety-state" id="safetyState">ACTIVE</span></div><div class="safety-copy" id="safetyCopy">After 6 consecutive losses, signal #7 waits for 3 game periods. Then normal signals resume.</div><div class="safety-count" id="safetyCountdown" style="display:none">03:00</div><div class="safety-track" id="safetyTrack"><i class="safety-step"></i><i class="safety-step"></i><i class="safety-step"></i><i class="safety-step"></i><i class="safety-step"></i><i class="safety-step"></i></div></section>
 <section class="summary"><div class="summarybox"><span>TOTAL</span><b id="total">0</b></div><div class="summarybox"><span>BIG</span><b class="bignum" id="bigCount">0</b></div><div class="summarybox"><span>SMALL</span><b class="smallnum" id="smallCount">0</b></div></section><section class="live-feed" id="liveFeedPanel"><div class="live-feed-head"><b>WINGO LIVE RESULT</b><span class="feed-status" id="feedStatus">CONNECTING…</span></div><div class="live-columns"><span>PERIOD</span><span>NUMBER</span><span style="text-align:right">RESULT</span></div><div class="live-results" id="liveResults"><div class="feed-empty">Waiting for live results…</div></div></section>
 
@@ -258,11 +258,22 @@ if(!Array.isArray(state.sevenLossEvents))state.sevenLossEvents=[];
 if(!Array.isArray(state.threeDayResults))state.threeDayResults=[];
 if(!Number.isFinite(Number(state.safetyResumeAfter)))state.safetyResumeAfter=0;
 if(!Number.isFinite(Number(state.safetyPauseCount)))state.safetyPauseCount=0;
+if(!Number.isFinite(Number(state.safetyStatsResetAt)))state.safetyStatsResetAt=0;
 if(!Number.isInteger(Number(state.safetyStage))||Number(state.safetyStage)<0||Number(state.safetyStage)>2)state.safetyStage=state.safetySingleLossMode?1:0;
 state.safetyStage=Number(state.safetyStage)||0;
-function pruneSevenLossEvents(){const cutoff=Date.now()-3*24*60*60*1000;state.sevenLossEvents=state.sevenLossEvents.filter(t=>Number.isFinite(t)&&t>cutoff);state.threeDayResults=state.threeDayResults.filter(x=>x&&Number.isFinite(x.time)&&x.time>cutoff&&['WIN','LOSS'].includes(x.result))}
+function pruneSevenLossEvents(){const cutoff=Date.now()-48*60*60*1000;state.sevenLossEvents=state.sevenLossEvents.filter(t=>Number.isFinite(t)&&t>cutoff);state.threeDayResults=state.threeDayResults.filter(x=>x&&Number.isFinite(x.time)&&x.time>cutoff&&['WIN','LOSS'].includes(x.result))}
+function ensureTwoDayStatsReset(){
+ const now=Date.now(),last=Number(state.safetyStatsResetAt)||0;
+ if(!last||now-last>=48*60*60*1000){
+  state.lossStreak=0;state.winStreak=0;state.safetyPauseCount=0;
+  state.safetyStage=0;state.pausedUntil=0;state.safetyResumeAfter=now;
+  state.sevenLossEvents=[];state.threeDayResults=[];
+  state.safetyStatsResetAt=now;save();
+ }
+}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
 if(state.safetyRuleVersion!==2){state.safetyStage=0;state.pausedUntil=0;state.safetyResumeAfter=Date.now();state.lossStreak=0;state.winStreak=0;state.safetyRuleVersion=2;save()}
+ensureTwoDayStatsReset();
 function analyze(period){
  // Random demo signal; historical outcomes are not used to predict the next draw.
  return {signal:Math.random()<0.5?'BIG':'SMALL',confidence:0,reason:'Random demo signal'};
@@ -318,7 +329,8 @@ async function fetchSharedState(){
   const payload=await response.json();
   if(!payload.ok||!Array.isArray(payload.rows))throw new Error('Invalid shared state');
   sharedRows=payload.rows;
-  const cutoff=Date.now()-72*60*60*1000;
+  ensureTwoDayStatsReset();
+  const cutoff=Math.max(Date.now()-48*60*60*1000,Number(state.safetyStatsResetAt)||0);
   const activePeriod=getGamePeriod().period;
   // Do not count a result while its own 30-second period is still active.
   const outcomes=sharedRows.filter(x=>x.result&&x.result_at&&Date.parse(x.result_at)>=cutoff&&String(x.period)<String(activePeriod)).sort((a,b)=>String(a.period).localeCompare(String(b.period)));
@@ -464,7 +476,7 @@ async function fetchLiveResults(){
  }
 }
 
-function tick(){cycle();const p=getGamePeriod();const paused=isSafetyPaused(),remaining=paused?Math.max(0,Math.ceil((state.pausedUntil-Date.now())/1000)):0;$('timer').textContent=paused?'SAFETY '+String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0'):'00:'+String(Math.ceil(p.remainingMs/1000)).padStart(2,'0');$('progress').style.width=paused?'0%':((1-p.progress)*100)+'%';renderSafety()}
+function tick(){ensureTwoDayStatsReset();cycle();const p=getGamePeriod();const paused=isSafetyPaused(),remaining=paused?Math.max(0,Math.ceil((state.pausedUntil-Date.now())/1000)):0;$('timer').textContent=paused?'SAFETY '+String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0'):'00:'+String(Math.ceil(p.remainingMs/1000)).padStart(2,'0');$('progress').style.width=paused?'0%':((1-p.progress)*100)+'%';renderSafety()}
 render();cycle();tick();fetchSharedState();fetchLiveResults();setInterval(fetchSharedState,500);setInterval(fetchLiveResults,2500);setInterval(tick,250);
 </script>
 </body>
