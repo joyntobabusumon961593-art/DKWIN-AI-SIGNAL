@@ -365,7 +365,7 @@ body{background:radial-gradient(ellipse at 50% -12%,#183e60 0,transparent 42%),r
    const r=await fetch('/api/auth',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:input.value})});
    const d=await r.json();
    if(!r.ok||!d.authenticated)throw new Error(d.error||'Incorrect password');
-   button.textContent='ACCESS GRANTED';location.reload();
+   button.textContent='ACCESS GRANTED';gate.hidden=true;input.value='';
   }catch(err){error.textContent=err.message==='Incorrect password'?'Incorrect password. Try again.':'Unable to verify password. Please try again.';input.value='';input.focus();button.disabled=false;button.textContent='UNLOCK DASHBOARD';}
  });
  check();
