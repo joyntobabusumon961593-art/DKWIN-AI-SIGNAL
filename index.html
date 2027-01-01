@@ -792,6 +792,12 @@ body{
   font-variant-numeric:tabular-nums!important;
 }
 
+
+/* Smooth rolling number animation for dashboard statistics */
+.statvalue,.summarybox>b,.streak-card>b,.three-day-item>b{font-variant-numeric:tabular-nums}
+.count-pop{animation:dkwinCountPop .42s cubic-bezier(.2,.8,.2,1)}
+@keyframes dkwinCountPop{0%{transform:translateY(5px) scale(.94);filter:brightness(1)}55%{transform:translateY(-2px) scale(1.06);filter:brightness(1.45)}100%{transform:translateY(0) scale(1);filter:brightness(1)}}
+@media(prefers-reduced-motion:reduce){.count-pop{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1021,15 +1027,34 @@ function applySafetyFromOutcomes(outcomes){
   save();
  }
 }
+
+function animateCount(el,target,decimals=0,suffix=''){
+ if(!el)return;
+ const next=Number(target);if(!Number.isFinite(next))return;
+ const key=String(next)+':'+decimals+':'+suffix;
+ if(el.dataset.countTarget===key)return;
+ el.dataset.countTarget=key;
+ if(el._countFrame)cancelAnimationFrame(el._countFrame);
+ const shown=Number(String(el.textContent).replace(/[^0-9.-]/g,''));
+ const start=Number.isFinite(shown)?shown:0,startTime=performance.now(),duration=680;
+ el.classList.remove('count-pop');
+ const step=now=>{
+  const t=Math.min(1,(now-startTime)/duration),ease=1-Math.pow(1-t,3),value=start+(next-start)*ease;
+  el.textContent=value.toFixed(decimals)+suffix;
+  if(t<1)el._countFrame=requestAnimationFrame(step);
+  else{el.textContent=next.toFixed(decimals)+suffix;el._countFrame=0;void el.offsetWidth;el.classList.add('count-pop')}
+ };
+ el._countFrame=requestAnimationFrame(step);
+}
 function renderSafety(){
  pruneSevenLossEvents();
  const paused=isSafetyPaused(),remaining=paused?Math.max(0,Math.ceil((state.pausedUntil-Date.now())/1000)):0;
- const countEl=$('sevenLossCount');if(countEl)countEl.textContent=String(state.safetyPauseCount||0);
+ const countEl=$('sevenLossCount');animateCount(countEl,state.safetyPauseCount||0);
  const wins3=state.threeDayResults.filter(x=>x.result==='WIN').length,losses3=state.threeDayResults.filter(x=>x.result==='LOSS').length,total3=wins3+losses3,rate3=total3?(wins3/total3*100):0;
  const winsEl=$('threeDayWins'),lossesEl=$('threeDayLosses'),rateEl=$('winRate');
- if(winsEl)winsEl.textContent=String(wins3);if(lossesEl)lossesEl.textContent=String(losses3);if(rateEl)rateEl.textContent=rate3.toFixed(2)+'%';
+ animateCount(winsEl,wins3);animateCount(lossesEl,losses3);animateCount(rateEl,rate3,2,'%');
  $('safetyCount').textContent=Math.min(7,state.lossStreak||0)+'/7';
- const winCount=$('winCount');if(winCount)winCount.textContent=String(state.winStreak||0);
+ const winCount=$('winCount');animateCount(winCount,state.winStreak||0);
  const stateEl=$('safetyState'),copy=$('safetyCopy'),track=$('safetyTrack'),countdown=$('safetyCountdown');
  if(stateEl)stateEl.textContent=paused?'COOLDOWN':'ACTIVE';
  if(copy)copy.textContent=paused?'Safety cooldown active. The next signal resumes automatically when the timer reaches zero.':'Protection is active. After 6 consecutive losses, signal #7 waits for 3 game periods.';
@@ -1070,7 +1095,7 @@ async function fetchLiveResults(){
   list.innerHTML=cleaned.slice(0,50).map(row=>'<div class="live-result"><small>'+row.period+'</small><span class="result-number">'+row.number+'</span><strong class="'+row.side.toLowerCase()+'">'+row.side+'</strong></div>').join('');
   state.actual=cleaned.map(row=>({period:row.period,number:row.number,side:row.side})).slice(0,50);
   save();
-  const counted=cleaned.slice(0,50);$('total').textContent=counted.length;$('bigCount').textContent=counted.filter(row=>row.side==='BIG').length;$('smallCount').textContent=counted.filter(row=>row.side==='SMALL').length;
+  const counted=cleaned.slice(0,50);animateCount($('total'),counted.length);animateCount($('bigCount'),counted.filter(row=>row.side==='BIG').length);animateCount($('smallCount'),counted.filter(row=>row.side==='SMALL').length);
   // Process every newly available exact-period result once for demo loss tracking.
   cleaned.forEach(row=>onFeedResult(row.period,row.side));
   feedLastIssue=cleaned[0].period;
