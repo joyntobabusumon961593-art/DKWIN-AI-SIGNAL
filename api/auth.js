@@ -4,7 +4,11 @@ import { isAuthorized, setAccessCookie } from './_auth.js';
 export default function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store, max-age=0');
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
-  if (req.method === 'GET') return res.status(200).json({ ok: true, authenticated: isAuthorized(req) });
+  if (req.method === 'GET') {
+    // Require a fresh password on every new page load: revoke any prior access cookie.
+    res.setHeader('Set-Cookie', 'dkwin_access=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT');
+    return res.status(200).json({ ok: true, authenticated: false });
+  }
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'GET, POST');
     return res.status(405).json({ ok: false, error: 'Method not allowed' });
