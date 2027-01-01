@@ -251,13 +251,14 @@
 <script>
 const $=id=>document.getElementById(id),KEY='dkwin_analysis_state_v7';
 setTimeout(()=>{document.body.classList.add('app-ready');setTimeout(()=>document.getElementById('introSplash')?.remove(),750)},1900);
-let state={round:-1,signal:'—',confidence:0,reason:'Auto-generated demo trend; not live DKWIN data.',history:[],actual:[],lossStreak:0,winStreak:0,pausedUntil:0,safetyResumeAfter:0,safetyPauseCount:0,checkedPeriods:[],sevenLossEvents:[],threeDayResults:[]},lastRound=-1;
+let state={round:-1,signal:'—',confidence:0,reason:'Auto-generated demo trend; not live DKWIN data.',history:[],actual:[],lossStreak:0,winStreak:0,pausedUntil:0,safetyResumeAfter:0,safetyPauseCount:0,safetySingleLossMode:false,checkedPeriods:[],sevenLossEvents:[],threeDayResults:[]},lastRound=-1;
 try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&Array.isArray(v.actual))state={...state,...v}}catch(e){}
 state.round=-1;state.signal='ANALYSING';
 if(!Array.isArray(state.sevenLossEvents))state.sevenLossEvents=[];
 if(!Array.isArray(state.threeDayResults))state.threeDayResults=[];
 if(!Number.isFinite(Number(state.safetyResumeAfter)))state.safetyResumeAfter=0;
 if(!Number.isFinite(Number(state.safetyPauseCount)))state.safetyPauseCount=0;
+if(typeof state.safetySingleLossMode!=='boolean')state.safetySingleLossMode=false;
 function pruneSevenLossEvents(){const cutoff=Date.now()-3*24*60*60*1000;state.sevenLossEvents=state.sevenLossEvents.filter(t=>Number.isFinite(t)&&t>cutoff);state.threeDayResults=state.threeDayResults.filter(x=>x&&Number.isFinite(x.time)&&x.time>cutoff&&['WIN','LOSS'].includes(x.result))}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
 function analyze(period){
@@ -369,17 +370,24 @@ function applySafetyFromOutcomes(outcomes){
  if(now<(Number(state.pausedUntil)||0))return;
  const resumeAfter=Number(state.safetyResumeAfter)||0;
  const eligible=outcomes.filter(x=>Date.parse(x.result_at)>resumeAfter);
- let lossRun=0,winRun=0,pauseEvents=0;
+ let lossRun=0,winRun=0,triggerPause=false;
+ let singleLossMode=!!state.safetySingleLossMode;
  for(const x of eligible){
-  if(x.result==='LOSS'){lossRun++;winRun=0;if(lossRun===5)pauseEvents++}
-  else if(x.result==='WIN'){winRun++;lossRun=0}
+  if(x.result==='LOSS'){
+   lossRun++;winRun=0;
+   if(singleLossMode||lossRun>=5){triggerPause=true;break}
+  }else if(x.result==='WIN'){
+   winRun++;lossRun=0;singleLossMode=false;
+  }
  }
  state.lossStreak=lossRun;state.winStreak=winRun;
- state.safetyPauseCount=(Number(state.safetyPauseCount)||0)+pauseEvents;
- if(lossRun>=5){
+ state.safetySingleLossMode=singleLossMode;
+ if(triggerPause){
+  state.safetyPauseCount=(Number(state.safetyPauseCount)||0)+1;
   state.pausedUntil=now+180000;
   state.safetyResumeAfter=state.pausedUntil;
-  state.lossStreak=5;state.winStreak=0;
+  state.safetySingleLossMode=true;
+  state.lossStreak=Math.min(5,lossRun);state.winStreak=0;
   save();
  }
 }
