@@ -839,6 +839,27 @@ body{
 @media(prefers-reduced-motion:reduce){
  .signal-box #signal.signal-change,.signal-box #signal.analysing,.signal-box #signal.analysing:after{animation:none!important}
 }
+
+/* Signal text colors: deep green BIG, deep red SMALL, purple 3D ANALYSING. */
+.signal-box #signal:not(.small):not(.paused):not(.analysing){
+ color:#00a85a!important;
+ -webkit-text-fill-color:#00a85a!important;
+ text-shadow:0 2px 0 #07502f,0 4px 0 #063b25,0 6px 2px #020b08!important;
+ filter:none!important;
+}
+.signal-box #signal.small{
+ color:#e32645!important;
+ -webkit-text-fill-color:#e32645!important;
+ text-shadow:0 2px 0 #761329,0 4px 0 #51101f,0 6px 2px #100306!important;
+ filter:none!important;
+}
+.signal-box #signal.analysing{
+ color:#b66bff!important;
+ -webkit-text-fill-color:#b66bff!important;
+ text-shadow:0 2px 0 #66319a,0 4px 0 #45206d,0 6px 0 #2b1248,0 8px 3px #08030e!important;
+ filter:none!important;
+}
+
 /* Keep BIG/SMALL text crisp: no emitted glow or shadow. */
 .signal-box #signal,
 .signal-box #signal:not(.small):not(.paused),
