@@ -258,7 +258,7 @@ function analyze(period){
  // Random demo signal; historical outcomes are not used to predict the next draw.
  return {signal:Math.random()<0.5?'BIG':'SMALL',confidence:0,reason:'Random demo signal'};
 }
-function getGamePeriod(nowMs=Date.now()){
+function getGamePeriod(nowMs=Date.now()+1000){
  const now=new Date(nowMs),start=new Date(now.getFullYear(),now.getMonth(),now.getDate(),6,0,0,0);
  if(nowMs<start.getTime())start.setDate(start.getDate()-1);
  const elapsed=nowMs-start.getTime(),index=Math.floor(elapsed/30000)+1,d=start;
@@ -373,7 +373,7 @@ async function fetchLiveResults(){
 }
 
 function tick(){cycle();const p=getGamePeriod();const paused=Date.now()<(state.pausedUntil||0);$('timer').textContent=paused?'PAUSE '+String(Math.ceil((state.pausedUntil-Date.now())/1000))+'s':'00:'+String(Math.ceil(p.remainingMs/1000)).padStart(2,'0');$('progress').style.width=paused?'0%':((1-p.progress)*100)+'%';renderSafety()}
-render();cycle();tick();fetchSharedState();fetchLiveResults();setInterval(fetchSharedState,1000);setInterval(fetchLiveResults,2500);setInterval(tick,250);
+render();cycle();tick();fetchSharedState();fetchLiveResults();setInterval(fetchSharedState,500);setInterval(fetchLiveResults,2500);setInterval(tick,250);
 </script>
 </body>
 </html>
