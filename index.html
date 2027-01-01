@@ -618,7 +618,7 @@ async function fetchLiveResults(){
 }
 
 function tick(){ensureTwoDayStatsReset();cycle();const p=getGamePeriod();const paused=isSafetyPaused(),remaining=paused?Math.max(0,Math.ceil((state.pausedUntil-Date.now())/1000)):0;$('timer').textContent=paused?'SAFETY '+String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0'):'00:'+String(Math.ceil(p.remainingMs/1000)).padStart(2,'0');$('progress').style.width=paused?'0%':((1-p.progress)*100)+'%';renderSafety()}
-render();cycle();tick();fetchSharedState();fetchLiveResults();setInterval(fetchSharedState,500);setInterval(fetchLiveResults,2500);setInterval(tick,250);
+render();cycle();tick();fetchSharedState();fetchLiveResults();setInterval(fetchSharedState,2000);setInterval(fetchLiveResults,10000);setInterval(tick,1000);
 </script>
 </body>
 </html>
