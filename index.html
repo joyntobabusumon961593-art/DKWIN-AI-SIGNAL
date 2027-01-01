@@ -380,6 +380,7 @@ function applySafetyFromOutcomes(outcomes){
   state.pausedUntil=now+180000;
   state.safetyResumeAfter=state.pausedUntil;
   state.lossStreak=5;state.winStreak=0;
+  save();
  }
 }
 function renderSafety(){
