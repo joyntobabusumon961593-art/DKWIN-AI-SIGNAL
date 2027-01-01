@@ -350,6 +350,17 @@ body{background:radial-gradient(ellipse at 50% -12%,#183e60 0,transparent 42%),r
 .signal-box .signal-meta{position:absolute!important;top:12px!important;left:14px!important;right:14px!important;width:auto!important;display:flex!important;justify-content:center!important;align-items:center!important}
 .signal-box .signal-caption{display:none!important}
 .signal-box .signal{position:absolute!important;left:50%!important;top:47%!important;transform:translate(-50%,-50%)!important;width:100%!important;margin:0!important;text-align:center!important;display:block!important;line-height:1!important}
+
+/* Premium rotating energy rings behind the BIG / SMALL signal */
+.signal-box{position:relative!important;isolation:isolate!important;overflow:hidden!important}
+.signal-box:before{content:""!important;position:absolute!important;z-index:0!important;left:50%!important;top:50%!important;width:190px!important;height:190px!important;border:2px solid transparent!important;border-radius:50%!important;background:conic-gradient(from 0deg,transparent 0 34deg,#55eaff 58deg,#a78bfa 105deg,transparent 142deg 205deg,#49f5c5 248deg,#55eaff 300deg,transparent 335deg)!important;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0)!important;-webkit-mask-composite:xor!important;mask-composite:exclude!important;filter:drop-shadow(0 0 7px #58dfffaa)!important;transform:translate(-50%,-50%)!important;animation:signalEnergySpin 5s linear infinite!important;pointer-events:none!important}
+.signal-box:after{content:""!important;position:absolute!important;z-index:0!important;left:50%!important;top:50%!important;width:142px!important;height:142px!important;border:1px dashed #b9a4ff99!important;border-radius:50%!important;box-shadow:0 0 18px #9d7bff55,inset 0 0 20px #36d9ff1c!important;transform:translate(-50%,-50%)!important;animation:signalEnergyReverse 9s linear infinite!important;pointer-events:none!important}
+.signal-box .signal-meta,.signal-box .signal{position:relative!important;z-index:2!important}
+.signal-box .signal{ text-shadow:0 0 16px currentColor,0 0 34px currentColor!important}
+@keyframes signalEnergySpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes signalEnergyReverse{to{transform:translate(-50%,-50%) rotate(-360deg)}}
+@media(max-width:600px){.signal-box:before,.signal-box:after{animation-play-state:running!important;animation-duration:5s!important}.signal-box:after{animation-duration:9s!important}}
+
 </style>
 </head>
 <body>
