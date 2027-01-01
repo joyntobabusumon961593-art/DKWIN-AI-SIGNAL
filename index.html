@@ -406,6 +406,33 @@ body{background:radial-gradient(ellipse at 50% -12%,#183e60 0,transparent 42%),r
  .win-confetti i{animation:luxWinSpark 1.15s ease-out both!important}
  .progress span{transition:width .92s linear!important}
 }
+
+/* Ring-only fix: animate the independent CSS rotate property, not transform.
+   This avoids the existing important transform declaration freezing rotation. */
+@keyframes dkwinRingTurn{to{rotate:360deg}}
+@keyframes dkwinRingTurnReverse{to{rotate:-360deg}}
+.signal-box:before{
+ content:""!important;display:block!important;position:absolute!important;
+ left:50%!important;top:50%!important;width:190px!important;height:190px!important;
+ border:2px solid transparent!important;border-radius:50%!important;
+ background:conic-gradient(from 0deg,transparent 0 34deg,#55eaff 58deg,#a78bfa 105deg,transparent 142deg 205deg,#49f5c5 248deg,#55eaff 300deg,transparent 335deg)!important;
+ -webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0)!important;
+ -webkit-mask-composite:xor!important;mask-composite:exclude!important;
+ transform:translate(-50%,-50%)!important;
+ animation:dkwinRingTurn 5s linear infinite!important;animation-play-state:running!important;
+ pointer-events:none!important;z-index:0!important
+}
+.signal-box:after{
+ content:""!important;display:block!important;position:absolute!important;
+ left:50%!important;top:50%!important;width:142px!important;height:142px!important;
+ border:1px dashed #b9a4ff99!important;border-radius:50%!important;
+ box-shadow:0 0 18px #9d7bff55,inset 0 0 20px #36d9ff1c!important;
+ transform:translate(-50%,-50%)!important;
+ animation:dkwinRingTurnReverse 9s linear infinite!important;animation-play-state:running!important;
+ pointer-events:none!important;z-index:0!important
+}
+/* Leave WIN celebration disabled as requested. */
+#winCelebration{display:none!important}
 </style>
 </head>
 <body>
