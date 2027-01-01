@@ -963,12 +963,14 @@ if(!Number.isInteger(Number(state.safetyStage))||Number(state.safetyStage)<0||Nu
 state.safetyStage=Number(state.safetyStage)||0;
 function pruneSevenLossEvents(){const cutoff=Number(state.safetyStatsResetAt)||Date.now();state.sevenLossEvents=state.sevenLossEvents.filter(t=>Number.isFinite(t)&&t>=cutoff);state.threeDayResults=state.threeDayResults.filter(x=>x&&Number.isFinite(x.time)&&x.time>=cutoff&&['WIN','LOSS'].includes(x.result))}
 function ensureTwoDayStatsReset(){
- const now=Date.now(),last=Number(state.safetyStatsResetAt)||0;
- if(!last||now-last>=48*60*60*1000){
+ // Use one UTC-based 48-hour window so every device shares the same reset boundary.
+ const now=Date.now(),windowMs=48*60*60*1000,globalResetAt=Math.floor(now/windowMs)*windowMs;
+ const last=Number(state.safetyStatsResetAt)||0;
+ if(last!==globalResetAt){
   state.lossStreak=0;state.winStreak=0;state.safetyPauseCount=0;
-  state.safetyStage=0;state.pausedUntil=0;state.safetyResumeAfter=now;
+  state.safetyStage=0;state.pausedUntil=0;state.safetyResumeAfter=globalResetAt;
   state.sevenLossEvents=[];state.threeDayResults=[];
-  state.safetyStatsResetAt=now;save();
+  state.safetyStatsResetAt=globalResetAt;save();
  }
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
