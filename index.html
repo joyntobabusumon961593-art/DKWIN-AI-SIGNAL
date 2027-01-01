@@ -869,6 +869,29 @@ body{
  filter:none!important;
  -webkit-filter:none!important;
 }
+
+/* Final signal typography override: clear, solid 3D depth for every signal label; no glow. */
+.signal-box #signal,
+.signal-box #signal:not(.small):not(.paused):not(.analysing),
+.signal-box #signal.small,
+.signal-box #signal.analysing{
+  -webkit-text-stroke:0!important;
+  filter:none!important;
+  -webkit-filter:none!important;
+  text-shadow:1px 1px 0 rgba(0,0,0,.28),2px 2px 0 rgba(0,0,0,.42),3px 3px 0 rgba(0,0,0,.52),4px 5px 2px rgba(0,0,0,.58)!important;
+}
+.signal-box #signal:not(.small):not(.paused):not(.analysing){
+  color:#00a85a!important;-webkit-text-fill-color:#00a85a!important;
+  text-shadow:1px 1px 0 #087a43,2px 2px 0 #075c35,3px 3px 0 #064326,4px 5px 2px #031b10!important;
+}
+.signal-box #signal.small{
+  color:#e32645!important;-webkit-text-fill-color:#e32645!important;
+  text-shadow:1px 1px 0 #a51d36,2px 2px 0 #791629,3px 3px 0 #55101f,4px 5px 2px #21050c!important;
+}
+.signal-box #signal.analysing{
+  color:#b66bff!important;-webkit-text-fill-color:#b66bff!important;
+  text-shadow:1px 1px 0 #8741c5,2px 2px 0 #67319a,3px 3px 0 #47216e,4px 5px 2px #1c0b2d!important;
+}
 </style>
 </head>
 <body>
