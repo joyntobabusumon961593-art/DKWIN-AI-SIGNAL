@@ -258,7 +258,7 @@ function analyze(period){
  // Random demo signal; historical outcomes are not used to predict the next draw.
  return {signal:Math.random()<0.5?'BIG':'SMALL',confidence:0,reason:'Random demo signal'};
 }
-function getGamePeriod(nowMs=Date.now()+1000){
+function getGamePeriod(nowMs=Date.now()){
  const now=new Date(nowMs),start=new Date(now.getFullYear(),now.getMonth(),now.getDate(),6,0,0,0);
  if(nowMs<start.getTime())start.setDate(start.getDate()-1);
  const elapsed=nowMs-start.getTime(),index=Math.floor(elapsed/30000)+1,d=start;
