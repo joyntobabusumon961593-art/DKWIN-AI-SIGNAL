@@ -799,39 +799,39 @@ body{
 @keyframes dkwinCountPop{0%{transform:translateY(5px) scale(.94);filter:brightness(1)}55%{transform:translateY(-2px) scale(1.06);filter:brightness(1.45)}100%{transform:translateY(0) scale(1);filter:brightness(1)}}
 @media(prefers-reduced-motion:reduce){.count-pop{animation:none!important}}
 
-/* New signal animation: clean 3D flip with a crisp landing */
+/* Signal change: smooth horizontal reveal with a short neon trail */
 .signal-box #signal.signal-change{
- animation:dkwinSignalFlip .82s cubic-bezier(.2,.78,.22,1) both!important;
- transform-origin:50% 55%!important;
- backface-visibility:hidden;
- will-change:transform,opacity,clip-path;
+ animation:dkwinSignalReveal .68s cubic-bezier(.18,.82,.24,1) both!important;
+ will-change:clip-path,opacity,filter;
 }
-@keyframes dkwinSignalFlip{
- 0%{opacity:0;transform:perspective(520px) rotateX(-78deg);clip-path:inset(0 0 48% 0)}
- 58%{opacity:1;transform:perspective(520px) rotateX(12deg);clip-path:inset(0);filter:brightness(1.28)}
- 78%{transform:perspective(520px) rotateX(-4deg);filter:brightness(1.08)}
- 100%{opacity:1;transform:perspective(520px) rotateX(0);filter:brightness(1)}
+@keyframes dkwinSignalReveal{
+ 0%{opacity:0;clip-path:inset(0 100% 0 0);filter:brightness(2.1) blur(3px);letter-spacing:5px}
+ 62%{opacity:1;clip-path:inset(0);filter:brightness(1.55) blur(0);letter-spacing:-1px}
+ 100%{opacity:1;clip-path:inset(0);filter:brightness(1);letter-spacing:inherit}
 }
-/* Analysing uses a smooth left-to-right light sweep, not a pulsing zoom */
+/* Analysing: steady text with animated typing dots */
 .signal-box #signal.analysing{
- color:transparent!important;
- -webkit-text-fill-color:transparent!important;
- background:linear-gradient(100deg,#91a8bc 8%,#eafaff 36%,#58d8ff 50%,#eafaff 64%,#91a8bc 92%)!important;
- background-size:220% 100%!important;
- background-clip:text!important;
- -webkit-background-clip:text!important;
- animation:dkwinAnalysingSweep 1.65s ease-in-out infinite!important;
- letter-spacing:1.4px!important;
+ color:#d7f4ff!important;
+ -webkit-text-fill-color:#d7f4ff!important;
+ background:none!important;
+ animation:dkwinAnalysingBreath 1.8s ease-in-out infinite!important;
+ letter-spacing:1.2px!important;
  transform:none!important;
  filter:none!important;
 }
-@keyframes dkwinAnalysingSweep{
- 0%{background-position:100% 50%;opacity:.72}
- 50%{opacity:1}
- 100%{background-position:-120% 50%;opacity:.72}
+.signal-box #signal.analysing:after{
+ content:"..."!important;
+ display:inline-block!important;
+ width:0!important;
+ overflow:hidden!important;
+ vertical-align:bottom!important;
+ white-space:nowrap!important;
+ animation:dkwinTypingDots 1.25s steps(4,end) infinite!important;
 }
+@keyframes dkwinTypingDots{to{width:1.05em!important}}
+@keyframes dkwinAnalysingBreath{0%,100%{opacity:.7}50%{opacity:1;text-shadow:0 0 15px #63dfff}}
 @media(prefers-reduced-motion:reduce){
- .signal-box #signal.signal-change,.signal-box #signal.analysing{animation:none!important}
+ .signal-box #signal.signal-change,.signal-box #signal.analysing,.signal-box #signal.analysing:after{animation:none!important}
 }
 </style>
 </head>
@@ -1101,7 +1101,7 @@ function render(animate=false){
  state.history=state.history.filter(x=>x.time&&Date.now()-x.time<86400000);save();
  const el=$('signal');
  const paused=isSafetyPaused(),analysing=state.signal==='ANALYSING'&&!paused;
- const displaySignal=paused?'PAUSE':(analysing?'ANALYSING..':state.signal);
+ const displaySignal=paused?'PAUSE':(analysing?'ANALYSING':state.signal);
  const previousSignal=el.dataset.displaySignal||'';
  const signalChanged=(displaySignal==='BIG'||displaySignal==='SMALL')&&previousSignal!==''&&previousSignal!==displaySignal;
  el.dataset.displaySignal=displaySignal;
