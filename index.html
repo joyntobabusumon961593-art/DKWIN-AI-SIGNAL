@@ -362,11 +362,10 @@ body{background:radial-gradient(ellipse at 50% -12%,#183e60 0,transparent 42%),r
 @media(max-width:600px){.signal-box:before,.signal-box:after{animation-play-state:running!important;animation-duration:5s!important}.signal-box:after{animation-duration:9s!important}}
 
 
-/* Requested: slightly larger signal panel; remove glow from BIG / SMALL text only. */
-.signal-head{min-height:182px!important}
-.signal-box{min-height:174px!important;padding:20px 22px!important}
-.signal-box .signal{ text-shadow:none!important;filter:none!important}
-.signal-box .signal.small{ text-shadow:none!important;filter:none!important}
+/* Firm override: visibly enlarge the signal panel and remove all BIG/SMALL text glow. */
+.signal-head{min-height:210px!important;align-items:flex-start!important}
+.signal-box{height:190px!important;min-height:190px!important;box-sizing:border-box!important;padding:20px 22px!important}
+.signal-box #signal,.signal-box #signal.small,.signal-box #signal.paused{ text-shadow:none!important;-webkit-text-stroke:0!important;filter:none!important}
 
 </style>
 </head>
