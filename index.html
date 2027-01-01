@@ -361,6 +361,13 @@ body{background:radial-gradient(ellipse at 50% -12%,#183e60 0,transparent 42%),r
 @keyframes signalEnergyReverse{to{transform:translate(-50%,-50%) rotate(-360deg)}}
 @media(max-width:600px){.signal-box:before,.signal-box:after{animation-play-state:running!important;animation-duration:5s!important}.signal-box:after{animation-duration:9s!important}}
 
+
+/* Requested: slightly larger signal panel; remove glow from BIG / SMALL text only. */
+.signal-head{min-height:182px!important}
+.signal-box{min-height:174px!important;padding:20px 22px!important}
+.signal-box .signal{ text-shadow:none!important;filter:none!important}
+.signal-box .signal.small{ text-shadow:none!important;filter:none!important}
+
 </style>
 </head>
 <body>
