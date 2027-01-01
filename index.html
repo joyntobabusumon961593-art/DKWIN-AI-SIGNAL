@@ -949,7 +949,7 @@ body{
 <div class="foot">DKWIN SIGNAL · WINGO 30S <span style="display:block;margin-top:6px;font-size:8px;letter-spacing:1.5px">VERSION 1.2</span></div>
 </main>
 <script>
-const $=id=>document.getElementById(id),KEY='dkwin_analysis_state_v7';
+const $=id=>document.getElementById(id),KEY='dkwin_analysis_state_v8';
 setTimeout(()=>{document.body.classList.add('app-ready');setTimeout(()=>document.getElementById('introSplash')?.remove(),750)},1900);
 let state={round:-1,signal:'—',confidence:0,reason:'Auto-generated demo trend; not live DKWIN data.',history:[],actual:[],lossStreak:0,winStreak:0,pausedUntil:0,safetyResumeAfter:0,safetyPauseCount:0,safetyStage:0,safetySingleLossMode:false,checkedPeriods:[],sevenLossEvents:[],threeDayResults:[]},lastRound=-1;
 try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&Array.isArray(v.actual))state={...state,...v}}catch(e){}
