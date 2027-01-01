@@ -433,6 +433,26 @@ body{background:radial-gradient(ellipse at 50% -12%,#183e60 0,transparent 42%),r
 }
 /* Leave WIN celebration disabled as requested. */
 #winCelebration{display:none!important}
+
+/* Keep both animated rings centered inside the signal panel and behind its text. */
+.signal-box{
+ position:relative!important;
+ isolation:isolate!important;
+ overflow:hidden!important
+}
+.signal-box:before,.signal-box:after{
+ position:absolute!important;
+ left:50%!important;top:50%!important;
+ transform:translate(-50%,-50%)!important;
+ transform-origin:center center!important;
+ pointer-events:none!important;
+ z-index:0!important
+}
+.signal-box:before{width:220px!important;height:220px!important}
+.signal-box:after{width:168px!important;height:168px!important}
+.signal-box #signal{z-index:2!important}
+.signal-box .signal-meta{z-index:3!important}
+#winCelebration{display:none!important}
 </style>
 </head>
 <body>
