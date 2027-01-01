@@ -242,7 +242,7 @@
 <header class="header"><div class="identity"><img class="symbol" src="/logo.jpg" alt="DKWIN crown logo" width="45" height="45"><div><div class="name">DKWIN SIGNAL</div><div class="tagline">WINGO / 30S</div></div></div><div class="status">AUTO SIGNAL</div></header>
 <div class="heading"><div class="heading-title"><div class="title-line"><h1>Big or Small</h1><div class="powered heading-powered">POWERED BY <span>JOYNTO</span> ✦</div></div><p>Automatic live signal</p></div><div class="chip">30 SEC</div></div>
 <section class="maincard"><div class="win-celebration" id="winCelebration" aria-live="polite"><div class="win-burst"></div><div class="win-confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="win-message"><span class="win-check">✓</span><strong>WIN!</strong><small>GREAT RESULT</small></div></div><div class="signal-head"><div class="signal-box"><span class="signal-caption">CURRENT</span><div class="signal" id="signal">BIG</div></div></div><div class="stats"><div class="stat"><div class="statlabel">PERIOD</div><div class="statvalue round" id="round">—</div></div><div class="stat"><div class="statlabel">NEXT SIGNAL IN</div><div class="statvalue" id="timer">00:30</div><div class="progress"><span id="progress"></span></div></div></div><div class="divider"></div>
-<div class="streak-cards"><div class="streak-card loss-card"><span class="streak-label">LOSS STREAK</span><b id="safetyCount">0/5</b></div><div class="streak-card win-card"><span class="streak-label">WIN STRIKE</span><div class="win-value"><span class="win-flame" id="winFlame" style="font-size:18px" aria-hidden="true"></span><b id="winCount">0</b></div></div><div class="streak-card seven-loss-card"><span class="streak-label">SAFETY PAUSES</span><b id="sevenLossCount">0</b></div></div><div class="three-day-stats"><div class="three-day-head"><span>3-DAY SIGNAL RECORD</span><small>LAST 72 HOURS · WIN % <b id="winRate">0.00%</b></small></div><div class="three-day-grid"><div class="three-day-item"><span>WIN SIGNALS</span><b id="threeDayWins">0</b></div><div class="three-day-item"><span>LOSS SIGNALS</span><b id="threeDayLosses">0</b></div></div></div></section>
+<div class="streak-cards"><div class="streak-card loss-card"><span class="streak-label">LOSS STREAK</span><b id="safetyCount">0/7</b></div><div class="streak-card win-card"><span class="streak-label">WIN STRIKE</span><div class="win-value"><span class="win-flame" id="winFlame" style="font-size:18px" aria-hidden="true"></span><b id="winCount">0</b></div></div><div class="streak-card seven-loss-card"><span class="streak-label">SAFETY PAUSES</span><b id="sevenLossCount">0</b></div></div><div class="three-day-stats"><div class="three-day-head"><span>3-DAY SIGNAL RECORD</span><small>LAST 72 HOURS · WIN % <b id="winRate">0.00%</b></small></div><div class="three-day-grid"><div class="three-day-item"><span>WIN SIGNALS</span><b id="threeDayWins">0</b></div><div class="three-day-item"><span>LOSS SIGNALS</span><b id="threeDayLosses">0</b></div></div></div></section>
 <section class="safety" id="safetyPanel"><div class="safety-head"><b>SAFETY MODE</b><span class="safety-state" id="safetyState">ACTIVE</span></div><div class="safety-copy" id="safetyCopy">After 5 consecutive losses, signal #6 waits 3 minutes. Signal #7 follows another 3-minute pause, then normal signals resume.</div><div class="safety-count" id="safetyCountdown" style="display:none">03:00</div><div class="safety-track" id="safetyTrack"><i class="safety-step"></i><i class="safety-step"></i><i class="safety-step"></i><i class="safety-step"></i><i class="safety-step"></i></div></section>
 <section class="summary"><div class="summarybox"><span>TOTAL</span><b id="total">0</b></div><div class="summarybox"><span>BIG</span><b class="bignum" id="bigCount">0</b></div><div class="summarybox"><span>SMALL</span><b class="smallnum" id="smallCount">0</b></div></section><section class="live-feed" id="liveFeedPanel"><div class="live-feed-head"><b>WINGO LIVE RESULT</b><span class="feed-status" id="feedStatus">CONNECTING…</span></div><div class="live-columns"><span>PERIOD</span><span>NUMBER</span><span style="text-align:right">RESULT</span></div><div class="live-results" id="liveResults"><div class="feed-empty">Waiting for live results…</div></div></section>
 
@@ -389,7 +389,7 @@ function applySafetyFromOutcomes(outcomes){
   }
   if(x.result==='LOSS'){
    lossRun++;winRun=0;
-   if(lossRun>=5){stage=1;triggerPause=true;break}
+   if(lossRun>=7){stage=1;triggerPause=true;break}
   }else if(x.result==='WIN'){
    winRun++;lossRun=0;
   }
@@ -399,7 +399,7 @@ function applySafetyFromOutcomes(outcomes){
   state.safetyPauseCount=(Number(state.safetyPauseCount)||0)+1;
   state.pausedUntil=now+180000;
   state.safetyResumeAfter=state.pausedUntil;
-  state.lossStreak=stage===1?5:0;state.winStreak=0;
+  state.lossStreak=stage===1?7:0;state.winStreak=0;
   save();
  }
 }
@@ -410,11 +410,11 @@ function renderSafety(){
  const wins3=state.threeDayResults.filter(x=>x.result==='WIN').length,losses3=state.threeDayResults.filter(x=>x.result==='LOSS').length,total3=wins3+losses3,rate3=total3?(wins3/total3*100):0;
  const winsEl=$('threeDayWins'),lossesEl=$('threeDayLosses'),rateEl=$('winRate');
  if(winsEl)winsEl.textContent=String(wins3);if(lossesEl)lossesEl.textContent=String(losses3);if(rateEl)rateEl.textContent=rate3.toFixed(2)+'%';
- $('safetyCount').textContent=Math.min(5,state.lossStreak||0)+'/5';
+ $('safetyCount').textContent=Math.min(7,state.lossStreak||0)+'/7';
  const winCount=$('winCount');if(winCount)winCount.textContent=String(state.winStreak||0);
  const stateEl=$('safetyState'),copy=$('safetyCopy'),track=$('safetyTrack'),countdown=$('safetyCountdown');
  if(stateEl)stateEl.textContent=paused?'COOLDOWN':'ACTIVE';
- if(copy)copy.textContent=paused?'Safety cooldown active. The next signal resumes automatically when the timer reaches zero.':'Protection is active. A 3-minute cooldown starts after 5 consecutive losses.';
+ if(copy)copy.textContent=paused?'Safety cooldown active. The next signal resumes automatically when the timer reaches zero.':'Protection is active. A 3-minute cooldown starts after 7 consecutive losses.';
  if(countdown){countdown.style.display=paused?'block':'none';countdown.textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0')}
  if(track)Array.from(track.children).forEach((node,i)=>node.classList.toggle('fail',i<Math.min(5,state.lossStreak||0)));
 }
