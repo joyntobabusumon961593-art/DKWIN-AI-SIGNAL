@@ -378,10 +378,12 @@ function applySafetyFromOutcomes(outcomes){
   const resultTime=Date.parse(x.result_at);
   if(stage===1){
    // This is the result of signal #7 after the three-period wait.
-   // Count it normally, then continue without another special pause.
+   // Count a completed seven-loss event only if this signal is also a LOSS.
    stage=0;
-   if(x.result==='LOSS'){lossRun=7;winRun=0}
-   else if(x.result==='WIN'){lossRun=0;winRun=1}
+   if(x.result==='LOSS'){
+    lossRun=7;winRun=0;
+    state.safetyPauseCount=(Number(state.safetyPauseCount)||0)+1;
+   }else if(x.result==='WIN'){lossRun=0;winRun=1}
    state.safetyResumeAfter=resultTime;
    continue;
   }
@@ -398,7 +400,6 @@ function applySafetyFromOutcomes(outcomes){
  }
  state.lossStreak=lossRun;state.winStreak=winRun;state.safetyStage=stage;
  if(triggerPause){
-  state.safetyPauseCount=(Number(state.safetyPauseCount)||0)+1;
   state.pausedUntil=now+90000;
   state.safetyResumeAfter=state.pausedUntil;
   save();
