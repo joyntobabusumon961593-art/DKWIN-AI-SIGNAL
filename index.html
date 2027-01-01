@@ -799,25 +799,36 @@ body{
 @keyframes dkwinCountPop{0%{transform:translateY(5px) scale(.94);filter:brightness(1)}55%{transform:translateY(-2px) scale(1.06);filter:brightness(1.45)}100%{transform:translateY(0) scale(1);filter:brightness(1)}}
 @media(prefers-reduced-motion:reduce){.count-pop{animation:none!important}}
 
-/* Premium signal text transition + animated analysing state */
+/* New signal animation: clean 3D flip with a crisp landing */
 .signal-box #signal.signal-change{
- animation:dkwinSignalChange .72s cubic-bezier(.16,1,.3,1)!important;
- will-change:opacity,filter,scale;
+ animation:dkwinSignalFlip .82s cubic-bezier(.2,.78,.22,1) both!important;
+ transform-origin:50% 55%!important;
+ backface-visibility:hidden;
+ will-change:transform,opacity,clip-path;
 }
-@keyframes dkwinSignalChange{
- 0%{opacity:0;scale:.72;filter:blur(8px) brightness(1.8)}
- 48%{opacity:1;scale:1.09;filter:blur(0) brightness(1.45)}
- 72%{scale:.97;filter:brightness(1.15)}
- 100%{opacity:1;scale:1;filter:brightness(1)}
+@keyframes dkwinSignalFlip{
+ 0%{opacity:0;transform:perspective(520px) rotateX(-78deg);clip-path:inset(0 0 48% 0)}
+ 58%{opacity:1;transform:perspective(520px) rotateX(12deg);clip-path:inset(0);filter:brightness(1.28)}
+ 78%{transform:perspective(520px) rotateX(-4deg);filter:brightness(1.08)}
+ 100%{opacity:1;transform:perspective(520px) rotateX(0);filter:brightness(1)}
 }
+/* Analysing uses a smooth left-to-right light sweep, not a pulsing zoom */
 .signal-box #signal.analysing{
- animation:dkwinAnalysing 1.15s ease-in-out infinite!important;
- transform-origin:center!important;
- will-change:opacity,scale,filter;
+ color:transparent!important;
+ -webkit-text-fill-color:transparent!important;
+ background:linear-gradient(100deg,#91a8bc 8%,#eafaff 36%,#58d8ff 50%,#eafaff 64%,#91a8bc 92%)!important;
+ background-size:220% 100%!important;
+ background-clip:text!important;
+ -webkit-background-clip:text!important;
+ animation:dkwinAnalysingSweep 1.65s ease-in-out infinite!important;
+ letter-spacing:1.4px!important;
+ transform:none!important;
+ filter:none!important;
 }
-@keyframes dkwinAnalysing{
- 0%,100%{opacity:.58;scale:.96;filter:brightness(.9)}
- 50%{opacity:1;scale:1.045;filter:brightness(1.5) drop-shadow(0 0 12px #b9a5ff)}
+@keyframes dkwinAnalysingSweep{
+ 0%{background-position:100% 50%;opacity:.72}
+ 50%{opacity:1}
+ 100%{background-position:-120% 50%;opacity:.72}
 }
 @media(prefers-reduced-motion:reduce){
  .signal-box #signal.signal-change,.signal-box #signal.analysing{animation:none!important}
