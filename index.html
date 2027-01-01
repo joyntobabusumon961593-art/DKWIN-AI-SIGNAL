@@ -833,6 +833,15 @@ body{
 @media(prefers-reduced-motion:reduce){
  .signal-box #signal.signal-change,.signal-box #signal.analysing,.signal-box #signal.analysing:after{animation:none!important}
 }
+/* Keep BIG/SMALL text crisp: no emitted glow or shadow. */
+.signal-box #signal,
+.signal-box #signal:not(.small):not(.paused),
+.signal-box #signal.small,
+.signal-box #signal.signal-change{
+ text-shadow:none!important;
+ filter:none!important;
+ -webkit-filter:none!important;
+}
 </style>
 </head>
 <body>
