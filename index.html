@@ -331,6 +331,14 @@ body{background:radial-gradient(ellipse at 50% -12%,#183e60 0,transparent 42%),r
 .login-input{width:100%;height:51px;padding:0 15px;border:1px solid #465b83;border-radius:12px;outline:none;background:#0b1425;color:#fff;font-size:15px}
 .login-button{width:100%;height:49px;margin-top:13px;border:0;border-radius:12px;background:linear-gradient(100deg,#7b5cff,#3b9cff);color:white;font-weight:950;letter-spacing:1px;cursor:pointer}
 .login-error{min-height:18px;margin:12px 0 0;color:#ff7183;font-size:11px;font-weight:750}
+
+/* Mobile performance: keep the dashboard visually stable without GPU-heavy loops. */
+@media (max-width:600px){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .maincard:before{filter:none!important;opacity:.35}
+ .signal-box:before{filter:none!important;opacity:.35}
+ .foot{filter:none!important;text-shadow:none!important}
+}
 </style>
 </head>
 <body>
