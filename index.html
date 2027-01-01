@@ -283,7 +283,9 @@ async function fetchSharedState(){
   if(!payload.ok||!Array.isArray(payload.rows))throw new Error('Invalid shared state');
   sharedRows=payload.rows;
   const cutoff=Date.now()-72*60*60*1000;
-  const outcomes=sharedRows.filter(x=>x.result&&x.result_at&&Date.parse(x.result_at)>=cutoff).sort((a,b)=>String(a.period).localeCompare(String(b.period)));
+  const activePeriod=getGamePeriod().period;
+  // Do not count a result while its own 30-second period is still active.
+  const outcomes=sharedRows.filter(x=>x.result&&x.result_at&&Date.parse(x.result_at)>=cutoff&&String(x.period)<String(activePeriod)).sort((a,b)=>String(a.period).localeCompare(String(b.period)));
   state.threeDayResults=outcomes.map(x=>({time:Date.parse(x.result_at),result:x.result}));
   let lossRun=0,winRun=0,sevenEvents=0;
   for(const x of outcomes){
